@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Ibigay sa mga agent ang agent token ng relay, hindi kailanman ang browser token. I-set ito bilang $1 kung saan tumatakbo ang agent, pagkatapos ay patakbuhin ito para idagdag ang relay sa Claude Code, o idagdag ang JSON sa MCP config ng ibang agent."
+  },
+  "consentTitle": {
+    "message": "Aprubahan ang pag-sign in"
+  },
+  "consentLede": {
+    "message": "Gusto ng $1 na gamitin ang browser na ito"
+  },
+  "clientVerified": {
+    "message": "Kinilala ng $1"
+  },
+  "clientUnverified": {
+    "message": "Hindi na-verify ang pangalan"
+  },
+  "consentRedirectLabel": {
+    "message": "Pagkatapos aprubahan"
+  },
+  "consentRedirectWeb": {
+    "message": "Ibabalik ka sa $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Ibabalik ka sa isang app sa computer na ito"
+  },
+  "consentRelayLabel": {
+    "message": "Relay"
+  },
+  "consentLocalWarning": {
+    "message": "Payagan lang ito kung kasisimula mo lang mag-sign in mula sa isang app sa computer na ito."
+  },
+  "consentCodeLabel": {
+    "message": "Pairing code"
+  },
+  "consentCodeCheck": {
+    "message": "Payagan lang kung ipinapakita ng sign-in page na kabubukas mo lang ang parehong code. Kung hindi ka nagsimulang mag-sign in, tanggihan."
+  },
+  "consentAllow": {
+    "message": "Payagan"
+  },
+  "consentDeny": {
+    "message": "Tanggihan"
+  },
+  "consentAllowed": {
+    "message": "Pinayagan. Bumalik sa sign-in page para matapos."
+  },
+  "consentDenied": {
+    "message": "Tinanggihan. Puwede mo nang isara ang tab na ito at ang sign-in page."
+  },
+  "consentGone": {
+    "message": "Hindi na naghihintay ang kahilingang ito na mag-sign in."
+  },
+  "remoteGrantsHeading": {
+    "message": "Mga agent na naka-sign in"
+  },
+  "grantRedirectWeb": {
+    "message": "Nag-sign in sa pamamagitan ng $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Nag-sign in mula sa isang app sa computer na ito"
+  },
+  "grantApproved": {
+    "message": "Inaprubahan $1"
+  },
+  "grantLastUsed": {
+    "message": "Huling ginamit $1"
+  },
+  "grantSignOut": {
+    "message": "Mag-sign out"
+  },
+  "remoteOAuthHint": {
+    "message": "Ang mga agent na sumusuporta sa OAuth, gaya ng mga Claude connector, ay kailangan lang ang MCP address ng relay, $1. Nagbubukas sila ng sign-in page, at inaaprubahan mo ito sa browser na ito."
   }
 }

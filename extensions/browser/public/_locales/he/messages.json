@@ -385,5 +385,74 @@
   },
   "remoteAgentsHint": {
     "message": "יש לתת לסוכנים את אסימון הסוכן של שרת הממסר, אף פעם לא את אסימון הדפדפן. יש להגדיר אותו בתור $1 במקום שבו הסוכן פועל, ואז להריץ את זה כדי להוסיף את שרת הממסר ל-Claude Code, או להוסיף את ה-JSON להגדרות ה-MCP של סוכן אחר."
+  },
+  "consentTitle": {
+    "message": "אישור התחברות"
+  },
+  "consentLede": {
+    "message": "$1 רוצה להשתמש בדפדפן הזה"
+  },
+  "clientVerified": {
+    "message": "זוהה על ידי $1"
+  },
+  "clientUnverified": {
+    "message": "השם לא אומת"
+  },
+  "consentRedirectLabel": {
+    "message": "אחרי האישור"
+  },
+  "consentRedirectWeb": {
+    "message": "מחזיר אותך אל $1"
+  },
+  "consentRedirectLocal": {
+    "message": "מחזיר אותך לאפליקציה במחשב הזה"
+  },
+  "consentRelayLabel": {
+    "message": "שרת ממסר"
+  },
+  "consentLocalWarning": {
+    "message": "יש לאשר רק אם התחלת עכשיו להתחבר מאפליקציה במחשב הזה."
+  },
+  "consentCodeLabel": {
+    "message": "קוד צימוד"
+  },
+  "consentCodeCheck": {
+    "message": "יש לאשר רק אם דף ההתחברות שפתחת עכשיו מציג את אותו הקוד. אם לא התחלת התחברות, יש לדחות."
+  },
+  "consentAllow": {
+    "message": "אישור"
+  },
+  "consentDeny": {
+    "message": "דחייה"
+  },
+  "consentAllowed": {
+    "message": "אושר. כדי לסיים, יש לחזור לדף ההתחברות."
+  },
+  "consentDenied": {
+    "message": "נדחה. אפשר לסגור את הכרטיסייה הזו ואת דף ההתחברות."
+  },
+  "consentGone": {
+    "message": "בקשת ההתחברות הזו כבר לא ממתינה."
+  },
+  "remoteGrantsHeading": {
+    "message": "סוכנים מחוברים"
+  },
+  "grantRedirectWeb": {
+    "message": "התחבר דרך $1"
+  },
+  "grantRedirectLocal": {
+    "message": "התחבר מאפליקציה במחשב הזה"
+  },
+  "grantApproved": {
+    "message": "אושר $1"
+  },
+  "grantLastUsed": {
+    "message": "שימוש אחרון $1"
+  },
+  "grantSignOut": {
+    "message": "התנתקות"
+  },
+  "remoteOAuthHint": {
+    "message": "לסוכנים שתומכים ב-OAuth, כמו המחברים של Claude, מספיקה כתובת ה-MCP של שרת הממסר, $1. הם פותחים דף התחברות, ואת האישור נותנים בדפדפן הזה."
   }
 }

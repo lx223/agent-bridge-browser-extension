@@ -13,6 +13,7 @@ import {
   type RemoteSettings,
 } from '../background/remote.ts';
 import { t } from '../i18n/messages.ts';
+import { renderGrantList } from '../settings/grantList.ts';
 import { renderSessionList } from '../settings/sessionList.ts';
 
 export type RemoteState = 'connected' | 'connecting' | 'offline' | 'problem';
@@ -62,11 +63,15 @@ export function bindRemoteAccess(defaultAddress: string) {
   let settings = readRemoteSettings(undefined, defaultAddress);
   let status: ConnectionStatus | null = null;
 
+  const signOut = (grantId: string) => void chrome.runtime.sendMessage({ type: 'REVOKE_REMOTE_GRANT', grantId }).catch(() => undefined);
+
   const renderStatus = () => {
     const copy = describeRemoteStatus(settings, status);
     statusBox.dataset.state = copy.state;
     statusText.textContent = copy.text;
-    renderSessionList($('remote-agents'), status?.state === 'connected' ? status.agents : [], status?.instanceId);
+    const live = status?.state === 'connected' ? status : undefined;
+    renderSessionList($('remote-agents'), live?.agents ?? [], status?.instanceId);
+    renderGrantList($('remote-grants-box'), $('remote-grants'), live?.grants ?? [], signOut);
   };
 
   const render = () => {
@@ -76,6 +81,7 @@ export function bindRemoteAccess(defaultAddress: string) {
     if (document.activeElement !== token) token.value = settings.browserToken;
     const mcpUrl = isValidAddress(settings.address) ? remoteUrls(settings.address).mcp : 'https://relay.example.com/mcp';
     const config = remoteAgentConfig(mcpUrl, REMOTE_SERVER_NAME);
+    $('remote-mcp-url').textContent = mcpUrl;
     $('remote-claude-code').textContent = config.claudeCode;
     $('remote-json').textContent = config.json;
     const remoteOn = settings.enabled && isValidAddress(settings.address);

@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Az ügynököknek a továbbítószerver ügynöktokenjét adja meg, soha ne a böngészőtokent. Állítsa be $1 néven ott, ahol az ügynök fut, majd futtassa ezt a továbbítószerver Claude Code-hoz való hozzáadásához, vagy adja hozzá a JSON-t egy másik ügynök MCP-konfigurációjához."
+  },
+  "consentTitle": {
+    "message": "Bejelentkezés jóváhagyása"
+  },
+  "consentLede": {
+    "message": "$1 használni szeretné ezt a böngészőt"
+  },
+  "clientVerified": {
+    "message": "Azonosítva: $1"
+  },
+  "clientUnverified": {
+    "message": "A név nincs ellenőrizve"
+  },
+  "consentRedirectLabel": {
+    "message": "Jóváhagyás után"
+  },
+  "consentRedirectWeb": {
+    "message": "Visszavisz ide: $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Visszavisz egy alkalmazásba ezen a számítógépen"
+  },
+  "consentRelayLabel": {
+    "message": "Továbbítószerver"
+  },
+  "consentLocalWarning": {
+    "message": "Csak akkor engedélyezze, ha most kezdett bejelentkezni egy alkalmazásból ezen a számítógépen."
+  },
+  "consentCodeLabel": {
+    "message": "Párosítási kód"
+  },
+  "consentCodeCheck": {
+    "message": "Csak akkor engedélyezze, ha az imént megnyitott bejelentkezési oldal ugyanezt a kódot mutatja. Ha nem kezdett bejelentkezést, utasítsa el."
+  },
+  "consentAllow": {
+    "message": "Engedélyezés"
+  },
+  "consentDeny": {
+    "message": "Elutasítás"
+  },
+  "consentAllowed": {
+    "message": "Engedélyezve. A befejezéshez térjen vissza a bejelentkezési oldalra."
+  },
+  "consentDenied": {
+    "message": "Elutasítva. Bezárhatja ezt a lapot és a bejelentkezési oldalt."
+  },
+  "consentGone": {
+    "message": "Ez a bejelentkezési kérés már nem vár."
+  },
+  "remoteGrantsHeading": {
+    "message": "Bejelentkezett ügynökök"
+  },
+  "grantRedirectWeb": {
+    "message": "Bejelentkezve ezen keresztül: $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Bejelentkezve egy alkalmazásból ezen a számítógépen"
+  },
+  "grantApproved": {
+    "message": "Jóváhagyva: $1"
+  },
+  "grantLastUsed": {
+    "message": "Utoljára használva: $1"
+  },
+  "grantSignOut": {
+    "message": "Kijelentkeztetés"
+  },
+  "remoteOAuthHint": {
+    "message": "Az OAuth-t támogató ügynököknek, például a Claude-összekötőknek, csak a továbbítószerver MCP-címére van szükségük: $1. Megnyitnak egy bejelentkezési oldalt, Ön pedig ebben a böngészőben hagyja jóvá."
   }
 }

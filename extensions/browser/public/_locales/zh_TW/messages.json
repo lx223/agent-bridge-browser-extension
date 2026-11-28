@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "請將中繼伺服器的代理程式權杖提供給代理程式，切勿提供瀏覽器權杖。在代理程式執行的環境中將它設為 $1，然後執行這段指令，將中繼伺服器加入 Claude Code，或將 JSON 加入其他代理程式的 MCP 設定。"
+  },
+  "consentTitle": {
+    "message": "核准登入"
+  },
+  "consentLede": {
+    "message": "$1 想要使用這個瀏覽器"
+  },
+  "clientVerified": {
+    "message": "已透過 $1 驗證身分"
+  },
+  "clientUnverified": {
+    "message": "名稱未經驗證"
+  },
+  "consentRedirectLabel": {
+    "message": "核准後"
+  },
+  "consentRedirectWeb": {
+    "message": "將你帶回 $1"
+  },
+  "consentRedirectLocal": {
+    "message": "將你帶回這部電腦上的應用程式"
+  },
+  "consentRelayLabel": {
+    "message": "中繼伺服器"
+  },
+  "consentLocalWarning": {
+    "message": "只有在你剛從這部電腦上的應用程式開始登入時才允許。"
+  },
+  "consentCodeLabel": {
+    "message": "配對碼"
+  },
+  "consentCodeCheck": {
+    "message": "只有在你剛開啟的登入頁面顯示相同的代碼時才允許。如果你沒有開始登入，請拒絕。"
+  },
+  "consentAllow": {
+    "message": "允許"
+  },
+  "consentDeny": {
+    "message": "拒絕"
+  },
+  "consentAllowed": {
+    "message": "已允許。請回到登入頁面完成登入。"
+  },
+  "consentDenied": {
+    "message": "已拒絕。你可以關閉這個分頁和登入頁面。"
+  },
+  "consentGone": {
+    "message": "這個登入要求已不再等待。"
+  },
+  "remoteGrantsHeading": {
+    "message": "已登入的代理程式"
+  },
+  "grantRedirectWeb": {
+    "message": "透過 $1 登入"
+  },
+  "grantRedirectLocal": {
+    "message": "從這部電腦上的應用程式登入"
+  },
+  "grantApproved": {
+    "message": "核准於 $1"
+  },
+  "grantLastUsed": {
+    "message": "上次使用 $1"
+  },
+  "grantSignOut": {
+    "message": "登出"
+  },
+  "remoteOAuthHint": {
+    "message": "支援 OAuth 的代理程式（例如 Claude 連接器）只需要中繼伺服器的 MCP 位址 $1。它們會開啟登入頁面，由你在這個瀏覽器中核准。"
   }
 }

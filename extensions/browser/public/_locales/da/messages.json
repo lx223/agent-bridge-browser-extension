@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Giv agenter relæets agenttoken, aldrig browsertokenet. Angiv det som $1 der, hvor agenten kører, og kør derefter dette for at føje relæet til Claude Code, eller føj JSON-koden til en anden agents MCP-konfiguration."
+  },
+  "consentTitle": {
+    "message": "Godkend login"
+  },
+  "consentLede": {
+    "message": "$1 vil bruge denne browser"
+  },
+  "clientVerified": {
+    "message": "Identificeret af $1"
+  },
+  "clientUnverified": {
+    "message": "Navnet er ikke bekræftet"
+  },
+  "consentRedirectLabel": {
+    "message": "Efter godkendelse"
+  },
+  "consentRedirectWeb": {
+    "message": "Sender dig tilbage til $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Sender dig tilbage til en app på denne computer"
+  },
+  "consentRelayLabel": {
+    "message": "Relæ"
+  },
+  "consentLocalWarning": {
+    "message": "Tillad kun, hvis du lige er begyndt at logge ind fra en app på denne computer."
+  },
+  "consentCodeLabel": {
+    "message": "Parringskode"
+  },
+  "consentCodeCheck": {
+    "message": "Tillad kun, hvis den loginside, du lige har åbnet, viser den samme kode. Hvis du ikke har startet et login, skal du afvise."
+  },
+  "consentAllow": {
+    "message": "Tillad"
+  },
+  "consentDeny": {
+    "message": "Afvis"
+  },
+  "consentAllowed": {
+    "message": "Tilladt. Gå tilbage til loginsiden for at afslutte."
+  },
+  "consentDenied": {
+    "message": "Afvist. Du kan lukke denne fane og loginsiden."
+  },
+  "consentGone": {
+    "message": "Denne loginanmodning venter ikke længere."
+  },
+  "remoteGrantsHeading": {
+    "message": "Agenter, der er logget ind"
+  },
+  "grantRedirectWeb": {
+    "message": "Logget ind via $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Logget ind fra en app på denne computer"
+  },
+  "grantApproved": {
+    "message": "Godkendt $1"
+  },
+  "grantLastUsed": {
+    "message": "Sidst brugt $1"
+  },
+  "grantSignOut": {
+    "message": "Log ud"
+  },
+  "remoteOAuthHint": {
+    "message": "Agenter, der understøtter OAuth, som Claude-connectors, har kun brug for relæets MCP-adresse, $1. De åbner en loginside, og du godkender den i denne browser."
   }
 }

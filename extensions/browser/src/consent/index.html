@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="consentTitle">Approve sign-in</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <img class="logo" src="/icons/icon-48.png" alt="" width="40" height="40" />
+        <h1 data-i18n="consentTitle">Approve sign-in</h1>
+      </header>
+
+      <section id="request" class="card" hidden>
+        <p id="lede" class="lede"></p>
+        <p id="identity" class="hint"></p>
+        <dl class="facts">
+          <dt data-i18n="consentRedirectLabel">After approval</dt>
+          <dd id="redirect"></dd>
+          <dt data-i18n="consentRelayLabel">Relay</dt>
+          <dd id="relay"></dd>
+        </dl>
+        <p id="local-warning" class="warning" hidden data-i18n="consentLocalWarning">Only allow this if you just started signing in from an app on this computer.</p>
+        <div class="code-box">
+          <span class="code-label" data-i18n="consentCodeLabel">Pairing code</span>
+          <strong id="code" class="code"></strong>
+        </div>
+        <p class="check" data-i18n="consentCodeCheck">Only allow if the sign-in page you just opened shows this same code. If you did not start a sign-in, deny.</p>
+        <div class="actions">
+          <button type="button" id="deny" class="secondary" data-i18n="consentDeny">Deny</button>
+          <button type="button" id="allow" data-i18n="consentAllow">Allow</button>
+        </div>
+      </section>
+
+      <section id="done" class="card" hidden>
+        <p id="done-text" class="lede" role="status"></p>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

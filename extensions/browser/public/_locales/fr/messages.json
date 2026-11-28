@@ -385,5 +385,74 @@
   },
   "remoteAgentsHint": {
     "message": "Donnez aux agents le jeton d'agent du relais, jamais le jeton du navigateur. Définissez-le dans $1 là où l'agent s'exécute, puis exécutez ceci pour ajouter le relais à Claude Code, ou ajoutez le JSON à la configuration MCP d'un autre agent."
+  },
+  "consentTitle": {
+    "message": "Approuver la connexion"
+  },
+  "consentLede": {
+    "message": "$1 veut utiliser ce navigateur"
+  },
+  "clientVerified": {
+    "message": "Identifié par $1"
+  },
+  "clientUnverified": {
+    "message": "Nom non vérifié"
+  },
+  "consentRedirectLabel": {
+    "message": "Après approbation"
+  },
+  "consentRedirectWeb": {
+    "message": "Vous renvoie vers $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Vous renvoie vers une application de cet ordinateur"
+  },
+  "consentRelayLabel": {
+    "message": "Relais"
+  },
+  "consentLocalWarning": {
+    "message": "N'autorisez que si vous venez de lancer une connexion depuis une application de cet ordinateur."
+  },
+  "consentCodeLabel": {
+    "message": "Code d'association"
+  },
+  "consentCodeCheck": {
+    "message": "N'autorisez que si la page de connexion que vous venez d'ouvrir affiche ce même code. Si vous n'avez lancé aucune connexion, refusez."
+  },
+  "consentAllow": {
+    "message": "Autoriser"
+  },
+  "consentDeny": {
+    "message": "Refuser"
+  },
+  "consentAllowed": {
+    "message": "Autorisé. Revenez à la page de connexion pour terminer."
+  },
+  "consentDenied": {
+    "message": "Refusé. Vous pouvez fermer cet onglet et la page de connexion."
+  },
+  "consentGone": {
+    "message": "Cette demande de connexion n'est plus en attente."
+  },
+  "remoteGrantsHeading": {
+    "message": "Agents connectés"
+  },
+  "grantRedirectWeb": {
+    "message": "Connecté via $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Connecté depuis une application de cet ordinateur"
+  },
+  "grantApproved": {
+    "message": "Approuvé $1"
+  },
+  "grantLastUsed": {
+    "message": "Dernière utilisation $1"
+  },
+  "grantSignOut": {
+    "message": "Déconnecter"
+  },
+  "remoteOAuthHint": {
+    "message": "Les agents compatibles OAuth, comme les connecteurs Claude, n'ont besoin que de l'adresse MCP du relais, $1. Ils ouvrent une page de connexion, que vous approuvez dans ce navigateur."
   }
 }

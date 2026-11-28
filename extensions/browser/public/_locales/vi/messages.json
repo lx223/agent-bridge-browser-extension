@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Hãy cung cấp cho tác nhân mã tác nhân của máy chủ chuyển tiếp, tuyệt đối không dùng mã trình duyệt. Đặt mã làm $1 ở nơi tác nhân chạy, rồi chạy lệnh này để thêm máy chủ chuyển tiếp vào Claude Code, hoặc thêm JSON vào cấu hình MCP của tác nhân khác."
+  },
+  "consentTitle": {
+    "message": "Phê duyệt đăng nhập"
+  },
+  "consentLede": {
+    "message": "$1 muốn sử dụng trình duyệt này"
+  },
+  "clientVerified": {
+    "message": "Được xác định bởi $1"
+  },
+  "clientUnverified": {
+    "message": "Tên chưa được xác minh"
+  },
+  "consentRedirectLabel": {
+    "message": "Sau khi phê duyệt"
+  },
+  "consentRedirectWeb": {
+    "message": "Đưa bạn trở lại $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Đưa bạn trở lại một ứng dụng trên máy tính này"
+  },
+  "consentRelayLabel": {
+    "message": "Máy chủ chuyển tiếp"
+  },
+  "consentLocalWarning": {
+    "message": "Chỉ cho phép nếu bạn vừa bắt đầu đăng nhập từ một ứng dụng trên máy tính này."
+  },
+  "consentCodeLabel": {
+    "message": "Mã ghép nối"
+  },
+  "consentCodeCheck": {
+    "message": "Chỉ cho phép nếu trang đăng nhập bạn vừa mở hiển thị đúng mã này. Nếu bạn không bắt đầu đăng nhập, hãy từ chối."
+  },
+  "consentAllow": {
+    "message": "Cho phép"
+  },
+  "consentDeny": {
+    "message": "Từ chối"
+  },
+  "consentAllowed": {
+    "message": "Đã cho phép. Hãy quay lại trang đăng nhập để hoàn tất."
+  },
+  "consentDenied": {
+    "message": "Đã từ chối. Bạn có thể đóng thẻ này và trang đăng nhập."
+  },
+  "consentGone": {
+    "message": "Yêu cầu đăng nhập này không còn chờ nữa."
+  },
+  "remoteGrantsHeading": {
+    "message": "Tác nhân đã đăng nhập"
+  },
+  "grantRedirectWeb": {
+    "message": "Đăng nhập qua $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Đăng nhập từ một ứng dụng trên máy tính này"
+  },
+  "grantApproved": {
+    "message": "Đã phê duyệt $1"
+  },
+  "grantLastUsed": {
+    "message": "Dùng lần cuối $1"
+  },
+  "grantSignOut": {
+    "message": "Đăng xuất"
+  },
+  "remoteOAuthHint": {
+    "message": "Các tác nhân hỗ trợ OAuth, như trình kết nối của Claude, chỉ cần địa chỉ MCP của máy chủ chuyển tiếp, $1. Chúng mở một trang đăng nhập và bạn phê duyệt trong trình duyệt này."
   }
 }

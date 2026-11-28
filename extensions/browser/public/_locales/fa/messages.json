@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "توکن عاملِ سرور رله را به عامل‌ها بدهید، هرگز توکن مرورگر را. آن را در جایی که عامل اجرا می‌شود به‌صورت $1 تنظیم کنید، سپس این را اجرا کنید تا سرور رله به Claude Code اضافه شود، یا JSON را به پیکربندی MCP عامل دیگری اضافه کنید."
+  },
+  "consentTitle": {
+    "message": "تأیید ورود"
+  },
+  "consentLede": {
+    "message": "$1 می‌خواهد از این مرورگر استفاده کند"
+  },
+  "clientVerified": {
+    "message": "شناسایی‌شده توسط $1"
+  },
+  "clientUnverified": {
+    "message": "نام تأیید نشده است"
+  },
+  "consentRedirectLabel": {
+    "message": "پس از تأیید"
+  },
+  "consentRedirectWeb": {
+    "message": "شما را به $1 برمی‌گرداند"
+  },
+  "consentRedirectLocal": {
+    "message": "شما را به برنامه‌ای در این رایانه برمی‌گرداند"
+  },
+  "consentRelayLabel": {
+    "message": "سرور رله"
+  },
+  "consentLocalWarning": {
+    "message": "فقط اگر همین حالا ورود را از برنامه‌ای در این رایانه شروع کرده‌اید اجازه دهید."
+  },
+  "consentCodeLabel": {
+    "message": "کد جفت‌سازی"
+  },
+  "consentCodeCheck": {
+    "message": "فقط اگر صفحهٔ ورودی که همین حالا باز کرده‌اید همین کد را نشان می‌دهد اجازه دهید. اگر ورودی را شروع نکرده‌اید، رد کنید."
+  },
+  "consentAllow": {
+    "message": "اجازه دادن"
+  },
+  "consentDeny": {
+    "message": "رد کردن"
+  },
+  "consentAllowed": {
+    "message": "اجازه داده شد. برای پایان کار به صفحهٔ ورود برگردید."
+  },
+  "consentDenied": {
+    "message": "رد شد. می‌توانید این زبانه و صفحهٔ ورود را ببندید."
+  },
+  "consentGone": {
+    "message": "این درخواست ورود دیگر در انتظار نیست."
+  },
+  "remoteGrantsHeading": {
+    "message": "عامل‌های واردشده"
+  },
+  "grantRedirectWeb": {
+    "message": "از طریق $1 وارد شده"
+  },
+  "grantRedirectLocal": {
+    "message": "از برنامه‌ای در این رایانه وارد شده"
+  },
+  "grantApproved": {
+    "message": "تأییدشده $1"
+  },
+  "grantLastUsed": {
+    "message": "آخرین استفاده $1"
+  },
+  "grantSignOut": {
+    "message": "خروج"
+  },
+  "remoteOAuthHint": {
+    "message": "عامل‌هایی که از OAuth پشتیبانی می‌کنند، مانند رابط‌های Claude، فقط به نشانی MCP سرور رله، $1، نیاز دارند. آن‌ها صفحهٔ ورودی باز می‌کنند و شما آن را در این مرورگر تأیید می‌کنید."
   }
 }

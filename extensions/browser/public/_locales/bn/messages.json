@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "এজেন্টদের রিলে সার্ভারের এজেন্ট টোকেন দিন, কখনো ব্রাউজার টোকেন নয়। এজেন্ট যেখানে চলে সেখানে এটি $1 হিসেবে সেট করুন, তারপর রিলে সার্ভারটি Claude Code-এ যোগ করতে এটি চালান, অথবা অন্য কোনো এজেন্টের MCP কনফিগারেশনে JSON যোগ করুন।"
+  },
+  "consentTitle": {
+    "message": "সাইন-ইন অনুমোদন করুন"
+  },
+  "consentLede": {
+    "message": "$1 এই ব্রাউজার ব্যবহার করতে চায়"
+  },
+  "clientVerified": {
+    "message": "$1 দ্বারা শনাক্ত"
+  },
+  "clientUnverified": {
+    "message": "নাম যাচাই করা হয়নি"
+  },
+  "consentRedirectLabel": {
+    "message": "অনুমোদনের পরে"
+  },
+  "consentRedirectWeb": {
+    "message": "আপনাকে $1-এ ফিরিয়ে নেয়"
+  },
+  "consentRedirectLocal": {
+    "message": "আপনাকে এই কম্পিউটারের একটি অ্যাপে ফিরিয়ে নেয়"
+  },
+  "consentRelayLabel": {
+    "message": "রিলে সার্ভার"
+  },
+  "consentLocalWarning": {
+    "message": "শুধু তখনই অনুমতি দিন যদি আপনি এইমাত্র এই কম্পিউটারের কোনো অ্যাপ থেকে সাইন ইন শুরু করে থাকেন।"
+  },
+  "consentCodeLabel": {
+    "message": "পেয়ারিং কোড"
+  },
+  "consentCodeCheck": {
+    "message": "শুধু তখনই অনুমতি দিন যদি আপনি এইমাত্র যে সাইন-ইন পেজ খুলেছেন সেটি এই একই কোড দেখায়। আপনি সাইন ইন শুরু না করে থাকলে প্রত্যাখ্যান করুন।"
+  },
+  "consentAllow": {
+    "message": "অনুমতি দিন"
+  },
+  "consentDeny": {
+    "message": "প্রত্যাখ্যান করুন"
+  },
+  "consentAllowed": {
+    "message": "অনুমতি দেওয়া হয়েছে। শেষ করতে সাইন-ইন পেজে ফিরে যান।"
+  },
+  "consentDenied": {
+    "message": "প্রত্যাখ্যান করা হয়েছে। আপনি এই ট্যাব এবং সাইন-ইন পেজ বন্ধ করতে পারেন।"
+  },
+  "consentGone": {
+    "message": "এই সাইন-ইন অনুরোধটি আর অপেক্ষা করছে না।"
+  },
+  "remoteGrantsHeading": {
+    "message": "সাইন-ইন করা এজেন্ট"
+  },
+  "grantRedirectWeb": {
+    "message": "$1-এর মাধ্যমে সাইন ইন করেছে"
+  },
+  "grantRedirectLocal": {
+    "message": "এই কম্পিউটারের একটি অ্যাপ থেকে সাইন ইন করেছে"
+  },
+  "grantApproved": {
+    "message": "অনুমোদিত $1"
+  },
+  "grantLastUsed": {
+    "message": "শেষ ব্যবহার $1"
+  },
+  "grantSignOut": {
+    "message": "সাইন আউট"
+  },
+  "remoteOAuthHint": {
+    "message": "যেসব এজেন্ট OAuth সমর্থন করে, যেমন Claude connectors, তাদের শুধু রিলে সার্ভারের MCP ঠিকানা $1 দরকার। তারা একটি সাইন-ইন পেজ খোলে, আর আপনি এই ব্রাউজারে সেটি অনুমোদন করেন।"
   }
 }

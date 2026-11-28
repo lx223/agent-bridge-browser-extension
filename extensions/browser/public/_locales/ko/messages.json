@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "에이전트에게는 릴레이의 에이전트 토큰을 제공하고, 브라우저 토큰은 절대 제공하지 마세요. 에이전트가 실행되는 곳의 $1에 설정한 다음, 이 명령을 실행해 릴레이를 Claude Code에 추가하고, 다른 에이전트라면 JSON을 MCP 구성에 추가하세요."
+  },
+  "consentTitle": {
+    "message": "로그인 승인"
+  },
+  "consentLede": {
+    "message": "$1에서 이 브라우저를 사용하려고 합니다"
+  },
+  "clientVerified": {
+    "message": "$1에서 확인됨"
+  },
+  "clientUnverified": {
+    "message": "이름이 확인되지 않음"
+  },
+  "consentRedirectLabel": {
+    "message": "승인 후"
+  },
+  "consentRedirectWeb": {
+    "message": "$1(으)로 돌아갑니다"
+  },
+  "consentRedirectLocal": {
+    "message": "이 컴퓨터의 앱으로 돌아갑니다"
+  },
+  "consentRelayLabel": {
+    "message": "릴레이"
+  },
+  "consentLocalWarning": {
+    "message": "방금 이 컴퓨터의 앱에서 로그인을 시작한 경우에만 허용하세요."
+  },
+  "consentCodeLabel": {
+    "message": "페어링 코드"
+  },
+  "consentCodeCheck": {
+    "message": "방금 연 로그인 페이지에 같은 코드가 표시되는 경우에만 허용하세요. 로그인을 시작하지 않았다면 거부하세요."
+  },
+  "consentAllow": {
+    "message": "허용"
+  },
+  "consentDeny": {
+    "message": "거부"
+  },
+  "consentAllowed": {
+    "message": "허용했습니다. 로그인 페이지로 돌아가 마무리하세요."
+  },
+  "consentDenied": {
+    "message": "거부했습니다. 이 탭과 로그인 페이지를 닫아도 됩니다."
+  },
+  "consentGone": {
+    "message": "이 로그인 요청은 더 이상 대기 중이 아닙니다."
+  },
+  "remoteGrantsHeading": {
+    "message": "로그인한 에이전트"
+  },
+  "grantRedirectWeb": {
+    "message": "$1을(를) 통해 로그인"
+  },
+  "grantRedirectLocal": {
+    "message": "이 컴퓨터의 앱에서 로그인"
+  },
+  "grantApproved": {
+    "message": "$1 승인됨"
+  },
+  "grantLastUsed": {
+    "message": "마지막 사용 $1"
+  },
+  "grantSignOut": {
+    "message": "로그아웃"
+  },
+  "remoteOAuthHint": {
+    "message": "Claude 커넥터처럼 OAuth를 지원하는 에이전트는 릴레이의 MCP 주소 $1만 있으면 됩니다. 에이전트가 로그인 페이지를 열면 이 브라우저에서 승인합니다."
   }
 }

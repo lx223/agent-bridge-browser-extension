@@ -9,6 +9,10 @@ import WebSocket, { WebSocketServer } from 'ws';
 import {
   AGENT_TOKEN_ENV,
   BROWSER_TOKEN_ENV,
+  CONSENT_ASK_METHOD,
+  CONSENT_CANCEL_METHOD,
+  consentResult,
+  helloMessage,
   newRemoteNonce,
   newRemoteToken,
   REMOTE_EXTENSION_PATH,
@@ -18,13 +22,17 @@ import {
   remoteAuthMessage,
   normalizeRelayHost,
   remoteProof,
+  remoteRevokeMessage,
   remoteTokenProblem,
   type AgentInfo,
+  type RemoteGrantsMessage,
   type RemoteChallengeMessage,
   type RemoteWelcomeMessage,
 } from '@agent-browser-bridge/protocol';
 import { ExtensionBridge, type BrowserBridge } from './bridge.ts';
+import type { MetadataFetcher } from './clientMetadata.ts';
 import { createMcpServer } from './mcp.ts';
+import { OAuthServer, type ConsentRequest, type OAuthLimits } from './oauth.ts';
 
 export interface RemoteServerOptions {
   port: number;
@@ -45,6 +53,9 @@ export interface RemoteServerOptions {
   requestTimeoutMs?: number;
   failureDelayMs?: (failures: number) => number;
   maxDelayedFailures?: number;
+  dataDir?: string;
+  fetchClientMetadata?: MetadataFetcher;
+  oauthLimits?: Partial<OAuthLimits>;
 }
 
 interface Session {
@@ -90,6 +101,7 @@ class HttpError extends Error {
     readonly status: number,
     message: string,
     readonly code = JSON_RPC_INVALID_REQUEST,
+    readonly headers: Record<string, string> = {},
   ) {
     super(message);
   }
@@ -133,8 +145,8 @@ function readBody(req: IncomingMessage, limit: number): Promise<unknown> {
 
 function sendError(res: ServerResponse, error: HttpError) {
   if (res.headersSent) return;
-  const headers: Record<string, string> = { 'content-type': 'application/json' };
-  if (error.status === 401) headers['www-authenticate'] = 'Bearer realm="agent-browser-bridge"';
+  const headers: Record<string, string> = { 'content-type': 'application/json', ...error.headers };
+  if (error.status === 401) headers['www-authenticate'] ??= 'Bearer realm="agent-browser-bridge"';
   res.writeHead(error.status, headers).end(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: error.code, message: error.message } }));
 }
 
@@ -193,6 +205,7 @@ export class RemoteServer {
   private readonly browsers = new Set<WebSocket>();
   private readonly sessions = new Map<string, Session>();
   private readonly gate: FailureGate;
+  private readonly oauth?: OAuthServer;
   private readonly log: (msg: string) => void;
   private sweeper?: NodeJS.Timeout;
 
@@ -213,6 +226,18 @@ export class RemoteServer {
       notConnectedMessage: notConnectedRemotely,
       ...(opts.requestTimeoutMs !== undefined && { requestTimeoutMs: opts.requestTimeoutMs }),
     });
+    if (opts.publicHost) {
+      this.oauth = new OAuthServer({
+        publicHost: opts.publicHost,
+        owner: { reachable: () => this.bridge.status().state === 'connected', ask: (request, signal) => this.askOwner(request, signal) },
+        log: this.log,
+        failed: (req, what) => this.gate.failed(clientOf(req), what),
+        onGrantsChanged: () => this.sendGrants(),
+        ...(opts.dataDir !== undefined && { dataDir: opts.dataDir }),
+        ...(opts.fetchClientMetadata && { fetchMetadata: opts.fetchClientMetadata }),
+        ...(opts.oauthLimits && { limits: opts.oauthLimits }),
+      });
+    }
     this.http = createServer((req, res) => void this.handleHttp(req, res));
     this.http.headersTimeout = 20_000;
     this.http.requestTimeout = 60_000;
@@ -233,12 +258,13 @@ export class RemoteServer {
     this.sweeper.unref();
     const address = this.http.address();
     const port = typeof address === 'object' && address ? address.port : this.opts.port;
-    this.log(`Relay listening on http://${this.opts.host}:${port} (MCP at ${REMOTE_MCP_PATH}, browsers at ${REMOTE_EXTENSION_PATH})`);
+    this.log(`Relay listening on http://${this.opts.host}:${port} (MCP at ${REMOTE_MCP_PATH}, browsers at ${REMOTE_EXTENSION_PATH}${this.oauth ? `, OAuth issuer ${this.oauth.issuer}` : ''})`);
     return port;
   }
 
   async stop(): Promise<void> {
     clearInterval(this.sweeper);
+    this.oauth?.stop();
     await Promise.all([...this.sessions.values()].map((session) => session.transport.close().catch(() => undefined)));
     await this.bridge.stop();
     for (const client of this.wss.clients) client.terminate();
@@ -326,6 +352,7 @@ export class RemoteServer {
       return;
     }
     this.browsers.add(ws);
+    ws.on('message', (raw) => this.fromBrowser(ws, raw));
     ws.on('close', () => {
       this.browsers.delete(ws);
       this.log(`Browser left (${this.browsers.size} connected)`);
@@ -334,12 +361,69 @@ export class RemoteServer {
     this.log(`Browser joined from ${client} (${this.browsers.size} connected)`);
   }
 
+  private fromBrowser(ws: WebSocket, raw: WebSocket.RawData) {
+    if (!this.oauth) return;
+    const message = parseJson(raw);
+    if (helloMessage.safeParse(message).success) {
+      this.sendGrants(ws);
+      return;
+    }
+    const revoke = remoteRevokeMessage.safeParse(message);
+    if (revoke.success) this.oauth.revoke(revoke.data.grantId);
+  }
+
+  private sendGrants(only?: WebSocket) {
+    if (!this.oauth) return;
+    const message: RemoteGrantsMessage = { type: 'remoteGrants', grants: this.oauth.grantList() };
+    const text = JSON.stringify(message);
+    for (const ws of only ? [only] : this.browsers) if (ws.readyState === WebSocket.OPEN) ws.send(text);
+  }
+
+  private askOwner(request: ConsentRequest, signal: AbortSignal): Promise<'allow' | 'deny'> {
+    const status = this.bridge.status();
+    const browsers = status.state === 'error' ? [] : status.browsers;
+    if (!browsers.length || signal.aborted) return Promise.resolve('deny');
+    return new Promise((resolve) => {
+      let unanswered = browsers.length;
+      let settled = false;
+      const finish = (answer: 'allow' | 'deny') => {
+        if (settled) return;
+        settled = true;
+        signal.removeEventListener('abort', onAbort);
+        for (const hello of browsers) {
+          void this.bridge.request(hello.browser, CONSENT_CANCEL_METHOD, { consentId: request.consentId }, null, hello.instanceId).catch(() => undefined);
+        }
+        resolve(answer);
+      };
+      const onAbort = () => finish('deny');
+      signal.addEventListener('abort', onAbort);
+      const noAnswer = () => {
+        if (--unanswered === 0) finish('deny');
+      };
+      for (const hello of browsers) {
+        this.bridge.request(hello.browser, CONSENT_ASK_METHOD, request, null, hello.instanceId).then((result) => {
+          const parsed = consentResult.safeParse(result);
+          const answer = parsed.success ? parsed.data.answer : undefined;
+          if (answer === 'allow' || answer === 'deny') finish(answer);
+          else noAnswer();
+        }, (err: unknown) => {
+          this.log(`Could not ask ${hello.browser} to approve a sign-in: ${err instanceof Error ? err.message : String(err)}`);
+          noAnswer();
+        });
+      }
+    });
+  }
+
   private async handleHttp(req: IncomingMessage, res: ServerResponse) {
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
     try {
       const path = pathOf(req);
       if (path === '/healthz') {
         res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ ok: true }));
+        return;
+      }
+      if (this.oauth?.handles(path)) {
+        await this.oauth.handle(req, res, path);
         return;
       }
       if (path !== REMOTE_MCP_PATH) throw new HttpError(404, 'Not found');
@@ -356,11 +440,17 @@ export class RemoteServer {
   private async authorize(req: IncomingMessage, res: ServerResponse) {
     const token = bearerToken(req);
     if (token && sameSecret(token, this.opts.agentToken)) return;
-    if (!(await this.gate.failed(clientOf(req), 'an agent'))) {
+    if (token && this.oauth?.verify(token)) return;
+    const discovery = this.oauth !== undefined && token === undefined;
+    if (!discovery && !(await this.gate.failed(clientOf(req), 'an agent'))) {
       res.destroy();
       throw new HttpError(429, 'Too many failed attempts');
     }
-    throw new HttpError(401, 'Missing or wrong agent token. Send the relay\'s agent token as "Authorization: Bearer <token>".', JSON_RPC_UNAUTHORIZED);
+    const headers: Record<string, string> = this.oauth ? { 'www-authenticate': this.oauth.challenge(token !== undefined) } : {};
+    const message = this.oauth
+      ? 'Sign in with OAuth, or send the relay\'s agent token as "Authorization: Bearer <token>".'
+      : 'Missing or wrong agent token. Send the relay\'s agent token as "Authorization: Bearer <token>".';
+    throw new HttpError(401, message, JSON_RPC_UNAUTHORIZED, headers);
   }
 
   private async handleMcp(req: IncomingMessage, res: ServerResponse) {
@@ -421,12 +511,14 @@ export class RemoteServer {
       if (now - session.lastSeen > idleMs) void session.transport.close().catch(() => undefined);
     }
     this.gate.forgetOld(now);
+    this.oauth?.sweep();
   }
 }
 
 const usage = `Usage: agent-browser-bridge-mcp [stdio]
        agent-browser-bridge-mcp http [--port <port>] [--host <address>]
                                      [--public-host <name>] [--extension-id <id>]
+                                     [--data-dir <path>]
        agent-browser-bridge-mcp tokens
 
 stdio (default)  Serve one agent over standard input and output, and connect to
@@ -443,8 +535,12 @@ http             Run a relay that your browser connects to over the internet and
                  name in the address browsers use, such as relay.example.com;
                  the browser and relay prove the token for that name, so a
                  look-alike relay cannot pass browsers on to this one.
+                 With --public-host set, agents can also sign in with OAuth,
+                 approving each sign-in in the connected browser.
                  --extension-id (or $AGENT_BROWSER_BRIDGE_EXTENSION_ID) only
                  accepts browsers running that extension id.
+                 --data-dir (or $AGENT_BROWSER_BRIDGE_DATA_DIR) keeps OAuth
+                 sign-ins in that directory across restarts.
 tokens           Print a new pair of random tokens to put in the environment.`;
 
 export { usage as cliUsage };
@@ -454,6 +550,7 @@ export interface HttpArgs {
   host: string;
   extensionId?: string;
   publicHost?: string;
+  dataDir?: string;
 }
 
 export function parseHttpArgs(args: string[], env: Record<string, string | undefined>): HttpArgs {
@@ -461,6 +558,7 @@ export function parseHttpArgs(args: string[], env: Record<string, string | undef
   let host = env.HOST ?? '127.0.0.1';
   let extensionId = env.AGENT_BROWSER_BRIDGE_EXTENSION_ID || undefined;
   let publicHost = env.AGENT_BROWSER_BRIDGE_PUBLIC_HOST || undefined;
+  let dataDir = env.AGENT_BROWSER_BRIDGE_DATA_DIR || undefined;
   for (let index = 0; index < args.length; index++) {
     const arg = args[index]!;
     const [flag, inline] = arg.split('=', 2) as [string, string | undefined];
@@ -473,12 +571,20 @@ export function parseHttpArgs(args: string[], env: Record<string, string | undef
     else if (flag === '--host') host = value();
     else if (flag === '--extension-id') extensionId = value();
     else if (flag === '--public-host') publicHost = value();
+    else if (flag === '--data-dir') dataDir = value();
     else throw new Error(`Unknown option ${arg}\n\n${usage}`);
   }
   const parsed = Number(port);
   if (!Number.isInteger(parsed) || parsed < 0 || parsed > 65_535) throw new Error(`Invalid port ${port}\n\n${usage}`);
   if (publicHost !== undefined && !/^[a-z0-9.-]+(:\d{1,5})?$/i.test(publicHost)) throw new Error(`Invalid public host ${publicHost}: give the host name browsers use, such as relay.example.com\n\n${usage}`);
-  return { port: parsed, host, ...(extensionId && { extensionId }), ...(publicHost && { publicHost: publicHost.toLowerCase() }) };
+  if (dataDir !== undefined && !publicHost) throw new Error(`--data-dir keeps OAuth sign-ins, which need --public-host\n\n${usage}`);
+  return {
+    port: parsed,
+    host,
+    ...(extensionId && { extensionId }),
+    ...(publicHost && { publicHost: publicHost.toLowerCase() }),
+    ...(dataDir && { dataDir }),
+  };
 }
 
 export function readSecret(env: Record<string, string | undefined>, name: string, readFile: (path: string) => string = (path) => readFileSync(path, 'utf8')) {
@@ -507,10 +613,11 @@ export const tokensOutput = (agent = newRemoteToken(), browser = newRemoteToken(
 
 export async function runRemoteServer(args: string[], version: string, env: Record<string, string | undefined> = process.env) {
   const log = (msg: string) => process.stderr.write(`[agent-browser-bridge] ${msg}\n`);
-  const { port, host, extensionId, publicHost } = parseHttpArgs(args, env);
+  const { port, host, extensionId, publicHost, dataDir } = parseHttpArgs(args, env);
   const tokens = loadTokens(env);
-  const server = new RemoteServer({ port, host, version, ...tokens, ...(extensionId && { extensionId }), ...(publicHost && { publicHost }), log });
-  if (!publicHost) log('No --public-host set: browsers are checked against the Host header. Set it to the host name browsers use, such as relay.example.com.');
+  const server = new RemoteServer({ port, host, version, ...tokens, ...(extensionId && { extensionId }), ...(publicHost && { publicHost }), ...(dataDir && { dataDir }), log });
+  if (!publicHost) log('No --public-host set: browsers are checked against the Host header, and OAuth sign-in is off. Set it to the host name browsers use, such as relay.example.com.');
+  else if (!dataDir) log('No --data-dir set: OAuth sign-ins are kept in memory, so agents sign in again after a restart.');
   await server.start();
   const shutdown = async () => {
     log('Shutting down');

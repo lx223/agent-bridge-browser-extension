@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Andke agentidele vahendusserveri agendi pääsuluba, mitte kunagi brauseri pääsuluba. Määrake see kui $1 seal, kus agent töötab, seejärel käivitage see käsk, et lisada vahendusserver Claude Code'i, või lisage JSON mõne teise agendi MCP konfiguratsiooni."
+  },
+  "consentTitle": {
+    "message": "Kinnita sisselogimine"
+  },
+  "consentLede": {
+    "message": "$1 soovib seda brauserit kasutada"
+  },
+  "clientVerified": {
+    "message": "Tuvastatud domeeniga $1"
+  },
+  "clientUnverified": {
+    "message": "Nimi pole kinnitatud"
+  },
+  "consentRedirectLabel": {
+    "message": "Pärast kinnitamist"
+  },
+  "consentRedirectWeb": {
+    "message": "Viib teid tagasi saidile $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Viib teid tagasi selle arvuti rakendusse"
+  },
+  "consentRelayLabel": {
+    "message": "Vahendusserver"
+  },
+  "consentLocalWarning": {
+    "message": "Lubage ainult siis, kui alustasite just sisselogimist selle arvuti rakendusest."
+  },
+  "consentCodeLabel": {
+    "message": "Sidumiskood"
+  },
+  "consentCodeCheck": {
+    "message": "Lubage ainult siis, kui äsja avatud sisselogimisleht näitab sama koodi. Kui te sisselogimist ei alustanud, keelake."
+  },
+  "consentAllow": {
+    "message": "Luba"
+  },
+  "consentDeny": {
+    "message": "Keela"
+  },
+  "consentAllowed": {
+    "message": "Lubatud. Lõpetamiseks minge tagasi sisselogimislehele."
+  },
+  "consentDenied": {
+    "message": "Keelatud. Võite selle vahelehe ja sisselogimislehe sulgeda."
+  },
+  "consentGone": {
+    "message": "See sisselogimistaotlus enam ei oota."
+  },
+  "remoteGrantsHeading": {
+    "message": "Sisse logitud agendid"
+  },
+  "grantRedirectWeb": {
+    "message": "Sisse logitud saidi $1 kaudu"
+  },
+  "grantRedirectLocal": {
+    "message": "Sisse logitud selle arvuti rakendusest"
+  },
+  "grantApproved": {
+    "message": "Kinnitatud $1"
+  },
+  "grantLastUsed": {
+    "message": "Viimati kasutatud $1"
+  },
+  "grantSignOut": {
+    "message": "Logi välja"
+  },
+  "remoteOAuthHint": {
+    "message": "OAuthi toetavad agendid, näiteks Claude'i konnektorid, vajavad ainult vahendusserveri MCP-aadressi $1. Need avavad sisselogimislehe ja teie kinnitate selle selles brauseris."
   }
 }

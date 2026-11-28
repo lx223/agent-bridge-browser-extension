@@ -385,5 +385,74 @@
   },
   "remoteAgentsHint": {
     "message": "Dai agli agenti il token degli agenti del relay, mai il token del browser. Impostalo come $1 dove è in esecuzione l'agente, poi esegui questo comando per aggiungere il relay a Claude Code, oppure aggiungi il JSON alla configurazione MCP di un altro agente."
+  },
+  "consentTitle": {
+    "message": "Approva l'accesso"
+  },
+  "consentLede": {
+    "message": "$1 vuole usare questo browser"
+  },
+  "clientVerified": {
+    "message": "Identificato da $1"
+  },
+  "clientUnverified": {
+    "message": "Nome non verificato"
+  },
+  "consentRedirectLabel": {
+    "message": "Dopo l'approvazione"
+  },
+  "consentRedirectWeb": {
+    "message": "Ti riporta a $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Ti riporta a un'app su questo computer"
+  },
+  "consentRelayLabel": {
+    "message": "Relay"
+  },
+  "consentLocalWarning": {
+    "message": "Consenti solo se hai appena iniziato l'accesso da un'app su questo computer."
+  },
+  "consentCodeLabel": {
+    "message": "Codice di abbinamento"
+  },
+  "consentCodeCheck": {
+    "message": "Consenti solo se la pagina di accesso che hai appena aperto mostra questo stesso codice. Se non hai iniziato un accesso, nega."
+  },
+  "consentAllow": {
+    "message": "Consenti"
+  },
+  "consentDeny": {
+    "message": "Nega"
+  },
+  "consentAllowed": {
+    "message": "Consentito. Torna alla pagina di accesso per completare."
+  },
+  "consentDenied": {
+    "message": "Negato. Puoi chiudere questa scheda e la pagina di accesso."
+  },
+  "consentGone": {
+    "message": "Questa richiesta di accesso non è più in attesa."
+  },
+  "remoteGrantsHeading": {
+    "message": "Agenti che hanno eseguito l'accesso"
+  },
+  "grantRedirectWeb": {
+    "message": "Accesso tramite $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Accesso da un'app su questo computer"
+  },
+  "grantApproved": {
+    "message": "Approvato $1"
+  },
+  "grantLastUsed": {
+    "message": "Ultimo utilizzo $1"
+  },
+  "grantSignOut": {
+    "message": "Esci"
+  },
+  "remoteOAuthHint": {
+    "message": "Gli agenti che supportano OAuth, come i connettori di Claude, hanno bisogno solo dell'indirizzo MCP del relay, $1. Aprono una pagina di accesso e tu la approvi in questo browser."
   }
 }

@@ -158,8 +158,13 @@
             <strong id="remote-status-text"></strong>
           </div>
           <ul id="remote-agents" class="agents" hidden></ul>
+          <div id="remote-grants-box" class="remote-grants" hidden>
+            <h3 data-i18n="remoteGrantsHeading">Signed-in agents</h3>
+            <ul id="remote-grants" class="agents"></ul>
+          </div>
 
           <h3 data-i18n="remoteAgentsHeading">Connect an agent</h3>
+          <p class="hint" data-i18n="remoteOAuthHint">Agents that support OAuth, such as Claude connectors, only need the relay's MCP address, <code id="remote-mcp-url">https://relay.example.com/mcp</code>. They open a sign-in page, and you approve it in this browser.</p>
           <p class="hint" data-i18n="remoteAgentsHint">Give agents the relay's agent token, never the browser token. Set it as <code>AGENT_BROWSER_BRIDGE_AGENT_TOKEN</code> where the agent runs, then run this to add the relay to Claude Code, or add the JSON to another agent's MCP configuration.</p>
           <div class="snippet"><code id="remote-claude-code"></code><button class="secondary" data-copy="remote-claude-code" data-i18n="copy">Copy</button></div>
           <div class="snippet block"><pre id="remote-json"></pre><button class="secondary" data-copy="remote-json" data-i18n="copy">Copy</button></div>

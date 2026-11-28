@@ -196,3 +196,11 @@ h3 { font-size: 15px; margin: 8px 0 0; }
 .privacy.remote-on > p[data-browser] { display: none !important; }
 .status[data-state='problem'] { background: color-mix(in srgb, var(--danger, #d93025) 12%, transparent); }
 .status[data-state='problem'] .dot { background: var(--danger, #d93025); box-shadow: none; animation: none; }
+#remote-grants { border: 1px solid var(--border); border-radius: 8px; }
+#remote-grants .session:first-child { border-top: 0; }
+.grant { display: flex; align-items: center; gap: 12px; padding-left: 18px; }
+.grant-text { flex: 1; min-width: 0; }
+.grant .session-head::before { display: none; }
+.grant-identity { font-size: 13px; color: var(--muted); }
+.grant-identity.unverified { color: var(--wait); }
+.remote-grants { display: flex; flex-direction: column; gap: 8px; }

@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Ajanlara aktarma sunucusunun ajan belirtecini verin, asla tarayıcı belirtecini vermeyin. Ajanın çalıştığı yerde bunu $1 olarak ayarlayın, ardından aktarma sunucusunu Claude Code'a eklemek için bunu çalıştırın veya JSON'u başka bir ajanın MCP yapılandırmasına ekleyin."
+  },
+  "consentTitle": {
+    "message": "Oturum açmayı onayla"
+  },
+  "consentLede": {
+    "message": "$1 bu tarayıcıyı kullanmak istiyor"
+  },
+  "clientVerified": {
+    "message": "$1 tarafından tanımlandı"
+  },
+  "clientUnverified": {
+    "message": "Ad doğrulanmadı"
+  },
+  "consentRedirectLabel": {
+    "message": "Onaydan sonra"
+  },
+  "consentRedirectWeb": {
+    "message": "Sizi $1 adresine geri gönderir"
+  },
+  "consentRedirectLocal": {
+    "message": "Sizi bu bilgisayardaki bir uygulamaya geri gönderir"
+  },
+  "consentRelayLabel": {
+    "message": "Aktarma sunucusu"
+  },
+  "consentLocalWarning": {
+    "message": "Yalnızca bu bilgisayardaki bir uygulamadan az önce oturum açmaya başladıysanız izin verin."
+  },
+  "consentCodeLabel": {
+    "message": "Eşleştirme kodu"
+  },
+  "consentCodeCheck": {
+    "message": "Yalnızca az önce açtığınız oturum açma sayfası aynı kodu gösteriyorsa izin verin. Oturum açmaya başlamadıysanız reddedin."
+  },
+  "consentAllow": {
+    "message": "İzin ver"
+  },
+  "consentDeny": {
+    "message": "Reddet"
+  },
+  "consentAllowed": {
+    "message": "İzin verildi. Tamamlamak için oturum açma sayfasına dönün."
+  },
+  "consentDenied": {
+    "message": "Reddedildi. Bu sekmeyi ve oturum açma sayfasını kapatabilirsiniz."
+  },
+  "consentGone": {
+    "message": "Bu oturum açma isteği artık beklemiyor."
+  },
+  "remoteGrantsHeading": {
+    "message": "Oturum açmış ajanlar"
+  },
+  "grantRedirectWeb": {
+    "message": "$1 üzerinden oturum açtı"
+  },
+  "grantRedirectLocal": {
+    "message": "Bu bilgisayardaki bir uygulamadan oturum açtı"
+  },
+  "grantApproved": {
+    "message": "Onaylandı: $1"
+  },
+  "grantLastUsed": {
+    "message": "Son kullanım: $1"
+  },
+  "grantSignOut": {
+    "message": "Oturumu kapat"
+  },
+  "remoteOAuthHint": {
+    "message": "OAuth destekleyen ajanlar, örneğin Claude bağlayıcıları, yalnızca aktarma sunucusunun MCP adresine ihtiyaç duyar: $1. Bir oturum açma sayfası açarlar ve siz bu tarayıcıda onaylarsınız."
   }
 }

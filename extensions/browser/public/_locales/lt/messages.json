@@ -397,5 +397,74 @@
   },
   "remoteAgentsHint": {
     "message": "Agentams duokite perdavimo serverio agento raktą, niekada ne naršyklės raktą. Nustatykite jį kaip $1 ten, kur veikia agentas, tada paleiskite tai, kad pridėtumėte perdavimo serverį prie Claude Code, arba pridėkite JSON prie kito agento MCP konfigūracijos."
+  },
+  "consentTitle": {
+    "message": "Patvirtinti prisijungimą"
+  },
+  "consentLede": {
+    "message": "$1 nori naudoti šią naršyklę"
+  },
+  "clientVerified": {
+    "message": "Identifikuota domenu $1"
+  },
+  "clientUnverified": {
+    "message": "Pavadinimas nepatvirtintas"
+  },
+  "consentRedirectLabel": {
+    "message": "Po patvirtinimo"
+  },
+  "consentRedirectWeb": {
+    "message": "Grąžina jus į $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Grąžina jus į šio kompiuterio programą"
+  },
+  "consentRelayLabel": {
+    "message": "Perdavimo serveris"
+  },
+  "consentLocalWarning": {
+    "message": "Leiskite tik tada, jei ką tik pradėjote prisijungti iš šio kompiuterio programos."
+  },
+  "consentCodeLabel": {
+    "message": "Susiejimo kodas"
+  },
+  "consentCodeCheck": {
+    "message": "Leiskite tik tada, jei ką tik atidarytame prisijungimo puslapyje rodomas tas pats kodas. Jei prisijungimo nepradėjote, atmeskite."
+  },
+  "consentAllow": {
+    "message": "Leisti"
+  },
+  "consentDeny": {
+    "message": "Atmesti"
+  },
+  "consentAllowed": {
+    "message": "Leista. Norėdami užbaigti, grįžkite į prisijungimo puslapį."
+  },
+  "consentDenied": {
+    "message": "Atmesta. Galite uždaryti šį skirtuką ir prisijungimo puslapį."
+  },
+  "consentGone": {
+    "message": "Ši prisijungimo užklausa nebelaukia."
+  },
+  "remoteGrantsHeading": {
+    "message": "Prisijungę agentai"
+  },
+  "grantRedirectWeb": {
+    "message": "Prisijungta per $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Prisijungta iš šio kompiuterio programos"
+  },
+  "grantApproved": {
+    "message": "Patvirtinta $1"
+  },
+  "grantLastUsed": {
+    "message": "Paskutinį kartą naudota $1"
+  },
+  "grantSignOut": {
+    "message": "Atsijungti"
+  },
+  "remoteOAuthHint": {
+    "message": "Agentams, palaikantiems OAuth, pavyzdžiui, Claude jungtims, reikia tik perdavimo serverio MCP adreso, $1. Jie atidaro prisijungimo puslapį, o jūs jį patvirtinate šioje naršyklėje."
   }
 }

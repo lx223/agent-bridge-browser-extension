@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "ให้โทเค็นเอเจนต์ของรีเลย์แก่เอเจนต์ และอย่าให้โทเค็นเบราว์เซอร์เด็ดขาด ตั้งค่าเป็น $1 ในที่ที่เอเจนต์ทำงาน แล้วเรียกใช้คำสั่งนี้เพื่อเพิ่มรีเลย์ลงใน Claude Code หรือเพิ่ม JSON ลงในการกำหนดค่า MCP ของเอเจนต์อื่น"
+  },
+  "consentTitle": {
+    "message": "อนุมัติการลงชื่อเข้าใช้"
+  },
+  "consentLede": {
+    "message": "$1 ต้องการใช้เบราว์เซอร์นี้"
+  },
+  "clientVerified": {
+    "message": "ระบุตัวตนโดย $1"
+  },
+  "clientUnverified": {
+    "message": "ยังไม่ได้ยืนยันชื่อ"
+  },
+  "consentRedirectLabel": {
+    "message": "หลังจากอนุมัติ"
+  },
+  "consentRedirectWeb": {
+    "message": "พาคุณกลับไปที่ $1"
+  },
+  "consentRedirectLocal": {
+    "message": "พาคุณกลับไปที่แอปในคอมพิวเตอร์เครื่องนี้"
+  },
+  "consentRelayLabel": {
+    "message": "รีเลย์"
+  },
+  "consentLocalWarning": {
+    "message": "อนุญาตเฉพาะเมื่อคุณเพิ่งเริ่มลงชื่อเข้าใช้จากแอปในคอมพิวเตอร์เครื่องนี้"
+  },
+  "consentCodeLabel": {
+    "message": "รหัสจับคู่"
+  },
+  "consentCodeCheck": {
+    "message": "อนุญาตเฉพาะเมื่อหน้าลงชื่อเข้าใช้ที่คุณเพิ่งเปิดแสดงรหัสเดียวกันนี้ หากคุณไม่ได้เริ่มลงชื่อเข้าใช้ ให้ปฏิเสธ"
+  },
+  "consentAllow": {
+    "message": "อนุญาต"
+  },
+  "consentDeny": {
+    "message": "ปฏิเสธ"
+  },
+  "consentAllowed": {
+    "message": "อนุญาตแล้ว กลับไปที่หน้าลงชื่อเข้าใช้เพื่อดำเนินการให้เสร็จ"
+  },
+  "consentDenied": {
+    "message": "ปฏิเสธแล้ว คุณปิดแท็บนี้และหน้าลงชื่อเข้าใช้ได้"
+  },
+  "consentGone": {
+    "message": "คำขอลงชื่อเข้าใช้นี้ไม่ได้รออยู่แล้ว"
+  },
+  "remoteGrantsHeading": {
+    "message": "เอเจนต์ที่ลงชื่อเข้าใช้แล้ว"
+  },
+  "grantRedirectWeb": {
+    "message": "ลงชื่อเข้าใช้ผ่าน $1"
+  },
+  "grantRedirectLocal": {
+    "message": "ลงชื่อเข้าใช้จากแอปในคอมพิวเตอร์เครื่องนี้"
+  },
+  "grantApproved": {
+    "message": "อนุมัติเมื่อ $1"
+  },
+  "grantLastUsed": {
+    "message": "ใช้ล่าสุด $1"
+  },
+  "grantSignOut": {
+    "message": "ออกจากระบบ"
+  },
+  "remoteOAuthHint": {
+    "message": "เอเจนต์ที่รองรับ OAuth เช่น ตัวเชื่อมต่อของ Claude ต้องใช้แค่ที่อยู่ MCP ของรีเลย์ $1 เอเจนต์จะเปิดหน้าลงชื่อเข้าใช้ และคุณอนุมัติในเบราว์เซอร์นี้"
   }
 }

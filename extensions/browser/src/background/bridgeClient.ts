@@ -7,6 +7,7 @@ import {
   type AgentSession,
   type ExtensionToRemote,
   type ExtensionToServer,
+  type RemoteGrant,
 } from '@agent-browser-bridge/protocol';
 import { browserLabel, detectBrowser, instanceId, instanceName, newInstanceId, storeInstanceId } from './browser.ts';
 
@@ -21,6 +22,7 @@ export interface ConnectionStatus {
   agents: AgentSession[];
   instanceId?: string;
   problem?: ConnectionProblem;
+  grants?: RemoteGrant[];
 }
 
 const KEEPALIVE_MS = 20_000; // < 30s idle limit for MV3 service workers
@@ -37,6 +39,7 @@ export interface HandshakeIO {
 export interface BridgeClientOptions {
   handshake?: (io: HandshakeIO) => Promise<void>;
   handshakeTimeoutMs?: number;
+  onOtherMessage?: (message: unknown) => void;
 }
 
 const HANDSHAKE_TIMEOUT_MS = 15_000;
@@ -205,13 +208,25 @@ export class BridgeClient {
     void storeInstanceId(chrome.storage.local, this.instance).catch(() => undefined);
   }
 
+  post(message: ExtensionToRemote): boolean {
+    if (this._status.state !== 'connected' || this.ws?.readyState !== WebSocket.OPEN) return false;
+    this.send(message);
+    return true;
+  }
+
   private async handle(raw: unknown) {
-    let msg;
+    let data: unknown;
     try {
-      msg = serverToExtension.parse(JSON.parse(String(raw)));
+      data = JSON.parse(String(raw));
     } catch {
       return;
     }
+    const parsed = serverToExtension.safeParse(data);
+    if (!parsed.success) {
+      this.options.onOtherMessage?.(data);
+      return;
+    }
+    const msg = parsed.data;
     if (msg.type === 'agents') {
       this._status = { ...this._status, agents: msg.agents };
       this.onStatus(this.status);

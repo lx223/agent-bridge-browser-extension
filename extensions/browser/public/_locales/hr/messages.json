@@ -385,5 +385,74 @@
   },
   "remoteAgentsHint": {
     "message": "Agentima dajte token agenta relejnog poslužitelja, nikad token preglednika. Postavite ga kao $1 ondje gdje agent radi, a zatim pokrenite ovo da biste dodali relejni poslužitelj u Claude Code ili dodajte JSON u MCP konfiguraciju drugog agenta."
+  },
+  "consentTitle": {
+    "message": "Odobri prijavu"
+  },
+  "consentLede": {
+    "message": "$1 želi koristiti ovaj preglednik"
+  },
+  "clientVerified": {
+    "message": "Identificirano domenom $1"
+  },
+  "clientUnverified": {
+    "message": "Naziv nije provjeren"
+  },
+  "consentRedirectLabel": {
+    "message": "Nakon odobrenja"
+  },
+  "consentRedirectWeb": {
+    "message": "Vraća vas na $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Vraća vas u aplikaciju na ovom računalu"
+  },
+  "consentRelayLabel": {
+    "message": "Relejni poslužitelj"
+  },
+  "consentLocalWarning": {
+    "message": "Dopustite samo ako ste upravo započeli prijavu iz aplikacije na ovom računalu."
+  },
+  "consentCodeLabel": {
+    "message": "Kôd za uparivanje"
+  },
+  "consentCodeCheck": {
+    "message": "Dopustite samo ako stranica za prijavu koju ste upravo otvorili prikazuje isti kôd. Ako niste započeli prijavu, odbijte."
+  },
+  "consentAllow": {
+    "message": "Dopusti"
+  },
+  "consentDeny": {
+    "message": "Odbij"
+  },
+  "consentAllowed": {
+    "message": "Dopušteno. Vratite se na stranicu za prijavu da biste završili."
+  },
+  "consentDenied": {
+    "message": "Odbijeno. Možete zatvoriti ovu karticu i stranicu za prijavu."
+  },
+  "consentGone": {
+    "message": "Ovaj zahtjev za prijavu više ne čeka."
+  },
+  "remoteGrantsHeading": {
+    "message": "Prijavljeni agenti"
+  },
+  "grantRedirectWeb": {
+    "message": "Prijavljen putem $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Prijavljen iz aplikacije na ovom računalu"
+  },
+  "grantApproved": {
+    "message": "Odobreno $1"
+  },
+  "grantLastUsed": {
+    "message": "Zadnja upotreba $1"
+  },
+  "grantSignOut": {
+    "message": "Odjava"
+  },
+  "remoteOAuthHint": {
+    "message": "Agentima koji podržavaju OAuth, poput Claude konektora, treba samo MCP adresa relejnog poslužitelja, $1. Oni otvaraju stranicu za prijavu, a vi je odobravate u ovom pregledniku."
   }
 }

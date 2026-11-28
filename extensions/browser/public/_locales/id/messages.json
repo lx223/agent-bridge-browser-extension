@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Berikan token agen milik server relay kepada agen, jangan pernah token browser. Tetapkan sebagai $1 di tempat agen berjalan, lalu jalankan ini untuk menambahkan server relay ke Claude Code, atau tambahkan JSON ke konfigurasi MCP agen lain."
+  },
+  "consentTitle": {
+    "message": "Setujui login"
+  },
+  "consentLede": {
+    "message": "$1 ingin menggunakan browser ini"
+  },
+  "clientVerified": {
+    "message": "Diidentifikasi oleh $1"
+  },
+  "clientUnverified": {
+    "message": "Nama tidak diverifikasi"
+  },
+  "consentRedirectLabel": {
+    "message": "Setelah disetujui"
+  },
+  "consentRedirectWeb": {
+    "message": "Mengembalikan Anda ke $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Mengembalikan Anda ke aplikasi di komputer ini"
+  },
+  "consentRelayLabel": {
+    "message": "Server relay"
+  },
+  "consentLocalWarning": {
+    "message": "Izinkan hanya jika Anda baru saja mulai login dari aplikasi di komputer ini."
+  },
+  "consentCodeLabel": {
+    "message": "Kode penyandingan"
+  },
+  "consentCodeCheck": {
+    "message": "Izinkan hanya jika halaman login yang baru Anda buka menampilkan kode yang sama. Jika Anda tidak memulai login, tolak."
+  },
+  "consentAllow": {
+    "message": "Izinkan"
+  },
+  "consentDeny": {
+    "message": "Tolak"
+  },
+  "consentAllowed": {
+    "message": "Diizinkan. Kembali ke halaman login untuk menyelesaikan."
+  },
+  "consentDenied": {
+    "message": "Ditolak. Anda dapat menutup tab ini dan halaman login."
+  },
+  "consentGone": {
+    "message": "Permintaan login ini tidak lagi menunggu."
+  },
+  "remoteGrantsHeading": {
+    "message": "Agen yang sudah login"
+  },
+  "grantRedirectWeb": {
+    "message": "Login melalui $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Login dari aplikasi di komputer ini"
+  },
+  "grantApproved": {
+    "message": "Disetujui $1"
+  },
+  "grantLastUsed": {
+    "message": "Terakhir digunakan $1"
+  },
+  "grantSignOut": {
+    "message": "Logout"
+  },
+  "remoteOAuthHint": {
+    "message": "Agen yang mendukung OAuth, seperti konektor Claude, hanya memerlukan alamat MCP server relay, $1. Agen membuka halaman login, dan Anda menyetujuinya di browser ini."
   }
 }

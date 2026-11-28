@@ -385,5 +385,74 @@
   },
   "remoteAgentsHint": {
     "message": "Dați agenților tokenul pentru agenți al serverului releu, niciodată tokenul pentru browser. Setați-l ca $1 acolo unde rulează agentul, apoi rulați această comandă pentru a adăuga serverul releu în Claude Code sau adăugați JSON-ul în configurația MCP a altui agent."
+  },
+  "consentTitle": {
+    "message": "Aprobați conectarea"
+  },
+  "consentLede": {
+    "message": "$1 vrea să folosească acest browser"
+  },
+  "clientVerified": {
+    "message": "Identificat de $1"
+  },
+  "clientUnverified": {
+    "message": "Nume neverificat"
+  },
+  "consentRedirectLabel": {
+    "message": "După aprobare"
+  },
+  "consentRedirectWeb": {
+    "message": "Vă trimite înapoi la $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Vă trimite înapoi la o aplicație de pe acest computer"
+  },
+  "consentRelayLabel": {
+    "message": "Server releu"
+  },
+  "consentLocalWarning": {
+    "message": "Permiteți doar dacă tocmai ați început conectarea dintr-o aplicație de pe acest computer."
+  },
+  "consentCodeLabel": {
+    "message": "Cod de asociere"
+  },
+  "consentCodeCheck": {
+    "message": "Permiteți doar dacă pagina de conectare pe care tocmai ați deschis-o afișează același cod. Dacă nu ați început o conectare, refuzați."
+  },
+  "consentAllow": {
+    "message": "Permiteți"
+  },
+  "consentDeny": {
+    "message": "Refuzați"
+  },
+  "consentAllowed": {
+    "message": "Permis. Reveniți la pagina de conectare pentru a finaliza."
+  },
+  "consentDenied": {
+    "message": "Refuzat. Puteți închide această filă și pagina de conectare."
+  },
+  "consentGone": {
+    "message": "Această solicitare de conectare nu mai așteaptă."
+  },
+  "remoteGrantsHeading": {
+    "message": "Agenți conectați"
+  },
+  "grantRedirectWeb": {
+    "message": "Conectat prin $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Conectat dintr-o aplicație de pe acest computer"
+  },
+  "grantApproved": {
+    "message": "Aprobat $1"
+  },
+  "grantLastUsed": {
+    "message": "Folosit ultima dată $1"
+  },
+  "grantSignOut": {
+    "message": "Deconectați"
+  },
+  "remoteOAuthHint": {
+    "message": "Agenții care acceptă OAuth, cum ar fi conectorii Claude, au nevoie doar de adresa MCP a serverului releu, $1. Ei deschid o pagină de conectare, iar dumneavoastră o aprobați în acest browser."
   }
 }

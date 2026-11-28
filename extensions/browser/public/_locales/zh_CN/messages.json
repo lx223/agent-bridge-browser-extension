@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "请向智能体提供中继服务器的智能体令牌，切勿提供浏览器令牌。在智能体运行的环境中将其设置为 $1，然后运行此命令将中继服务器添加到 Claude Code，或将 JSON 添加到其他智能体的 MCP 配置中。"
+  },
+  "consentTitle": {
+    "message": "批准登录"
+  },
+  "consentLede": {
+    "message": "$1 想要使用此浏览器"
+  },
+  "clientVerified": {
+    "message": "已通过 $1 验证身份"
+  },
+  "clientUnverified": {
+    "message": "名称未经验证"
+  },
+  "consentRedirectLabel": {
+    "message": "批准后"
+  },
+  "consentRedirectWeb": {
+    "message": "将您带回 $1"
+  },
+  "consentRedirectLocal": {
+    "message": "将您带回此电脑上的应用"
+  },
+  "consentRelayLabel": {
+    "message": "中继服务器"
+  },
+  "consentLocalWarning": {
+    "message": "仅当您刚刚从此电脑上的应用开始登录时才允许。"
+  },
+  "consentCodeLabel": {
+    "message": "配对码"
+  },
+  "consentCodeCheck": {
+    "message": "仅当您刚刚打开的登录页面显示相同的代码时才允许。如果您没有开始登录，请拒绝。"
+  },
+  "consentAllow": {
+    "message": "允许"
+  },
+  "consentDeny": {
+    "message": "拒绝"
+  },
+  "consentAllowed": {
+    "message": "已允许。请返回登录页面完成登录。"
+  },
+  "consentDenied": {
+    "message": "已拒绝。您可以关闭此标签页和登录页面。"
+  },
+  "consentGone": {
+    "message": "此登录请求已不再等待。"
+  },
+  "remoteGrantsHeading": {
+    "message": "已登录的智能体"
+  },
+  "grantRedirectWeb": {
+    "message": "通过 $1 登录"
+  },
+  "grantRedirectLocal": {
+    "message": "从此电脑上的应用登录"
+  },
+  "grantApproved": {
+    "message": "批准于 $1"
+  },
+  "grantLastUsed": {
+    "message": "上次使用 $1"
+  },
+  "grantSignOut": {
+    "message": "退出登录"
+  },
+  "remoteOAuthHint": {
+    "message": "支持 OAuth 的智能体（例如 Claude 连接器）只需要中继服务器的 MCP 地址 $1。它们会打开登录页面，由您在此浏览器中批准。"
   }
 }
