@@ -140,17 +140,24 @@ describe('relayHandshake', () => {
 });
 
 function fakeFactory() {
-  const created: Array<{ url: string; handshake: (io: HandshakeIO) => Promise<void>; client: ReturnType<ClientFactory>; onStatus: (status: ConnectionStatus) => void }> = [];
-  const factory: ClientFactory = (url, _dispatch, onStatus, handshake) => {
+  const created: Array<{
+    url: string;
+    handshake: (io: HandshakeIO) => Promise<void>;
+    client: ReturnType<ClientFactory> & { status: ConnectionStatus };
+    onStatus: (status: ConnectionStatus) => void;
+    onOtherMessage: (message: unknown) => void;
+  }> = [];
+  const factory: ClientFactory = (url, _dispatch, onStatus, handshake, onOtherMessage) => {
     const client = {
       connect: vi.fn(),
       close: vi.fn(),
       reintroduce: vi.fn(),
+      post: vi.fn(() => true),
       whenIdle: vi.fn(async () => {}),
       announceReload: vi.fn(async () => {}),
       status: { state: 'connecting', url, since: 0, agents: [] } as ConnectionStatus,
     };
-    created.push({ url, handshake, client, onStatus });
+    created.push({ url, handshake, client, onStatus, onOtherMessage });
     return client;
   };
   return { factory, created };
@@ -222,5 +229,45 @@ describe('RemoteConnection', () => {
     connection.reintroduce();
     expect(created[0]!.client.announceReload).toHaveBeenCalled();
     expect(created[0]!.client.reintroduce).toHaveBeenCalled();
+  });
+
+  it('keeps the grants the relay sends while connected and forgets them when the connection drops', () => {
+    const { factory, created } = fakeFactory();
+    const statuses: Array<ConnectionStatus | undefined> = [];
+    const connection = new RemoteConnection(async () => null, (status) => statuses.push(status), factory);
+    connection.apply(enabledSettings());
+    const { client, onStatus, onOtherMessage } = created[0]!;
+    const grant = { id: 'g1', client: { name: 'Claude', verifiedHost: 'claude.ai' }, redirect: { kind: 'web' as const, host: 'claude.ai' }, createdAt: 1, lastUsedAt: 2 };
+    client.status = { state: 'connected', url: 'x', since: 1, agents: [] };
+    onStatus(client.status);
+    expect(statuses.at(-1)?.grants).toBeUndefined();
+    onOtherMessage({ type: 'remoteGrants', grants: [grant] });
+    expect(statuses.at(-1)?.grants).toEqual([grant]);
+    expect(connection.status?.grants).toEqual([grant]);
+    onOtherMessage({ type: 'remoteGrants', grants: 'nope' });
+    onOtherMessage({ type: 'somethingElse' });
+    expect(connection.status?.grants).toEqual([grant]);
+    client.status = { state: 'disconnected', url: 'x', since: 2, agents: [] };
+    onStatus(client.status);
+    expect(statuses.at(-1)?.grants).toBeUndefined();
+    client.status = { state: 'connected', url: 'x', since: 3, agents: [] };
+    onStatus(client.status);
+    expect(connection.status?.grants).toBeUndefined();
+  });
+
+  it('ignores grants from a replaced connection and sends sign-outs to the relay', () => {
+    const { factory, created } = fakeFactory();
+    const connection = new RemoteConnection(async () => null, () => {}, factory);
+    expect(connection.revoke('g1')).toBe(false);
+    connection.apply(enabledSettings());
+    connection.apply(enabledSettings({ address: 'https://other.example.com' }));
+    const grant = { id: 'g1', client: { name: 'Claude' }, redirect: { kind: 'app' as const, host: 'cursor' }, createdAt: 1, lastUsedAt: 2 };
+    created[1]!.client.status = { state: 'connected', url: 'x', since: 1, agents: [] };
+    created[0]!.onOtherMessage({ type: 'remoteGrants', grants: [grant] });
+    expect(connection.status?.grants).toBeUndefined();
+    created[1]!.onOtherMessage({ type: 'remoteGrants', grants: [grant] });
+    expect(connection.status?.grants).toEqual([grant]);
+    expect(connection.revoke('g1')).toBe(true);
+    expect(created[1]!.client.post).toHaveBeenCalledWith({ type: 'remoteRevoke', grantId: 'g1' });
   });
 });

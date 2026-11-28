@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "एजेंट को रिले सर्वर का एजेंट टोकन दें, ब्राउज़र टोकन कभी नहीं। एजेंट जहां चलता है वहां इसे $1 के रूप में सेट करें, फिर रिले सर्वर को Claude Code में जोड़ने के लिए यह चलाएं, या JSON को किसी दूसरे एजेंट के MCP कॉन्फ़िगरेशन में जोड़ें।"
+  },
+  "consentTitle": {
+    "message": "साइन-इन स्वीकृत करें"
+  },
+  "consentLede": {
+    "message": "$1 इस ब्राउज़र का उपयोग करना चाहता है"
+  },
+  "clientVerified": {
+    "message": "$1 द्वारा पहचाना गया"
+  },
+  "clientUnverified": {
+    "message": "नाम सत्यापित नहीं है"
+  },
+  "consentRedirectLabel": {
+    "message": "स्वीकृति के बाद"
+  },
+  "consentRedirectWeb": {
+    "message": "आपको $1 पर वापस भेजता है"
+  },
+  "consentRedirectLocal": {
+    "message": "आपको इस कंप्यूटर के किसी ऐप पर वापस भेजता है"
+  },
+  "consentRelayLabel": {
+    "message": "रिले सर्वर"
+  },
+  "consentLocalWarning": {
+    "message": "केवल तभी अनुमति दें जब आपने अभी-अभी इस कंप्यूटर के किसी ऐप से साइन इन शुरू किया हो।"
+  },
+  "consentCodeLabel": {
+    "message": "पेयरिंग कोड"
+  },
+  "consentCodeCheck": {
+    "message": "केवल तभी अनुमति दें जब आपने अभी जो साइन-इन पेज खोला है वह यही कोड दिखाए। अगर आपने साइन इन शुरू नहीं किया, तो अस्वीकार करें।"
+  },
+  "consentAllow": {
+    "message": "अनुमति दें"
+  },
+  "consentDeny": {
+    "message": "अस्वीकार करें"
+  },
+  "consentAllowed": {
+    "message": "अनुमति दी गई। पूरा करने के लिए साइन-इन पेज पर वापस जाएं।"
+  },
+  "consentDenied": {
+    "message": "अस्वीकार किया गया। आप यह टैब और साइन-इन पेज बंद कर सकते हैं।"
+  },
+  "consentGone": {
+    "message": "यह साइन-इन अनुरोध अब प्रतीक्षा में नहीं है।"
+  },
+  "remoteGrantsHeading": {
+    "message": "साइन इन किए हुए एजेंट"
+  },
+  "grantRedirectWeb": {
+    "message": "$1 के ज़रिए साइन इन किया"
+  },
+  "grantRedirectLocal": {
+    "message": "इस कंप्यूटर के किसी ऐप से साइन इन किया"
+  },
+  "grantApproved": {
+    "message": "स्वीकृत $1"
+  },
+  "grantLastUsed": {
+    "message": "अंतिम उपयोग $1"
+  },
+  "grantSignOut": {
+    "message": "साइन आउट करें"
+  },
+  "remoteOAuthHint": {
+    "message": "OAuth का समर्थन करने वाले एजेंट, जैसे Claude connectors, को केवल रिले सर्वर का MCP पता $1 चाहिए। वे एक साइन-इन पेज खोलते हैं, और आप उसे इस ब्राउज़र में स्वीकृत करते हैं।"
   }
 }

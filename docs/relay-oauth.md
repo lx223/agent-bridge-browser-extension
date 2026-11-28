@@ -1,6 +1,6 @@
 # Relay sign-in with OAuth (design)
 
-Status: proposal. Nothing here is built yet.
+Status: built, for a relay with one owner. [remote.md](remote.md#sign-in-with-oauth) describes how to use it. The accounts in [Later: accounts](#later-accounts) are not built.
 
 The relay in [remote.md](remote.md) accepts agents that send its agent token as a bearer token. Some MCP clients, such as Claude.ai custom connectors, only connect to remote servers through OAuth. This design makes the relay its own OAuth 2.1 authorization server, following the MCP authorization specification (revision 2026-07-28), with no third-party identity service. The agent token keeps working alongside it.
 
@@ -32,9 +32,9 @@ MCP client          relay                                  owner's browser (exte
     │  GET metadata, register (CIMD or DCR)                     │
     │  open /oauth/authorize?…&code_challenge=…&resource=…      │
     │──────────────▶ sign-in page: "Approve in your browser.    │
-    │               Check that it shows K7QF-2M"                │
+    │               Check that it shows K7QF-2M9X"                │
     │                     │ approval request ──────────────────▶│ consent screen in the extension:
-    │                     │                                     │ client name, redirect host, K7QF-2M
+    │                     │                                     │ client name, redirect host, K7QF-2M9X
     │                     │◀──────────────────────────── Allow  │
     │◀── redirect to redirect_uri?code=…&state=…&iss=…          │
     │  POST /oauth/token (code + code_verifier + resource)      │
@@ -53,7 +53,11 @@ MCP client          relay                                  owner's browser (exte
 
 ### Why the consent screen is in the extension
 
-The extension already has a popover for questions (`browser_ask_user`), but that popover sits inside a web page, and the page can read it and could try to click it. Consent must be out of reach of any page, so it opens in the side panel or in an extension tab (`chrome-extension://…`), where only the user can act.
+The extension already has a popover for questions (`browser_ask_user`), but that popover sits inside a web page, and the page can read it and could try to click it. Consent must be out of reach of any page, so it opens in an extension tab (`chrome-extension://…`), where only the user can act.
+
+The relay asks with the bridge methods `consent.ask` and `consent.cancel`, which the extension only accepts from its relay connection, not from a local agent. When several browsers are connected, each shows the request, the first Allow or Deny wins, and the relay closes the others. Closing the tab counts as no answer; when every browser has closed it, the sign-in is denied.
+
+The sign-in page has no scripts. It reloads itself every two seconds until the owner answers, then redirects to the app.
 
 ### Why the pairing code
 
@@ -107,7 +111,7 @@ The issuer and every URL come from `--public-host`. OAuth is off unless `--publi
 
 - **Client ID Metadata Documents.** A `client_id` that is an `https://` URL with a path is fetched, and must contain `client_id` equal to that URL, `client_name` and `redirect_uris`. The fetch only goes to public addresses on port 443, never to private, loopback or link-local addresses, follows no redirects, stops after 5 seconds and 16 KB, and is cached for as long as the response allows, at most a day.
 - **Dynamic Client Registration.** Deprecated by the specification but still used by some clients, so it stays available. Registrations are public clients (`token_endpoint_auth_method: none`). There is a cap on how many can exist, and the oldest one that never signed in is dropped first.
-- **Redirect URIs** must be `https://` or loopback (`http://127.0.0.1`, `http://[::1]` or `http://localhost`, any port), and the request must match a registered one exactly. Loopback-only clients get an extra warning on the consent screen.
+- **Redirect URIs** must be `https://`, loopback (`http://127.0.0.1`, `http://[::1]` or `http://localhost`, any port), or an app's own scheme such as `cursor://`, as OAuth allows for native apps. Web schemes that could run code or reach files, such as `javascript:`, `data:` and `file:`, are refused. The request must match a registered one exactly, except for the port of a loopback address. For loopback and app redirects, the consent screen says the sign-in returns to an app on this computer.
 
 ## Tokens
 
@@ -117,10 +121,11 @@ The issuer and every URL come from `--public-host`. OAuth is off unless `--publi
 | Access token | 256-bit random, opaque | 1 hour |
 | Refresh token | 256-bit random, opaque, rotated on every use | 30 days from last use |
 
-- The relay stores only SHA-256 hashes of tokens and compares in constant time.
+- The relay stores only SHA-256 hashes of tokens and looks tokens up by their hash. Tokens start with `abb_at_` (access) or `abb_rt_` (refresh), so secret scanners can recognise them.
 - Every token belongs to a grant: one client approved once by the owner. Revoking the grant ends its access and refresh tokens at once.
 - Using a refresh token that was already rotated away revokes the whole grant, since it means the token was copied.
 - `/mcp` accepts a token only if it was issued for `https://<public-host>/mcp`. The agent token is still accepted and is separate from OAuth.
+- After a refresh, the previous access token stays valid until it expires, so requests already on their way do not fail.
 - Tokens are only read from the `Authorization` header, never from the query string.
 
 Tokens are opaque rather than signed because the relay has to look up the grant anyway to make revocation immediate, and opaque tokens need no signing key.
@@ -133,21 +138,21 @@ Without `--data-dir`, a restart signs every OAuth agent out. Agents using the ag
 
 ## Managing signed-in agents
 
-The relay sends the extension the list of grants: the client's name, its redirect host, when it was approved and when it was last used. The extension shows them under **Remote access** on the setup page, with a **Sign out** button for each, which asks the relay to revoke that grant.
+After a browser introduces itself, the relay sends it `remoteGrants`, the list of grants: the client's name and verified domain, where it returns to, when it was approved and when it was last used. It sends the list again whenever it changes. The extension shows them under **Remote access** on the setup page, with a **Sign out** button for each, which sends `remoteRevoke` with the grant's id.
 
 ## Limits
 
 - 3 pending sign-ins at once and 10 per hour, so a stranger cannot flood the owner with approval requests.
 - A pending sign-in expires after 5 minutes.
 - 100 registered clients and 32 grants.
-- `/oauth/*` uses the same slow-down for failed attempts as `/mcp`.
+- Sign-ins for unknown apps or redirect URIs and failed token requests use the same slow-down for failed attempts as `/mcp`.
 
 ## Security checklist
 
 - HTTPS only, except loopback for testing, as today.
 - PKCE with `S256` is required, and `plain` is refused.
 - `state` is passed back unchanged, and `iss` is added to every authorization response (RFC 9207).
-- The `resource` parameter must equal `https://<public-host>/mcp` on both the authorization and token requests.
+- When a `resource` parameter is given on the authorization or token request, it must equal `https://<public-host>/mcp`. Without one, the token is still bound to that address, the only one the relay serves.
 - Exact redirect URI matching, and no redirect before the client and redirect URI are validated: invalid requests get an error page, not a redirect.
 - The sign-in and consent pages use `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`, so they cannot be framed for clickjacking.
 - Approvals only come from a browser connected with the browser token, through an extension-owned screen.
@@ -167,5 +172,6 @@ None of that changes the endpoints or tokens above, so clients signed in to a si
 
 ## Open questions
 
-- Should the owner also be able to approve by entering the agent token on the sign-in page, for when no browser is connected? It helps headless setups but turns the agent token into a password typed into a web page.
+- Should the owner also be able to approve by entering the agent token on the sign-in page, for when no browser is connected? It helps headless setups but turns the agent token into a password typed into a web page. Not built.
 - Is one hour the right access token lifetime for long chat sessions, given that clients refresh automatically?
+- Refresh token reuse signs the agent out. A client that refreshes twice at the same time would be signed out too; if that happens in practice, allow the previous refresh token for a few seconds.

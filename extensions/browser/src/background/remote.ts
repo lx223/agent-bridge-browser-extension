@@ -3,12 +3,14 @@ import {
   MAX_REMOTE_TOKEN_LENGTH,
   newRemoteNonce,
   remoteChallengeMessage,
+  remoteGrantsMessage,
   remoteProof,
   remoteTokenProblem,
   remoteUrls,
   remoteWelcomeMessage,
   sameProof,
   type AgentInfo,
+  type RemoteGrant,
 } from '@agent-browser-bridge/protocol';
 import { BridgeClient, UntrustedRelayError, type ConnectionStatus, type HandshakeIO } from './bridgeClient.ts';
 
@@ -103,9 +105,11 @@ export type ClientFactory = (
   dispatch: Dispatch,
   onStatus: (status: ConnectionStatus) => void,
   handshake: (io: HandshakeIO) => Promise<void>,
-) => Pick<BridgeClient, 'connect' | 'close' | 'status' | 'whenIdle' | 'announceReload' | 'reintroduce'>;
+  onOtherMessage: (message: unknown) => void,
+) => Pick<BridgeClient, 'connect' | 'close' | 'status' | 'whenIdle' | 'announceReload' | 'reintroduce' | 'post'>;
 
-const defaultFactory: ClientFactory = (url, dispatch, onStatus, handshake) => new BridgeClient(url, dispatch, onStatus, { handshake });
+const defaultFactory: ClientFactory = (url, dispatch, onStatus, handshake, onOtherMessage) =>
+  new BridgeClient(url, dispatch, onStatus, { handshake, onOtherMessage });
 
 const configOf = (settings: RemoteSettings) => {
   if (!settings.enabled || !isValidBrowserToken(settings.browserToken) || !isValidAddress(settings.address)) return undefined;
@@ -115,6 +119,7 @@ const configOf = (settings: RemoteSettings) => {
 export class RemoteConnection {
   private client?: ReturnType<ClientFactory>;
   private config?: string;
+  private grants: RemoteGrant[] = [];
 
   constructor(
     private readonly dispatch: Dispatch,
@@ -123,7 +128,11 @@ export class RemoteConnection {
   ) {}
 
   get status(): ConnectionStatus | undefined {
-    return this.client?.status;
+    return this.client && this.withGrants(this.client.status);
+  }
+
+  revoke(grantId: string): boolean {
+    return this.client?.post({ type: 'remoteRevoke', grantId }) ?? false;
   }
 
   apply(settings: RemoteSettings) {
@@ -132,13 +141,34 @@ export class RemoteConnection {
     this.config = config;
     this.client?.close();
     this.client = undefined;
+    this.grants = [];
     if (config === undefined) {
       this.onStatus(undefined);
       return;
     }
     const urls = remoteUrls(settings.address);
-    this.client = this.factory(urls.extension, this.dispatch, (status) => this.onStatus(status), relayHandshake(settings.browserToken, urls.host));
-    this.client.connect();
+    const client = this.factory(
+      urls.extension,
+      this.dispatch,
+      (status) => {
+        if (this.client !== client) return;
+        if (status.state !== 'connected') this.grants = [];
+        this.onStatus(this.withGrants(status));
+      },
+      relayHandshake(settings.browserToken, urls.host),
+      (message) => {
+        const grants = remoteGrantsMessage.safeParse(message);
+        if (this.client !== client || !grants.success) return;
+        this.grants = grants.data.grants;
+        this.onStatus(this.withGrants(client.status));
+      },
+    );
+    this.client = client;
+    client.connect();
+  }
+
+  private withGrants(status: ConnectionStatus): ConnectionStatus {
+    return status.state === 'connected' && this.grants.length ? { ...status, grants: this.grants } : status;
   }
 
   connect() {

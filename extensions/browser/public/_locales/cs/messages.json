@@ -397,5 +397,74 @@
   },
   "remoteAgentsHint": {
     "message": "Agentům dávejte token agenta přenosového serveru, nikdy token prohlížeče. Nastavte ho jako $1 tam, kde agent běží, a pak spusťte toto, abyste přenosový server přidali do Claude Code, nebo přidejte JSON do konfigurace MCP jiného agenta."
+  },
+  "consentTitle": {
+    "message": "Schválit přihlášení"
+  },
+  "consentLede": {
+    "message": "$1 chce používat tento prohlížeč"
+  },
+  "clientVerified": {
+    "message": "Ověřeno doménou $1"
+  },
+  "clientUnverified": {
+    "message": "Název není ověřen"
+  },
+  "consentRedirectLabel": {
+    "message": "Po schválení"
+  },
+  "consentRedirectWeb": {
+    "message": "Vrátí vás na $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Vrátí vás do aplikace v tomto počítači"
+  },
+  "consentRelayLabel": {
+    "message": "Přenosový server"
+  },
+  "consentLocalWarning": {
+    "message": "Povolte jen tehdy, když jste právě začali přihlášení z aplikace v tomto počítači."
+  },
+  "consentCodeLabel": {
+    "message": "Párovací kód"
+  },
+  "consentCodeCheck": {
+    "message": "Povolte jen tehdy, když přihlašovací stránka, kterou jste právě otevřeli, ukazuje stejný kód. Pokud jste přihlášení nezačali, zamítněte ho."
+  },
+  "consentAllow": {
+    "message": "Povolit"
+  },
+  "consentDeny": {
+    "message": "Zamítnout"
+  },
+  "consentAllowed": {
+    "message": "Povoleno. Dokončete to návratem na přihlašovací stránku."
+  },
+  "consentDenied": {
+    "message": "Zamítnuto. Tuto kartu i přihlašovací stránku můžete zavřít."
+  },
+  "consentGone": {
+    "message": "Tato žádost o přihlášení už nečeká."
+  },
+  "remoteGrantsHeading": {
+    "message": "Přihlášení agenti"
+  },
+  "grantRedirectWeb": {
+    "message": "Přihlášen přes $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Přihlášen z aplikace v tomto počítači"
+  },
+  "grantApproved": {
+    "message": "Schváleno $1"
+  },
+  "grantLastUsed": {
+    "message": "Naposledy použit $1"
+  },
+  "grantSignOut": {
+    "message": "Odhlásit"
+  },
+  "remoteOAuthHint": {
+    "message": "Agentům, kteří podporují OAuth, například konektorům Claude, stačí MCP adresa přenosového serveru, $1. Otevřou přihlašovací stránku a vy ji schválíte v tomto prohlížeči."
   }
 }

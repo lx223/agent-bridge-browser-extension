@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Gi agenter reléets agenttoken, aldri nettlesertokenet. Angi det som $1 der agenten kjører, og kjør deretter dette for å legge til reléet i Claude Code, eller legg til JSON-koden i en annen agents MCP-konfigurasjon."
+  },
+  "consentTitle": {
+    "message": "Godkjenn pålogging"
+  },
+  "consentLede": {
+    "message": "$1 vil bruke denne nettleseren"
+  },
+  "clientVerified": {
+    "message": "Identifisert av $1"
+  },
+  "clientUnverified": {
+    "message": "Navnet er ikke bekreftet"
+  },
+  "consentRedirectLabel": {
+    "message": "Etter godkjenning"
+  },
+  "consentRedirectWeb": {
+    "message": "Sender deg tilbake til $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Sender deg tilbake til en app på denne datamaskinen"
+  },
+  "consentRelayLabel": {
+    "message": "Relé"
+  },
+  "consentLocalWarning": {
+    "message": "Tillat bare hvis du nettopp begynte å logge på fra en app på denne datamaskinen."
+  },
+  "consentCodeLabel": {
+    "message": "Paringskode"
+  },
+  "consentCodeCheck": {
+    "message": "Tillat bare hvis påloggingssiden du nettopp åpnet, viser den samme koden. Hvis du ikke har startet en pålogging, avslå."
+  },
+  "consentAllow": {
+    "message": "Tillat"
+  },
+  "consentDeny": {
+    "message": "Avslå"
+  },
+  "consentAllowed": {
+    "message": "Tillatt. Gå tilbake til påloggingssiden for å fullføre."
+  },
+  "consentDenied": {
+    "message": "Avslått. Du kan lukke denne fanen og påloggingssiden."
+  },
+  "consentGone": {
+    "message": "Denne påloggingsforespørselen venter ikke lenger."
+  },
+  "remoteGrantsHeading": {
+    "message": "Påloggede agenter"
+  },
+  "grantRedirectWeb": {
+    "message": "Logget på via $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Logget på fra en app på denne datamaskinen"
+  },
+  "grantApproved": {
+    "message": "Godkjent $1"
+  },
+  "grantLastUsed": {
+    "message": "Sist brukt $1"
+  },
+  "grantSignOut": {
+    "message": "Logg av"
+  },
+  "remoteOAuthHint": {
+    "message": "Agenter som støtter OAuth, som Claude-koblinger, trenger bare reléets MCP-adresse, $1. De åpner en påloggingsside, og du godkjenner den i denne nettleseren."
   }
 }

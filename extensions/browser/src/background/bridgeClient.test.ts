@@ -381,6 +381,33 @@ describe('BridgeClient', () => {
     expect(client.status.problem).toBeUndefined();
   });
 
+  it('passes relay messages it does not know on and posts relay messages only once connected', async () => {
+    const port = await listen();
+    const others: unknown[] = [];
+    const client = new BridgeClient(`ws://127.0.0.1:${port}`, async () => null, () => {}, {
+      onOtherMessage: (message) => others.push(message),
+      handshake: async (io) => {
+        await io.next();
+      },
+    });
+    clients.push(client);
+    expect(client.post({ type: 'remoteRevoke', grantId: 'g1' })).toBe(false);
+    client.connect();
+    await until(() => peers.length === 1);
+    const peer = peers[0]!;
+    expect(client.post({ type: 'remoteRevoke', grantId: 'g1' })).toBe(false);
+    peer.socket.send(JSON.stringify({ type: 'remoteChallenge', nonce: 'c'.repeat(43) }));
+    await until(() => peer.received.length === 1);
+    peer.socket.send(JSON.stringify({ type: 'remoteGrants', grants: [] }));
+    peer.socket.send('not json');
+    peer.socket.send(JSON.stringify({ type: 'pong' }));
+    await until(() => others.length === 1);
+    expect(others).toEqual([{ type: 'remoteGrants', grants: [] }]);
+    expect(client.post({ type: 'remoteRevoke', grantId: 'g1' })).toBe(true);
+    await until(() => peer.received.length === 2);
+    expect(peer.received[1]).toEqual({ type: 'remoteRevoke', grantId: 'g1' });
+  });
+
   it('does not answer requests that arrive before the handshake finishes', async () => {
     const port = await listen();
     const dispatch = vi.fn(async () => null);

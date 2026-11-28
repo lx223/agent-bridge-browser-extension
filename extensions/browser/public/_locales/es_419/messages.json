@@ -385,5 +385,74 @@
   },
   "remoteAgentsHint": {
     "message": "Dales a los agentes el token de agente del servidor de retransmisión, nunca el token del navegador. Configúralo como $1 donde se ejecuta el agente y, luego, ejecuta esto para agregar el servidor de retransmisión a Claude Code o agrega el JSON a la configuración MCP de otro agente."
+  },
+  "consentTitle": {
+    "message": "Aprobar el inicio de sesión"
+  },
+  "consentLede": {
+    "message": "$1 quiere usar este navegador"
+  },
+  "clientVerified": {
+    "message": "Identificado por $1"
+  },
+  "clientUnverified": {
+    "message": "Nombre no verificado"
+  },
+  "consentRedirectLabel": {
+    "message": "Después de aprobar"
+  },
+  "consentRedirectWeb": {
+    "message": "Te regresa a $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Te regresa a una app de esta computadora"
+  },
+  "consentRelayLabel": {
+    "message": "Servidor de retransmisión"
+  },
+  "consentLocalWarning": {
+    "message": "Permítelo solo si acabas de empezar a iniciar sesión desde una app de esta computadora."
+  },
+  "consentCodeLabel": {
+    "message": "Código de vinculación"
+  },
+  "consentCodeCheck": {
+    "message": "Permítelo solo si la página de inicio de sesión que acabas de abrir muestra este mismo código. Si no iniciaste sesión, recházalo."
+  },
+  "consentAllow": {
+    "message": "Permitir"
+  },
+  "consentDeny": {
+    "message": "Rechazar"
+  },
+  "consentAllowed": {
+    "message": "Permitido. Regresa a la página de inicio de sesión para terminar."
+  },
+  "consentDenied": {
+    "message": "Rechazado. Puedes cerrar esta pestaña y la página de inicio de sesión."
+  },
+  "consentGone": {
+    "message": "Esta solicitud de inicio de sesión ya no está esperando."
+  },
+  "remoteGrantsHeading": {
+    "message": "Agentes con sesión iniciada"
+  },
+  "grantRedirectWeb": {
+    "message": "Sesión iniciada a través de $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Sesión iniciada desde una app de esta computadora"
+  },
+  "grantApproved": {
+    "message": "Aprobado $1"
+  },
+  "grantLastUsed": {
+    "message": "Último uso $1"
+  },
+  "grantSignOut": {
+    "message": "Cerrar sesión"
+  },
+  "remoteOAuthHint": {
+    "message": "Los agentes compatibles con OAuth, como los conectores de Claude, solo necesitan la dirección MCP del servidor de retransmisión, $1. Abren una página de inicio de sesión y tú la apruebas en este navegador."
   }
 }

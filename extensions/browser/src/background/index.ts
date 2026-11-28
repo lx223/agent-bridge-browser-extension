@@ -1,10 +1,11 @@
-import { DEFAULT_PORT, isAskMethod, isChatMethod, type AgentInfo } from '@agent-browser-bridge/protocol';
+import { DEFAULT_PORT, isAskMethod, isChatMethod, isConsentMethod, type AgentInfo } from '@agent-browser-bridge/protocol';
 import { Analytics, ANALYTICS_ENABLED_KEY, isPageEvent, type Properties } from './analytics.ts';
 import { sessionTitle } from '../settings/sessionList.ts';
 import { AskManager, chromeAskNotifier, debuggerPrompt, scriptingPrompt, type PagePrompt } from './ask.ts';
 import { t } from '../i18n/messages.ts';
 import { BridgeClient, type ConnectionStatus } from './bridgeClient.ts';
 import { ChatPanel } from './chatPanel.ts';
+import { CONSENT_PAGE, ConsentManager, consentPageUrl } from './consent.ts';
 import { restoreAfterReload, saveForReload } from './carryOver.ts';
 import { INSTANCE_NAME_KEY } from './browser.ts';
 import { listenForDetach, send } from './debugger.ts';
@@ -67,7 +68,15 @@ const asks: AskManager = new AskManager({
   focusWindow: (windowId) => chrome.windows.update(windowId, { focused: true }),
   ...(notifications && { notifier: chromeAskNotifier(notifications, (askId) => void asks.reveal(askId)) }),
 });
-chrome.tabs.onRemoved.addListener((tabId) => asks.tabClosed(tabId));
+const consents = new ConsentManager({
+  tabs: chrome.tabs,
+  pageUrl: (consentId) => consentPageUrl(chrome.runtime.getURL(CONSENT_PAGE), consentId),
+  focusWindow: (windowId) => chrome.windows.update(windowId, { focused: true }),
+});
+chrome.tabs.onRemoved.addListener((tabId) => {
+  asks.tabClosed(tabId);
+  consents.tabClosed(tabId);
+});
 
 const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo | null) => {
   await carriedOver;
@@ -108,7 +117,10 @@ const client: BridgeClient = new BridgeClient(`ws://127.0.0.1:${BRIDGE_PORT}`, t
   chrome.runtime.sendMessage({ type: 'STATUS_CHANGED', status }).catch(() => undefined);
 });
 
-const remote: RemoteConnection = new RemoteConnection(trackedDispatch, (status) => {
+const relayDispatch = async (method: string, params: unknown, agent: AgentInfo | null) =>
+  isConsentMethod(method) ? consents.dispatch(method, params) : trackedDispatch(method, params, agent);
+
+const remote: RemoteConnection = new RemoteConnection(relayDispatch, (status) => {
   statusChanged();
   chrome.runtime.sendMessage({ type: 'REMOTE_STATUS_CHANGED', status: status ?? null }).catch(() => undefined);
 });
@@ -172,6 +184,8 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   void usage.dailyActive();
 });
 
+const fromConsentPage = (sender: chrome.runtime.MessageSender) => sender.url?.split('?')[0] === chrome.runtime.getURL(CONSENT_PAGE);
+
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (sender.id !== chrome.runtime.id) return false;
   if (chatPanel?.handles(message)) {
@@ -189,6 +203,12 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     respond(client.status);
   } else if (message?.type === 'GET_REMOTE_STATUS') {
     respond(remote.status ?? null);
+  } else if (message?.type === 'REVOKE_REMOTE_GRANT' && typeof message.grantId === 'string') {
+    respond({ ok: remote.revoke(message.grantId) });
+  } else if (message?.type === 'GET_CONSENT' && fromConsentPage(sender) && typeof message.consentId === 'string') {
+    respond(consents.details(message.consentId));
+  } else if (message?.type === 'ANSWER_CONSENT' && fromConsentPage(sender) && typeof message.consentId === 'string' && typeof message.allow === 'boolean') {
+    respond({ ok: consents.answer(message.consentId, message.allow) });
   } else if (message?.type === 'TRACK' && isPageEvent(message.event)) {
     void analytics.capture(message.event, (message.properties ?? {}) as Properties);
   }

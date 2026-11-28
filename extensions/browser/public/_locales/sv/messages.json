@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Ge agenter reläets agenttoken, aldrig webbläsartoken. Ange den som $1 där agenten körs och kör sedan det här för att lägga till reläet i Claude Code, eller lägg till JSON-koden i en annan agents MCP-konfiguration."
+  },
+  "consentTitle": {
+    "message": "Godkänn inloggning"
+  },
+  "consentLede": {
+    "message": "$1 vill använda den här webbläsaren"
+  },
+  "clientVerified": {
+    "message": "Identifierad av $1"
+  },
+  "clientUnverified": {
+    "message": "Namnet är inte verifierat"
+  },
+  "consentRedirectLabel": {
+    "message": "Efter godkännande"
+  },
+  "consentRedirectWeb": {
+    "message": "Skickar dig tillbaka till $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Skickar dig tillbaka till en app på den här datorn"
+  },
+  "consentRelayLabel": {
+    "message": "Relä"
+  },
+  "consentLocalWarning": {
+    "message": "Tillåt bara om du precis började logga in från en app på den här datorn."
+  },
+  "consentCodeLabel": {
+    "message": "Parkopplingskod"
+  },
+  "consentCodeCheck": {
+    "message": "Tillåt bara om inloggningssidan du precis öppnade visar samma kod. Om du inte har startat en inloggning, neka."
+  },
+  "consentAllow": {
+    "message": "Tillåt"
+  },
+  "consentDeny": {
+    "message": "Neka"
+  },
+  "consentAllowed": {
+    "message": "Tillåtet. Gå tillbaka till inloggningssidan för att slutföra."
+  },
+  "consentDenied": {
+    "message": "Nekat. Du kan stänga den här fliken och inloggningssidan."
+  },
+  "consentGone": {
+    "message": "Den här inloggningsbegäran väntar inte längre."
+  },
+  "remoteGrantsHeading": {
+    "message": "Inloggade agenter"
+  },
+  "grantRedirectWeb": {
+    "message": "Inloggad via $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Inloggad från en app på den här datorn"
+  },
+  "grantApproved": {
+    "message": "Godkänd $1"
+  },
+  "grantLastUsed": {
+    "message": "Senast använd $1"
+  },
+  "grantSignOut": {
+    "message": "Logga ut"
+  },
+  "remoteOAuthHint": {
+    "message": "Agenter som stöder OAuth, som Claude-kopplingar, behöver bara reläets MCP-adress, $1. De öppnar en inloggningssida och du godkänner den i den här webbläsaren."
   }
 }

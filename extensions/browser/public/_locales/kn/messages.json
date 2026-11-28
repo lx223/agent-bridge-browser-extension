@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "ಏಜೆಂಟ್‌ಗಳಿಗೆ ರಿಲೇ ಸರ್ವರ್‌ನ ಏಜೆಂಟ್ ಟೋಕನ್ ನೀಡಿ, ಬ್ರೌಸರ್ ಟೋಕನ್ ಅನ್ನು ಎಂದಿಗೂ ನೀಡಬೇಡಿ. ಏಜೆಂಟ್ ರನ್ ಆಗುವಲ್ಲಿ ಇದನ್ನು $1 ಆಗಿ ಸೆಟ್ ಮಾಡಿ, ನಂತರ ರಿಲೇ ಸರ್ವರ್ ಅನ್ನು Claude Code ಗೆ ಸೇರಿಸಲು ಇದನ್ನು ರನ್ ಮಾಡಿ, ಅಥವಾ JSON ಅನ್ನು ಬೇರೆ ಏಜೆಂಟ್‌ನ MCP ಕಾನ್ಫಿಗರೇಶನ್‌ಗೆ ಸೇರಿಸಿ."
+  },
+  "consentTitle": {
+    "message": "ಸೈನ್-ಇನ್ ಅನುಮೋದಿಸಿ"
+  },
+  "consentLede": {
+    "message": "$1 ಈ ಬ್ರೌಸರ್ ಬಳಸಲು ಬಯಸುತ್ತದೆ"
+  },
+  "clientVerified": {
+    "message": "$1 ಮೂಲಕ ಗುರುತಿಸಲಾಗಿದೆ"
+  },
+  "clientUnverified": {
+    "message": "ಹೆಸರನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ"
+  },
+  "consentRedirectLabel": {
+    "message": "ಅನುಮೋದನೆಯ ನಂತರ"
+  },
+  "consentRedirectWeb": {
+    "message": "ನಿಮ್ಮನ್ನು $1 ಗೆ ಹಿಂತಿರುಗಿಸುತ್ತದೆ"
+  },
+  "consentRedirectLocal": {
+    "message": "ನಿಮ್ಮನ್ನು ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಆ್ಯಪ್‌ಗೆ ಹಿಂತಿರುಗಿಸುತ್ತದೆ"
+  },
+  "consentRelayLabel": {
+    "message": "ರಿಲೇ ಸರ್ವರ್"
+  },
+  "consentLocalWarning": {
+    "message": "ನೀವು ಈಗಷ್ಟೇ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಆ್ಯಪ್‌ನಿಂದ ಸೈನ್ ಇನ್ ಆರಂಭಿಸಿದ್ದರೆ ಮಾತ್ರ ಅನುಮತಿಸಿ."
+  },
+  "consentCodeLabel": {
+    "message": "ಜೋಡಣೆ ಕೋಡ್"
+  },
+  "consentCodeCheck": {
+    "message": "ನೀವು ಈಗಷ್ಟೇ ತೆರೆದ ಸೈನ್-ಇನ್ ಪುಟವು ಇದೇ ಕೋಡ್ ತೋರಿಸಿದರೆ ಮಾತ್ರ ಅನುಮತಿಸಿ. ನೀವು ಸೈನ್ ಇನ್ ಆರಂಭಿಸದಿದ್ದರೆ, ನಿರಾಕರಿಸಿ."
+  },
+  "consentAllow": {
+    "message": "ಅನುಮತಿಸಿ"
+  },
+  "consentDeny": {
+    "message": "ನಿರಾಕರಿಸಿ"
+  },
+  "consentAllowed": {
+    "message": "ಅನುಮತಿಸಲಾಗಿದೆ. ಪೂರ್ಣಗೊಳಿಸಲು ಸೈನ್-ಇನ್ ಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ."
+  },
+  "consentDenied": {
+    "message": "ನಿರಾಕರಿಸಲಾಗಿದೆ. ನೀವು ಈ ಟ್ಯಾಬ್ ಮತ್ತು ಸೈನ್-ಇನ್ ಪುಟವನ್ನು ಮುಚ್ಚಬಹುದು."
+  },
+  "consentGone": {
+    "message": "ಈ ಸೈನ್-ಇನ್ ವಿನಂತಿ ಇನ್ನು ಕಾಯುತ್ತಿಲ್ಲ."
+  },
+  "remoteGrantsHeading": {
+    "message": "ಸೈನ್ ಇನ್ ಆಗಿರುವ ಏಜೆಂಟ್‌ಗಳು"
+  },
+  "grantRedirectWeb": {
+    "message": "$1 ಮೂಲಕ ಸೈನ್ ಇನ್ ಆಗಿದೆ"
+  },
+  "grantRedirectLocal": {
+    "message": "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿರುವ ಆ್ಯಪ್‌ನಿಂದ ಸೈನ್ ಇನ್ ಆಗಿದೆ"
+  },
+  "grantApproved": {
+    "message": "ಅನುಮೋದಿಸಲಾಗಿದೆ $1"
+  },
+  "grantLastUsed": {
+    "message": "ಕೊನೆಯ ಬಳಕೆ $1"
+  },
+  "grantSignOut": {
+    "message": "ಸೈನ್ ಔಟ್"
+  },
+  "remoteOAuthHint": {
+    "message": "OAuth ಬೆಂಬಲಿಸುವ ಏಜೆಂಟ್‌ಗಳಿಗೆ, ಉದಾಹರಣೆಗೆ Claude connectors, ರಿಲೇ ಸರ್ವರ್‌ನ MCP ವಿಳಾಸ $1 ಮಾತ್ರ ಸಾಕು. ಅವು ಸೈನ್-ಇನ್ ಪುಟವನ್ನು ತೆರೆಯುತ್ತವೆ, ಮತ್ತು ನೀವು ಅದನ್ನು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅನುಮೋದಿಸುತ್ತೀರಿ."
   }
 }

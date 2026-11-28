@@ -397,5 +397,74 @@
   },
   "remoteAgentsHint": {
     "message": "Передавайте агентам токен агента ретранслятора, але ніколи не токен браузера. Задайте його як $1 там, де працює агент, потім виконайте цю команду, щоб додати ретранслятор до Claude Code, або додайте JSON до конфігурації MCP іншого агента."
+  },
+  "consentTitle": {
+    "message": "Підтвердження входу"
+  },
+  "consentLede": {
+    "message": "$1 хоче використовувати цей браузер"
+  },
+  "clientVerified": {
+    "message": "Підтверджено доменом $1"
+  },
+  "clientUnverified": {
+    "message": "Назву не перевірено"
+  },
+  "consentRedirectLabel": {
+    "message": "Після підтвердження"
+  },
+  "consentRedirectWeb": {
+    "message": "Поверне вас на $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Поверне вас у застосунок на цьому комп'ютері"
+  },
+  "consentRelayLabel": {
+    "message": "Ретранслятор"
+  },
+  "consentLocalWarning": {
+    "message": "Дозволяйте, лише якщо ви щойно почали вхід із застосунку на цьому комп'ютері."
+  },
+  "consentCodeLabel": {
+    "message": "Код сполучення"
+  },
+  "consentCodeCheck": {
+    "message": "Дозволяйте, лише якщо сторінка входу, яку ви щойно відкрили, показує той самий код. Якщо ви не починали вхід, відхиліть."
+  },
+  "consentAllow": {
+    "message": "Дозволити"
+  },
+  "consentDeny": {
+    "message": "Відхилити"
+  },
+  "consentAllowed": {
+    "message": "Дозволено. Поверніться на сторінку входу, щоб завершити."
+  },
+  "consentDenied": {
+    "message": "Відхилено. Цю вкладку і сторінку входу можна закрити."
+  },
+  "consentGone": {
+    "message": "Цей запит на вхід більше не очікує відповіді."
+  },
+  "remoteGrantsHeading": {
+    "message": "Агенти, що увійшли"
+  },
+  "grantRedirectWeb": {
+    "message": "Вхід через $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Вхід із застосунку на цьому комп'ютері"
+  },
+  "grantApproved": {
+    "message": "Підтверджено $1"
+  },
+  "grantLastUsed": {
+    "message": "Останнє використання $1"
+  },
+  "grantSignOut": {
+    "message": "Вийти"
+  },
+  "remoteOAuthHint": {
+    "message": "Агентам із підтримкою OAuth, як-от конекторам Claude, потрібна лише MCP-адреса ретранслятора: $1. Вони відкривають сторінку входу, а ви підтверджуєте вхід у цьому браузері."
   }
 }

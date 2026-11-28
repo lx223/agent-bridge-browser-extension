@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { SERVER_NAME } from './constants.ts';
+import type { RemoteRevokeMessage } from './consent.ts';
 
 export const REMOTE_EXTENSION_PATH = '/extension';
 export const REMOTE_MCP_PATH = '/mcp';
@@ -25,7 +26,7 @@ export const remoteWelcomeMessage = z.object({ type: z.literal('remoteWelcome'),
 export type RemoteChallengeMessage = z.infer<typeof remoteChallengeMessage>;
 export type RemoteAuthMessage = z.infer<typeof remoteAuthMessage>;
 export type RemoteWelcomeMessage = z.infer<typeof remoteWelcomeMessage>;
-export type ExtensionToRemote = RemoteAuthMessage;
+export type ExtensionToRemote = RemoteAuthMessage | RemoteRevokeMessage;
 
 export type RemoteRole = 'browser' | 'relay';
 

@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "एजंटना रिले सर्व्हरचे एजंट टोकन द्या, ब्राउझर टोकन कधीही देऊ नका. एजंट जिथे चालतो तिथे ते $1 म्हणून सेट करा, मग रिले सर्व्हर Claude Code मध्ये जोडण्यासाठी हे रन करा, किंवा JSON दुसऱ्या एजंटच्या MCP कॉन्फिगरेशनमध्ये जोडा."
+  },
+  "consentTitle": {
+    "message": "साइन-इन मंजूर करा"
+  },
+  "consentLede": {
+    "message": "$1 हा ब्राउझर वापरू इच्छितो"
+  },
+  "clientVerified": {
+    "message": "$1 द्वारे ओळखले"
+  },
+  "clientUnverified": {
+    "message": "नाव पडताळलेले नाही"
+  },
+  "consentRedirectLabel": {
+    "message": "मंजुरीनंतर"
+  },
+  "consentRedirectWeb": {
+    "message": "तुम्हाला $1 वर परत पाठवते"
+  },
+  "consentRedirectLocal": {
+    "message": "तुम्हाला या संगणकावरील ॲपवर परत पाठवते"
+  },
+  "consentRelayLabel": {
+    "message": "रिले सर्व्हर"
+  },
+  "consentLocalWarning": {
+    "message": "तुम्ही आत्ताच या संगणकावरील ॲपमधून साइन इन सुरू केले असेल तरच परवानगी द्या."
+  },
+  "consentCodeLabel": {
+    "message": "पेअरिंग कोड"
+  },
+  "consentCodeCheck": {
+    "message": "तुम्ही आत्ता उघडलेले साइन-इन पेज हाच कोड दाखवत असेल तरच परवानगी द्या. तुम्ही साइन इन सुरू केले नसेल तर नाकारा."
+  },
+  "consentAllow": {
+    "message": "परवानगी द्या"
+  },
+  "consentDeny": {
+    "message": "नाकारा"
+  },
+  "consentAllowed": {
+    "message": "परवानगी दिली. पूर्ण करण्यासाठी साइन-इन पेजवर परत जा."
+  },
+  "consentDenied": {
+    "message": "नाकारले. तुम्ही हा टॅब आणि साइन-इन पेज बंद करू शकता."
+  },
+  "consentGone": {
+    "message": "ही साइन-इन विनंती आता प्रतीक्षेत नाही."
+  },
+  "remoteGrantsHeading": {
+    "message": "साइन इन केलेले एजंट"
+  },
+  "grantRedirectWeb": {
+    "message": "$1 द्वारे साइन इन केले"
+  },
+  "grantRedirectLocal": {
+    "message": "या संगणकावरील ॲपमधून साइन इन केले"
+  },
+  "grantApproved": {
+    "message": "मंजूर $1"
+  },
+  "grantLastUsed": {
+    "message": "शेवटचा वापर $1"
+  },
+  "grantSignOut": {
+    "message": "साइन आउट करा"
+  },
+  "remoteOAuthHint": {
+    "message": "OAuth ला समर्थन देणाऱ्या एजंटना, जसे की Claude connectors, फक्त रिले सर्व्हरचा MCP पत्ता $1 लागतो. ते साइन-इन पेज उघडतात आणि तुम्ही ते या ब्राउझरमध्ये मंजूर करता."
   }
 }

@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Berikan ejen token ejen pelayan geganti, jangan sekali-kali token penyemak imbas. Tetapkannya sebagai $1 di tempat ejen berjalan, kemudian jalankan ini untuk menambahkan pelayan geganti pada Claude Code, atau tambahkan JSON pada konfigurasi MCP ejen lain."
+  },
+  "consentTitle": {
+    "message": "Luluskan log masuk"
+  },
+  "consentLede": {
+    "message": "$1 mahu menggunakan penyemak imbas ini"
+  },
+  "clientVerified": {
+    "message": "Dikenal pasti oleh $1"
+  },
+  "clientUnverified": {
+    "message": "Nama tidak disahkan"
+  },
+  "consentRedirectLabel": {
+    "message": "Selepas kelulusan"
+  },
+  "consentRedirectWeb": {
+    "message": "Membawa anda kembali ke $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Membawa anda kembali ke apl pada komputer ini"
+  },
+  "consentRelayLabel": {
+    "message": "Pelayan geganti"
+  },
+  "consentLocalWarning": {
+    "message": "Benarkan hanya jika anda baru sahaja mula log masuk daripada apl pada komputer ini."
+  },
+  "consentCodeLabel": {
+    "message": "Kod gandingan"
+  },
+  "consentCodeCheck": {
+    "message": "Benarkan hanya jika halaman log masuk yang baru anda buka menunjukkan kod yang sama. Jika anda tidak memulakan log masuk, tolak."
+  },
+  "consentAllow": {
+    "message": "Benarkan"
+  },
+  "consentDeny": {
+    "message": "Tolak"
+  },
+  "consentAllowed": {
+    "message": "Dibenarkan. Kembali ke halaman log masuk untuk selesai."
+  },
+  "consentDenied": {
+    "message": "Ditolak. Anda boleh menutup tab ini dan halaman log masuk."
+  },
+  "consentGone": {
+    "message": "Permintaan log masuk ini tidak lagi menunggu."
+  },
+  "remoteGrantsHeading": {
+    "message": "Ejen yang telah log masuk"
+  },
+  "grantRedirectWeb": {
+    "message": "Log masuk melalui $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Log masuk daripada apl pada komputer ini"
+  },
+  "grantApproved": {
+    "message": "Diluluskan $1"
+  },
+  "grantLastUsed": {
+    "message": "Terakhir digunakan $1"
+  },
+  "grantSignOut": {
+    "message": "Log keluar"
+  },
+  "remoteOAuthHint": {
+    "message": "Ejen yang menyokong OAuth, seperti penyambung Claude, hanya memerlukan alamat MCP pelayan geganti, $1. Ejen membuka halaman log masuk, dan anda meluluskannya dalam penyemak imbas ini."
   }
 }

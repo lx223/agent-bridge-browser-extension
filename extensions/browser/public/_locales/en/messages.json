@@ -498,5 +498,97 @@
   "remoteAgentsHint": {
     "message": "Give agents the relay's agent token, never the browser token. Set it as $1 where the agent runs, then run this to add the relay to Claude Code, or add the JSON to another agent's MCP configuration.",
     "description": "Setup page: instructions for connecting an agent through the relay. $1 is the name of an environment variable, AGENT_BROWSER_BRIDGE_AGENT_TOKEN, shown as code. Claude Code, JSON and MCP stay in English."
+  },
+  "consentTitle": {
+    "message": "Approve sign-in",
+    "description": "Consent page: page title and heading. The relay asks this browser to approve an agent signing in to it."
+  },
+  "consentLede": {
+    "message": "$1 wants to use this browser",
+    "description": "Consent page: main line. $1 is the name the agent app gives for itself, such as Claude."
+  },
+  "clientVerified": {
+    "message": "Identified by $1",
+    "description": "Consent page and setup page: shown under an agent app's name when its identity was checked. $1 is a domain name, such as claude.ai."
+  },
+  "clientUnverified": {
+    "message": "Name not verified",
+    "description": "Consent page and setup page: shown under an agent app's name when the app named itself and nothing checked it."
+  },
+  "consentRedirectLabel": {
+    "message": "After approval",
+    "description": "Consent page: label for where the browser goes after the user approves the sign-in."
+  },
+  "consentRedirectWeb": {
+    "message": "Sends you back to $1",
+    "description": "Consent page: where approval sends the user. $1 is a website's host name, such as claude.ai."
+  },
+  "consentRedirectLocal": {
+    "message": "Sends you back to an app on this computer",
+    "description": "Consent page: where approval sends the user, when the agent app runs on this computer."
+  },
+  "consentRelayLabel": {
+    "message": "Relay",
+    "description": "Consent page: label for the host name of the relay server the agent signs in to."
+  },
+  "consentLocalWarning": {
+    "message": "Only allow this if you just started signing in from an app on this computer.",
+    "description": "Consent page: warning shown when the agent app runs on this computer."
+  },
+  "consentCodeLabel": {
+    "message": "Pairing code",
+    "description": "Consent page: label above a short code, such as K7QF-2MXA, that the sign-in page also shows."
+  },
+  "consentCodeCheck": {
+    "message": "Only allow if the sign-in page you just opened shows this same code. If you did not start a sign-in, deny.",
+    "description": "Consent page: instruction to compare the pairing code with the sign-in page before allowing."
+  },
+  "consentAllow": {
+    "message": "Allow",
+    "description": "Consent page: button that approves the sign-in."
+  },
+  "consentDeny": {
+    "message": "Deny",
+    "description": "Consent page: button that refuses the sign-in."
+  },
+  "consentAllowed": {
+    "message": "Allowed. Go back to the sign-in page to finish.",
+    "description": "Consent page: shown after the user approved the sign-in. The sign-in page only finishes once the user returns to it."
+  },
+  "consentDenied": {
+    "message": "Denied. You can close this tab and the sign-in page.",
+    "description": "Consent page: shown after the user refused the sign-in. Both this tab and the sign-in page can be closed."
+  },
+  "consentGone": {
+    "message": "This sign-in request is no longer waiting.",
+    "description": "Consent page: shown when the sign-in request expired, was cancelled or was already answered."
+  },
+  "remoteGrantsHeading": {
+    "message": "Signed-in agents",
+    "description": "Setup page: heading above the list of agents that signed in to the relay with the user's approval."
+  },
+  "grantRedirectWeb": {
+    "message": "Signed in through $1",
+    "description": "Setup page: where a signed-in agent signed in from. $1 is a website's host name, such as claude.ai."
+  },
+  "grantRedirectLocal": {
+    "message": "Signed in from an app on this computer",
+    "description": "Setup page: a signed-in agent that runs as an app on the user's computer."
+  },
+  "grantApproved": {
+    "message": "Approved $1",
+    "description": "Setup page: when the user approved an agent's sign-in. $1 is a relative time, such as 3 hours ago."
+  },
+  "grantLastUsed": {
+    "message": "Last used $1",
+    "description": "Setup page: when a signed-in agent last used the relay. $1 is a relative time, such as 5 minutes ago."
+  },
+  "grantSignOut": {
+    "message": "Sign out",
+    "description": "Setup page: button that ends a signed-in agent's access to the relay."
+  },
+  "remoteOAuthHint": {
+    "message": "Agents that support OAuth, such as Claude connectors, only need the relay's MCP address, $1. They open a sign-in page, and you approve it in this browser.",
+    "description": "Setup page: instructions for agents that sign in with OAuth. $1 is the relay's MCP address, shown as code. OAuth, Claude and MCP stay in English."
   }
 }

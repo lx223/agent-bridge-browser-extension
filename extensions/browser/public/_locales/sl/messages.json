@@ -397,5 +397,74 @@
   },
   "remoteAgentsHint": {
     "message": "Agentom dajte žeton agenta posredniškega strežnika, nikoli žetona brskalnika. Nastavite ga kot $1 tam, kjer agent deluje, nato zaženite to, da posredniški strežnik dodate v Claude Code, ali dodajte JSON v konfiguracijo MCP drugega agenta."
+  },
+  "consentTitle": {
+    "message": "Odobri prijavo"
+  },
+  "consentLede": {
+    "message": "$1 želi uporabljati ta brskalnik"
+  },
+  "clientVerified": {
+    "message": "Prepoznano z domeno $1"
+  },
+  "clientUnverified": {
+    "message": "Ime ni preverjeno"
+  },
+  "consentRedirectLabel": {
+    "message": "Po odobritvi"
+  },
+  "consentRedirectWeb": {
+    "message": "Vrne vas na $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Vrne vas v aplikacijo v tem računalniku"
+  },
+  "consentRelayLabel": {
+    "message": "Posredniški strežnik"
+  },
+  "consentLocalWarning": {
+    "message": "Dovolite le, če ste pravkar začeli prijavo iz aplikacije v tem računalniku."
+  },
+  "consentCodeLabel": {
+    "message": "Koda za seznanjanje"
+  },
+  "consentCodeCheck": {
+    "message": "Dovolite le, če stran za prijavo, ki ste jo pravkar odprli, prikazuje isto kodo. Če prijave niste začeli, zavrnite."
+  },
+  "consentAllow": {
+    "message": "Dovoli"
+  },
+  "consentDeny": {
+    "message": "Zavrni"
+  },
+  "consentAllowed": {
+    "message": "Dovoljeno. Za dokončanje se vrnite na stran za prijavo."
+  },
+  "consentDenied": {
+    "message": "Zavrnjeno. Ta zavihek in stran za prijavo lahko zaprete."
+  },
+  "consentGone": {
+    "message": "Ta zahteva za prijavo ne čaka več."
+  },
+  "remoteGrantsHeading": {
+    "message": "Prijavljeni agenti"
+  },
+  "grantRedirectWeb": {
+    "message": "Prijavljen prek $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Prijavljen iz aplikacije v tem računalniku"
+  },
+  "grantApproved": {
+    "message": "Odobreno $1"
+  },
+  "grantLastUsed": {
+    "message": "Nazadnje uporabljeno $1"
+  },
+  "grantSignOut": {
+    "message": "Odjava"
+  },
+  "remoteOAuthHint": {
+    "message": "Agenti, ki podpirajo OAuth, na primer povezovalniki Claude, potrebujejo le naslov MCP posredniškega strežnika, $1. Odprejo stran za prijavo, vi pa jo odobrite v tem brskalniku."
   }
 }

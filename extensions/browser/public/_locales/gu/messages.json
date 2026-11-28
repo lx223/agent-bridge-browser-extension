@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "એજન્ટને રિલે સર્વરનું એજન્ટ ટોકન આપો, ક્યારેય બ્રાઉઝર ટોકન નહીં. એજન્ટ જ્યાં ચાલે છે ત્યાં તેને $1 તરીકે સેટ કરો, પછી રિલે સર્વરને Claude Codeમાં ઉમેરવા માટે આ ચલાવો, અથવા JSONને બીજા એજન્ટની MCP ગોઠવણીમાં ઉમેરો."
+  },
+  "consentTitle": {
+    "message": "સાઇન-ઇન મંજૂર કરો"
+  },
+  "consentLede": {
+    "message": "$1 આ બ્રાઉઝરનો ઉપયોગ કરવા માગે છે"
+  },
+  "clientVerified": {
+    "message": "$1 દ્વારા ઓળખાયેલ"
+  },
+  "clientUnverified": {
+    "message": "નામ ચકાસાયેલ નથી"
+  },
+  "consentRedirectLabel": {
+    "message": "મંજૂરી પછી"
+  },
+  "consentRedirectWeb": {
+    "message": "તમને $1 પર પાછા મોકલે છે"
+  },
+  "consentRedirectLocal": {
+    "message": "તમને આ કમ્પ્યુટર પરની એપ પર પાછા મોકલે છે"
+  },
+  "consentRelayLabel": {
+    "message": "રિલે સર્વર"
+  },
+  "consentLocalWarning": {
+    "message": "ફક્ત ત્યારે જ મંજૂરી આપો જો તમે હમણાં જ આ કમ્પ્યુટર પરની એપમાંથી સાઇન ઇન શરૂ કર્યું હોય."
+  },
+  "consentCodeLabel": {
+    "message": "પેરિંગ કોડ"
+  },
+  "consentCodeCheck": {
+    "message": "ફક્ત ત્યારે જ મંજૂરી આપો જો તમે હમણાં ખોલેલું સાઇન-ઇન પેજ આ જ કોડ બતાવે. જો તમે સાઇન ઇન શરૂ ન કર્યું હોય, તો નકારો."
+  },
+  "consentAllow": {
+    "message": "મંજૂરી આપો"
+  },
+  "consentDeny": {
+    "message": "નકારો"
+  },
+  "consentAllowed": {
+    "message": "મંજૂરી આપી. પૂર્ણ કરવા માટે સાઇન-ઇન પેજ પર પાછા જાઓ."
+  },
+  "consentDenied": {
+    "message": "નકાર્યું. તમે આ ટેબ અને સાઇન-ઇન પેજ બંધ કરી શકો છો."
+  },
+  "consentGone": {
+    "message": "આ સાઇન-ઇન વિનંતી હવે રાહ જોતી નથી."
+  },
+  "remoteGrantsHeading": {
+    "message": "સાઇન ઇન થયેલા એજન્ટ"
+  },
+  "grantRedirectWeb": {
+    "message": "$1 દ્વારા સાઇન ઇન થયું"
+  },
+  "grantRedirectLocal": {
+    "message": "આ કમ્પ્યુટર પરની એપમાંથી સાઇન ઇન થયું"
+  },
+  "grantApproved": {
+    "message": "મંજૂર $1"
+  },
+  "grantLastUsed": {
+    "message": "છેલ્લો ઉપયોગ $1"
+  },
+  "grantSignOut": {
+    "message": "સાઇન આઉટ"
+  },
+  "remoteOAuthHint": {
+    "message": "OAuthને સપોર્ટ કરતા એજન્ટ, જેમ કે Claude connectors, ને ફક્ત રિલે સર્વરનું MCP સરનામું $1 જોઈએ છે. તેઓ સાઇન-ઇન પેજ ખોલે છે, અને તમે તેને આ બ્રાઉઝરમાં મંજૂર કરો છો."
   }
 }

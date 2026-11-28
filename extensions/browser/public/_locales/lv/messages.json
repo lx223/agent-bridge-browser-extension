@@ -385,5 +385,74 @@
   },
   "remoteAgentsHint": {
     "message": "Aģentiem dodiet retranslācijas servera aģenta marķieri, nekad ne pārlūkprogrammas marķieri. Iestatiet to kā $1 tur, kur darbojas aģents, pēc tam palaidiet šo, lai pievienotu retranslācijas serveri Claude Code, vai pievienojiet JSON cita aģenta MCP konfigurācijai."
+  },
+  "consentTitle": {
+    "message": "Apstiprināt pierakstīšanos"
+  },
+  "consentLede": {
+    "message": "$1 vēlas izmantot šo pārlūkprogrammu"
+  },
+  "clientVerified": {
+    "message": "Identificēts ar $1"
+  },
+  "clientUnverified": {
+    "message": "Nosaukums nav pārbaudīts"
+  },
+  "consentRedirectLabel": {
+    "message": "Pēc apstiprināšanas"
+  },
+  "consentRedirectWeb": {
+    "message": "Atgriež jūs uz $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Atgriež jūs lietotnē šajā datorā"
+  },
+  "consentRelayLabel": {
+    "message": "Retranslācijas serveris"
+  },
+  "consentLocalWarning": {
+    "message": "Atļaujiet tikai tad, ja tikko sākāt pierakstīties no lietotnes šajā datorā."
+  },
+  "consentCodeLabel": {
+    "message": "Savienošanas kods"
+  },
+  "consentCodeCheck": {
+    "message": "Atļaujiet tikai tad, ja tikko atvērtajā pierakstīšanās lapā redzams tas pats kods. Ja nesākāt pierakstīšanos, noraidiet."
+  },
+  "consentAllow": {
+    "message": "Atļaut"
+  },
+  "consentDeny": {
+    "message": "Noraidīt"
+  },
+  "consentAllowed": {
+    "message": "Atļauts. Lai pabeigtu, atgriezieties pierakstīšanās lapā."
+  },
+  "consentDenied": {
+    "message": "Noraidīts. Varat aizvērt šo cilni un pierakstīšanās lapu."
+  },
+  "consentGone": {
+    "message": "Šis pierakstīšanās pieprasījums vairs negaida."
+  },
+  "remoteGrantsHeading": {
+    "message": "Pierakstījušies aģenti"
+  },
+  "grantRedirectWeb": {
+    "message": "Pierakstījies, izmantojot $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Pierakstījies no lietotnes šajā datorā"
+  },
+  "grantApproved": {
+    "message": "Apstiprināts $1"
+  },
+  "grantLastUsed": {
+    "message": "Pēdējoreiz izmantots $1"
+  },
+  "grantSignOut": {
+    "message": "Izrakstīt"
+  },
+  "remoteOAuthHint": {
+    "message": "Aģentiem, kas atbalsta OAuth, piemēram, Claude savienotājiem, vajag tikai retranslācijas servera MCP adresi $1. Tie atver pierakstīšanās lapu, un jūs to apstiprināt šajā pārlūkprogrammā."
   }
 }

@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Anna agenteille välityspalvelimen agenttitunnus, älä koskaan selaintunnusta. Määritä se nimellä $1 siellä, missä agentti toimii, ja lisää sitten välityspalvelin Claude Codeen suorittamalla tämä tai lisää JSON toisen agentin MCP-määrityksiin."
+  },
+  "consentTitle": {
+    "message": "Hyväksy kirjautuminen"
+  },
+  "consentLede": {
+    "message": "$1 haluaa käyttää tätä selainta"
+  },
+  "clientVerified": {
+    "message": "Tunnistettu verkkotunnuksella $1"
+  },
+  "clientUnverified": {
+    "message": "Nimeä ei ole vahvistettu"
+  },
+  "consentRedirectLabel": {
+    "message": "Hyväksynnän jälkeen"
+  },
+  "consentRedirectWeb": {
+    "message": "Palauttaa sinut sivustolle $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Palauttaa sinut tämän tietokoneen sovellukseen"
+  },
+  "consentRelayLabel": {
+    "message": "Välityspalvelin"
+  },
+  "consentLocalWarning": {
+    "message": "Salli vain, jos aloitit juuri kirjautumisen tämän tietokoneen sovelluksesta."
+  },
+  "consentCodeLabel": {
+    "message": "Pariliitoskoodi"
+  },
+  "consentCodeCheck": {
+    "message": "Salli vain, jos juuri avaamasi kirjautumissivu näyttää saman koodin. Jos et aloittanut kirjautumista, hylkää."
+  },
+  "consentAllow": {
+    "message": "Salli"
+  },
+  "consentDeny": {
+    "message": "Hylkää"
+  },
+  "consentAllowed": {
+    "message": "Sallittu. Viimeistele palaamalla kirjautumissivulle."
+  },
+  "consentDenied": {
+    "message": "Hylätty. Voit sulkea tämän välilehden ja kirjautumissivun."
+  },
+  "consentGone": {
+    "message": "Tämä kirjautumispyyntö ei enää odota."
+  },
+  "remoteGrantsHeading": {
+    "message": "Kirjautuneet agentit"
+  },
+  "grantRedirectWeb": {
+    "message": "Kirjautunut sivuston $1 kautta"
+  },
+  "grantRedirectLocal": {
+    "message": "Kirjautunut tämän tietokoneen sovelluksesta"
+  },
+  "grantApproved": {
+    "message": "Hyväksytty $1"
+  },
+  "grantLastUsed": {
+    "message": "Viimeksi käytetty $1"
+  },
+  "grantSignOut": {
+    "message": "Kirjaudu ulos"
+  },
+  "remoteOAuthHint": {
+    "message": "OAuthia tukevat agentit, kuten Clauden liittimet, tarvitsevat vain välityspalvelimen MCP-osoitteen, $1. Ne avaavat kirjautumissivun, ja sinä hyväksyt sen tässä selaimessa."
   }
 }

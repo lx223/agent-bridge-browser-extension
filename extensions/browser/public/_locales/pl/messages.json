@@ -397,5 +397,74 @@
   },
   "remoteAgentsHint": {
     "message": "Przekaż agentom token agenta serwera przekaźnikowego, nigdy token przeglądarki. Ustaw go jako $1 tam, gdzie działa agent, a następnie uruchom to, aby dodać serwer przekaźnikowy do Claude Code, lub dodaj JSON do konfiguracji MCP innego agenta."
+  },
+  "consentTitle": {
+    "message": "Zatwierdź logowanie"
+  },
+  "consentLede": {
+    "message": "$1 chce korzystać z tej przeglądarki"
+  },
+  "clientVerified": {
+    "message": "Zidentyfikowano przez $1"
+  },
+  "clientUnverified": {
+    "message": "Nazwa niezweryfikowana"
+  },
+  "consentRedirectLabel": {
+    "message": "Po zatwierdzeniu"
+  },
+  "consentRedirectWeb": {
+    "message": "Przenosi Cię z powrotem do $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Przenosi Cię z powrotem do aplikacji na tym komputerze"
+  },
+  "consentRelayLabel": {
+    "message": "Serwer przekaźnikowy"
+  },
+  "consentLocalWarning": {
+    "message": "Zezwól tylko wtedy, gdy właśnie rozpocząłeś logowanie z aplikacji na tym komputerze."
+  },
+  "consentCodeLabel": {
+    "message": "Kod parowania"
+  },
+  "consentCodeCheck": {
+    "message": "Zezwól tylko wtedy, gdy strona logowania, którą właśnie otworzyłeś, pokazuje ten sam kod. Jeśli nie rozpoczynałeś logowania, odmów."
+  },
+  "consentAllow": {
+    "message": "Zezwól"
+  },
+  "consentDeny": {
+    "message": "Odmów"
+  },
+  "consentAllowed": {
+    "message": "Zezwolono. Wróć na stronę logowania, aby dokończyć."
+  },
+  "consentDenied": {
+    "message": "Odmówiono. Możesz zamknąć tę kartę i stronę logowania."
+  },
+  "consentGone": {
+    "message": "Ta prośba o logowanie już nie czeka."
+  },
+  "remoteGrantsHeading": {
+    "message": "Zalogowani agenci"
+  },
+  "grantRedirectWeb": {
+    "message": "Zalogowano przez $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Zalogowano z aplikacji na tym komputerze"
+  },
+  "grantApproved": {
+    "message": "Zatwierdzono $1"
+  },
+  "grantLastUsed": {
+    "message": "Ostatnio używany $1"
+  },
+  "grantSignOut": {
+    "message": "Wyloguj"
+  },
+  "remoteOAuthHint": {
+    "message": "Agenci obsługujący OAuth, tacy jak łączniki Claude, potrzebują tylko adresu MCP serwera przekaźnikowego, $1. Otwierają stronę logowania, a Ty zatwierdzasz ją w tej przeglądarce."
   }
 }

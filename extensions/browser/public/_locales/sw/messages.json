@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Wape mawakala tokeni ya wakala ya seva ya upeanaji, kamwe si tokeni ya kivinjari. Iweke kama $1 mahali wakala anapoendeshwa, kisha tekeleza hii ili uongeze seva ya upeanaji kwenye Claude Code, au ongeza JSON kwenye mipangilio ya MCP ya wakala mwingine."
+  },
+  "consentTitle": {
+    "message": "Idhinisha kuingia"
+  },
+  "consentLede": {
+    "message": "$1 inataka kutumia kivinjari hiki"
+  },
+  "clientVerified": {
+    "message": "Imetambuliwa na $1"
+  },
+  "clientUnverified": {
+    "message": "Jina halijathibitishwa"
+  },
+  "consentRedirectLabel": {
+    "message": "Baada ya kuidhinisha"
+  },
+  "consentRedirectWeb": {
+    "message": "Inakurudisha kwenye $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Inakurudisha kwenye programu iliyo kwenye kompyuta hii"
+  },
+  "consentRelayLabel": {
+    "message": "Seva ya upeanaji"
+  },
+  "consentLocalWarning": {
+    "message": "Ruhusu tu ikiwa umeanza sasa hivi kuingia kutoka kwa programu iliyo kwenye kompyuta hii."
+  },
+  "consentCodeLabel": {
+    "message": "Msimbo wa kuoanisha"
+  },
+  "consentCodeCheck": {
+    "message": "Ruhusu tu ikiwa ukurasa wa kuingia uliofungua sasa hivi unaonyesha msimbo huu huu. Ikiwa hukuanza kuingia, kataa."
+  },
+  "consentAllow": {
+    "message": "Ruhusu"
+  },
+  "consentDeny": {
+    "message": "Kataa"
+  },
+  "consentAllowed": {
+    "message": "Imeruhusiwa. Rudi kwenye ukurasa wa kuingia ili kumaliza."
+  },
+  "consentDenied": {
+    "message": "Imekataliwa. Unaweza kufunga kichupo hiki na ukurasa wa kuingia."
+  },
+  "consentGone": {
+    "message": "Ombi hili la kuingia halisubiri tena."
+  },
+  "remoteGrantsHeading": {
+    "message": "Mawakala walioingia"
+  },
+  "grantRedirectWeb": {
+    "message": "Aliingia kupitia $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Aliingia kutoka kwa programu iliyo kwenye kompyuta hii"
+  },
+  "grantApproved": {
+    "message": "Iliidhinishwa $1"
+  },
+  "grantLastUsed": {
+    "message": "Ilitumika mwisho $1"
+  },
+  "grantSignOut": {
+    "message": "Ondoa"
+  },
+  "remoteOAuthHint": {
+    "message": "Mawakala wanaotumia OAuth, kama viunganishi vya Claude, wanahitaji tu anwani ya MCP ya seva ya upeanaji, $1. Wanafungua ukurasa wa kuingia, nawe unauidhinisha katika kivinjari hiki."
   }
 }

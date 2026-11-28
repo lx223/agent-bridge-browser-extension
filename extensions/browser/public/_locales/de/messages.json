@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Geben Sie Agenten das Agent-Token des Relays, niemals das Browser-Token. Legen Sie es dort als $1 fest, wo der Agent läuft, und führen Sie dann dies aus, um das Relay Claude Code hinzuzufügen, oder fügen Sie das JSON der MCP-Konfiguration eines anderen Agenten hinzu."
+  },
+  "consentTitle": {
+    "message": "Anmeldung bestätigen"
+  },
+  "consentLede": {
+    "message": "$1 möchte diesen Browser verwenden"
+  },
+  "clientVerified": {
+    "message": "Identifiziert durch $1"
+  },
+  "clientUnverified": {
+    "message": "Name nicht überprüft"
+  },
+  "consentRedirectLabel": {
+    "message": "Nach der Bestätigung"
+  },
+  "consentRedirectWeb": {
+    "message": "Leitet Sie zurück zu $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Leitet Sie zurück zu einer App auf diesem Computer"
+  },
+  "consentRelayLabel": {
+    "message": "Relay"
+  },
+  "consentLocalWarning": {
+    "message": "Erlauben Sie dies nur, wenn Sie gerade die Anmeldung in einer App auf diesem Computer gestartet haben."
+  },
+  "consentCodeLabel": {
+    "message": "Kopplungscode"
+  },
+  "consentCodeCheck": {
+    "message": "Erlauben Sie nur, wenn die Anmeldeseite, die Sie gerade geöffnet haben, denselben Code zeigt. Wenn Sie keine Anmeldung gestartet haben, lehnen Sie ab."
+  },
+  "consentAllow": {
+    "message": "Erlauben"
+  },
+  "consentDeny": {
+    "message": "Ablehnen"
+  },
+  "consentAllowed": {
+    "message": "Erlaubt. Kehren Sie zur Anmeldeseite zurück, um abzuschließen."
+  },
+  "consentDenied": {
+    "message": "Abgelehnt. Sie können diesen Tab und die Anmeldeseite schließen."
+  },
+  "consentGone": {
+    "message": "Diese Anmeldeanfrage wartet nicht mehr."
+  },
+  "remoteGrantsHeading": {
+    "message": "Angemeldete Agenten"
+  },
+  "grantRedirectWeb": {
+    "message": "Angemeldet über $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Angemeldet über eine App auf diesem Computer"
+  },
+  "grantApproved": {
+    "message": "Bestätigt $1"
+  },
+  "grantLastUsed": {
+    "message": "Zuletzt verwendet $1"
+  },
+  "grantSignOut": {
+    "message": "Abmelden"
+  },
+  "remoteOAuthHint": {
+    "message": "Agenten, die OAuth unterstützen, etwa Claude-Connectors, brauchen nur die MCP-Adresse des Relays, $1. Sie öffnen eine Anmeldeseite, und Sie bestätigen die Anmeldung in diesem Browser."
   }
 }

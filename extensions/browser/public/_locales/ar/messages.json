@@ -421,5 +421,74 @@
   },
   "remoteAgentsHint": {
     "message": "أعطِ الوكلاء رمز الوكيل الخاص بخادم الترحيل، وليس رمز المتصفح أبدًا. اضبطه بوصفه $1 حيث يعمل الوكيل، ثم شغّل هذا الأمر لإضافة خادم الترحيل إلى Claude Code، أو أضِف JSON إلى إعدادات MCP لوكيل آخر."
+  },
+  "consentTitle": {
+    "message": "الموافقة على تسجيل الدخول"
+  },
+  "consentLede": {
+    "message": "يريد $1 استخدام هذا المتصفح"
+  },
+  "clientVerified": {
+    "message": "تم التعرّف عليه عبر $1"
+  },
+  "clientUnverified": {
+    "message": "لم يتم التحقق من الاسم"
+  },
+  "consentRedirectLabel": {
+    "message": "بعد الموافقة"
+  },
+  "consentRedirectWeb": {
+    "message": "يعيدك إلى $1"
+  },
+  "consentRedirectLocal": {
+    "message": "يعيدك إلى تطبيق على هذا الكمبيوتر"
+  },
+  "consentRelayLabel": {
+    "message": "خادم الترحيل"
+  },
+  "consentLocalWarning": {
+    "message": "لا توافق إلا إذا كنت قد بدأت للتو تسجيل الدخول من تطبيق على هذا الكمبيوتر."
+  },
+  "consentCodeLabel": {
+    "message": "رمز الإقران"
+  },
+  "consentCodeCheck": {
+    "message": "لا توافق إلا إذا كانت صفحة تسجيل الدخول التي فتحتها للتو تعرض الرمز نفسه. إذا لم تبدأ تسجيل الدخول، فارفض."
+  },
+  "consentAllow": {
+    "message": "السماح"
+  },
+  "consentDeny": {
+    "message": "الرفض"
+  },
+  "consentAllowed": {
+    "message": "تم السماح. ارجع إلى صفحة تسجيل الدخول لإكمال العملية."
+  },
+  "consentDenied": {
+    "message": "تم الرفض. يمكنك إغلاق علامة التبويب هذه وصفحة تسجيل الدخول."
+  },
+  "consentGone": {
+    "message": "لم يعد طلب تسجيل الدخول هذا قيد الانتظار."
+  },
+  "remoteGrantsHeading": {
+    "message": "الوكلاء الذين سجّلوا الدخول"
+  },
+  "grantRedirectWeb": {
+    "message": "سجّل الدخول عبر $1"
+  },
+  "grantRedirectLocal": {
+    "message": "سجّل الدخول من تطبيق على هذا الكمبيوتر"
+  },
+  "grantApproved": {
+    "message": "تمت الموافقة $1"
+  },
+  "grantLastUsed": {
+    "message": "آخر استخدام $1"
+  },
+  "grantSignOut": {
+    "message": "تسجيل الخروج"
+  },
+  "remoteOAuthHint": {
+    "message": "الوكلاء الذين يدعمون OAuth، مثل موصّلات Claude، لا يحتاجون إلا إلى عنوان MCP لخادم الترحيل، $1. يفتحون صفحة تسجيل دخول، وتوافق عليها أنت في هذا المتصفح."
   }
 }

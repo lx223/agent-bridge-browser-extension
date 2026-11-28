@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "エージェントにはリレーのエージェントトークンを渡し、ブラウザトークンは決して渡さないでください。エージェントの実行環境で $1 として設定してから、これを実行してリレーを Claude Code に追加します。他のエージェントの場合は、JSON を MCP 設定に追加してください。"
+  },
+  "consentTitle": {
+    "message": "サインインの承認"
+  },
+  "consentLede": {
+    "message": "$1 がこのブラウザを使用しようとしています"
+  },
+  "clientVerified": {
+    "message": "$1 で確認済み"
+  },
+  "clientUnverified": {
+    "message": "名前は確認されていません"
+  },
+  "consentRedirectLabel": {
+    "message": "承認後"
+  },
+  "consentRedirectWeb": {
+    "message": "$1 に戻ります"
+  },
+  "consentRedirectLocal": {
+    "message": "このパソコンのアプリに戻ります"
+  },
+  "consentRelayLabel": {
+    "message": "リレー"
+  },
+  "consentLocalWarning": {
+    "message": "このパソコンのアプリからサインインを始めたばかりの場合にのみ許可してください。"
+  },
+  "consentCodeLabel": {
+    "message": "ペアリングコード"
+  },
+  "consentCodeCheck": {
+    "message": "開いたばかりのサインインページに同じコードが表示されている場合にのみ許可してください。サインインを始めていない場合は拒否してください。"
+  },
+  "consentAllow": {
+    "message": "許可"
+  },
+  "consentDeny": {
+    "message": "拒否"
+  },
+  "consentAllowed": {
+    "message": "許可しました。サインインページに戻って完了してください。"
+  },
+  "consentDenied": {
+    "message": "拒否しました。このタブとサインインページは閉じてかまいません。"
+  },
+  "consentGone": {
+    "message": "このサインインリクエストはもう待機していません。"
+  },
+  "remoteGrantsHeading": {
+    "message": "サインイン済みのエージェント"
+  },
+  "grantRedirectWeb": {
+    "message": "$1 からサインイン"
+  },
+  "grantRedirectLocal": {
+    "message": "このパソコンのアプリからサインイン"
+  },
+  "grantApproved": {
+    "message": "$1 に承認"
+  },
+  "grantLastUsed": {
+    "message": "最終使用: $1"
+  },
+  "grantSignOut": {
+    "message": "サインアウト"
+  },
+  "remoteOAuthHint": {
+    "message": "Claude のコネクタなど OAuth に対応したエージェントには、リレーの MCP アドレス $1 だけが必要です。エージェントがサインインページを開き、このブラウザで承認します。"
   }
 }

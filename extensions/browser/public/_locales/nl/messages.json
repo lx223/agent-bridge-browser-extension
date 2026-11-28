@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "Geef agents het agenttoken van de relay, nooit het browsertoken. Stel het in als $1 waar de agent draait en voer dan dit uit om de relay aan Claude Code toe te voegen, of voeg de JSON toe aan de MCP-configuratie van een andere agent."
+  },
+  "consentTitle": {
+    "message": "Aanmelding goedkeuren"
+  },
+  "consentLede": {
+    "message": "$1 wil deze browser gebruiken"
+  },
+  "clientVerified": {
+    "message": "Geïdentificeerd door $1"
+  },
+  "clientUnverified": {
+    "message": "Naam niet geverifieerd"
+  },
+  "consentRedirectLabel": {
+    "message": "Na goedkeuring"
+  },
+  "consentRedirectWeb": {
+    "message": "Stuurt je terug naar $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Stuurt je terug naar een app op deze computer"
+  },
+  "consentRelayLabel": {
+    "message": "Relay"
+  },
+  "consentLocalWarning": {
+    "message": "Sta dit alleen toe als je net bent begonnen met aanmelden vanuit een app op deze computer."
+  },
+  "consentCodeLabel": {
+    "message": "Koppelcode"
+  },
+  "consentCodeCheck": {
+    "message": "Sta alleen toe als de aanmeldpagina die je net hebt geopend dezelfde code toont. Als je geen aanmelding bent begonnen, weiger dan."
+  },
+  "consentAllow": {
+    "message": "Toestaan"
+  },
+  "consentDeny": {
+    "message": "Weigeren"
+  },
+  "consentAllowed": {
+    "message": "Toegestaan. Ga terug naar de aanmeldpagina om af te ronden."
+  },
+  "consentDenied": {
+    "message": "Geweigerd. Je kunt dit tabblad en de aanmeldpagina sluiten."
+  },
+  "consentGone": {
+    "message": "Dit aanmeldverzoek wacht niet meer."
+  },
+  "remoteGrantsHeading": {
+    "message": "Aangemelde agents"
+  },
+  "grantRedirectWeb": {
+    "message": "Aangemeld via $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Aangemeld vanuit een app op deze computer"
+  },
+  "grantApproved": {
+    "message": "Goedgekeurd $1"
+  },
+  "grantLastUsed": {
+    "message": "Laatst gebruikt $1"
+  },
+  "grantSignOut": {
+    "message": "Afmelden"
+  },
+  "remoteOAuthHint": {
+    "message": "Agents die OAuth ondersteunen, zoals Claude-connectors, hebben alleen het MCP-adres van de relay nodig, $1. Ze openen een aanmeldpagina en jij keurt die goed in deze browser."
   }
 }

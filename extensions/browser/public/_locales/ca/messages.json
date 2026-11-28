@@ -385,5 +385,74 @@
   },
   "remoteAgentsHint": {
     "message": "Dona als agents el testimoni d'agent del servidor de retransmissió, mai el testimoni del navegador. Defineix-lo com a $1 on s'executa l'agent i, després, executa això per afegir el servidor de retransmissió a Claude Code o afegeix el JSON a la configuració MCP d'un altre agent."
+  },
+  "consentTitle": {
+    "message": "Aprova l'inici de sessió"
+  },
+  "consentLede": {
+    "message": "$1 vol utilitzar aquest navegador"
+  },
+  "clientVerified": {
+    "message": "Identificat per $1"
+  },
+  "clientUnverified": {
+    "message": "Nom no verificat"
+  },
+  "consentRedirectLabel": {
+    "message": "Després d'aprovar"
+  },
+  "consentRedirectWeb": {
+    "message": "Et torna a $1"
+  },
+  "consentRedirectLocal": {
+    "message": "Et torna a una aplicació d'aquest ordinador"
+  },
+  "consentRelayLabel": {
+    "message": "Servidor de retransmissió"
+  },
+  "consentLocalWarning": {
+    "message": "Permet-ho només si acabes de començar a iniciar la sessió des d'una aplicació d'aquest ordinador."
+  },
+  "consentCodeLabel": {
+    "message": "Codi d'emparellament"
+  },
+  "consentCodeCheck": {
+    "message": "Permet-ho només si la pàgina d'inici de sessió que acabes d'obrir mostra aquest mateix codi. Si no has començat cap inici de sessió, denega-ho."
+  },
+  "consentAllow": {
+    "message": "Permet"
+  },
+  "consentDeny": {
+    "message": "Denega"
+  },
+  "consentAllowed": {
+    "message": "Permès. Torna a la pàgina d'inici de sessió per acabar."
+  },
+  "consentDenied": {
+    "message": "Denegat. Pots tancar aquesta pestanya i la pàgina d'inici de sessió."
+  },
+  "consentGone": {
+    "message": "Aquesta sol·licitud d'inici de sessió ja no està esperant."
+  },
+  "remoteGrantsHeading": {
+    "message": "Agents amb la sessió iniciada"
+  },
+  "grantRedirectWeb": {
+    "message": "Sessió iniciada a través de $1"
+  },
+  "grantRedirectLocal": {
+    "message": "Sessió iniciada des d'una aplicació d'aquest ordinador"
+  },
+  "grantApproved": {
+    "message": "Aprovat $1"
+  },
+  "grantLastUsed": {
+    "message": "Última utilització $1"
+  },
+  "grantSignOut": {
+    "message": "Tanca la sessió"
+  },
+  "remoteOAuthHint": {
+    "message": "Els agents compatibles amb OAuth, com els connectors de Claude, només necessiten l'adreça MCP del servidor de retransmissió, $1. Obren una pàgina d'inici de sessió i tu l'aproves en aquest navegador."
   }
 }

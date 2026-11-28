@@ -373,5 +373,74 @@
   },
   "remoteAgentsHint": {
     "message": "ለወኪሎች የአስተላላፊ አገልጋዩን የወኪል ቶከን ይስጡ፣ የአሳሽ ቶከኑን በጭራሽ አይስጡ። ወኪሉ በሚሰራበት ቦታ እንደ $1 ያቀናብሩት፣ ከዚያ አስተላላፊ አገልጋዩን ወደ Claude Code ለማከል ይህን ያሂዱ፣ ወይም JSONን ወደ ሌላ ወኪል የMCP ውቅር ያክሉ።"
+  },
+  "consentTitle": {
+    "message": "መግባትን ያጽድቁ"
+  },
+  "consentLede": {
+    "message": "$1 ይህን አሳሽ መጠቀም ይፈልጋል"
+  },
+  "clientVerified": {
+    "message": "በ$1 ተለይቷል"
+  },
+  "clientUnverified": {
+    "message": "ስሙ አልተረጋገጠም"
+  },
+  "consentRedirectLabel": {
+    "message": "ከማጽደቅ በኋላ"
+  },
+  "consentRedirectWeb": {
+    "message": "ወደ $1 ይመልስዎታል"
+  },
+  "consentRedirectLocal": {
+    "message": "በዚህ ኮምፒውተር ላይ ወዳለ መተግበሪያ ይመልስዎታል"
+  },
+  "consentRelayLabel": {
+    "message": "አስተላላፊ አገልጋይ"
+  },
+  "consentLocalWarning": {
+    "message": "አሁን በዚህ ኮምፒውተር ላይ ካለ መተግበሪያ መግባት ከጀመሩ ብቻ ይፍቀዱ።"
+  },
+  "consentCodeLabel": {
+    "message": "የማጣመሪያ ኮድ"
+  },
+  "consentCodeCheck": {
+    "message": "አሁን የከፈቱት የመግቢያ ገጽ ይህንኑ ኮድ ካሳየ ብቻ ይፍቀዱ። መግባት ካልጀመሩ ይከልክሉ።"
+  },
+  "consentAllow": {
+    "message": "ፍቀድ"
+  },
+  "consentDeny": {
+    "message": "ከልክል"
+  },
+  "consentAllowed": {
+    "message": "ተፈቅዷል። ለመጨረስ ወደ መግቢያ ገጹ ይመለሱ።"
+  },
+  "consentDenied": {
+    "message": "ተከልክሏል። ይህን ትር እና የመግቢያ ገጹን መዝጋት ይችላሉ።"
+  },
+  "consentGone": {
+    "message": "ይህ የመግቢያ ጥያቄ ከአሁን በኋላ እየጠበቀ አይደለም።"
+  },
+  "remoteGrantsHeading": {
+    "message": "የገቡ ወኪሎች"
+  },
+  "grantRedirectWeb": {
+    "message": "በ$1 በኩል ገብቷል"
+  },
+  "grantRedirectLocal": {
+    "message": "በዚህ ኮምፒውተር ላይ ካለ መተግበሪያ ገብቷል"
+  },
+  "grantApproved": {
+    "message": "የጸደቀው $1"
+  },
+  "grantLastUsed": {
+    "message": "ለመጨረሻ ጊዜ የተጠቀመው $1"
+  },
+  "grantSignOut": {
+    "message": "ውጣ"
+  },
+  "remoteOAuthHint": {
+    "message": "OAuthን የሚደግፉ ወኪሎች፣ እንደ Claude connectors፣ የአስተላላፊ አገልጋዩን የMCP አድራሻ $1 ብቻ ይፈልጋሉ። የመግቢያ ገጽ ይከፍታሉ፣ እርስዎም በዚህ አሳሽ ውስጥ ያጸድቁታል።"
   }
 }
