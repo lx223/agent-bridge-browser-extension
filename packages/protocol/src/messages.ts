@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-/** Extension → server, sent once after the socket opens. */
 export const helloMessage = z.object({
   type: z.literal('hello'),
   protocolVersion: z.number().int(),
@@ -22,23 +21,6 @@ export const agentInfo = z.object({
   project: agentProject.optional(),
 });
 
-export const agentInstanceUse = z.object({
-  browser: z.string(),
-  instanceId: z.string().optional(),
-  label: z.string().optional(),
-  name: z.string().optional(),
-});
-
-export const agentActivity = z.object({
-  lastUsedAt: z.number(),
-  lastTool: z.string(),
-  calls: z.number().int(),
-  instances: z.array(agentInstanceUse),
-});
-
-export const agentSession = agentInfo.extend({ activity: agentActivity.optional() });
-
-/** Server → extension: call a bridge method. */
 export const requestMessage = z.object({
   type: z.literal('request'),
   id: z.string(),
@@ -49,35 +31,38 @@ export const requestMessage = z.object({
   agent: agentInfo.optional(),
 });
 
-/** Extension → server: result of a request. */
 export const responseMessage = z.discriminatedUnion('ok', [
   z.object({ type: z.literal('response'), id: z.string(), ok: z.literal(true), result: z.unknown() }),
   z.object({ type: z.literal('response'), id: z.string(), ok: z.literal(false), error: z.string() }),
 ]);
 
-/** Extension → server keepalive; WebSocket traffic keeps an MV3 service worker alive. */
-export const pingMessage = z.object({ type: z.literal('ping') });
-export const pongMessage = z.object({ type: z.literal('pong') });
-
-export const reloadingMessage = z.object({ type: z.literal('reloading') });
-
-/** Server → extension: every agent session sharing the bridge, resent whenever it changes. */
-export const agentsMessage = z.object({ type: z.literal('agents'), agents: z.array(agentSession) });
-
-export const extensionToServer = z.union([helloMessage, responseMessage, pingMessage, reloadingMessage]);
-export const serverToExtension = z.union([requestMessage, pongMessage, agentsMessage]);
-
 export type HelloMessage = z.infer<typeof helloMessage>;
 export type RequestMessage = z.infer<typeof requestMessage>;
 export type AgentInfo = z.infer<typeof agentInfo>;
 export type AgentProject = z.infer<typeof agentProject>;
-export type AgentActivity = z.infer<typeof agentActivity>;
-export type AgentInstanceUse = z.infer<typeof agentInstanceUse>;
-export type AgentSession = z.infer<typeof agentSession>;
-export type AgentsMessage = z.infer<typeof agentsMessage>;
 export type ResponseMessage = z.infer<typeof responseMessage>;
-export type ExtensionToServer = z.infer<typeof extensionToServer>;
-export type ServerToExtension = z.infer<typeof serverToExtension>;
+
+export interface AgentInstanceUse {
+  browser: string;
+  instanceId?: string;
+  label?: string;
+  name?: string;
+}
+
+export interface AgentActivity {
+  lastUsedAt: number;
+  lastTool: string;
+  calls: number;
+  instances: AgentInstanceUse[];
+}
+
+export type AgentSession = AgentInfo & { activity?: AgentActivity };
+
+export type ExtensionRequest = Omit<RequestMessage, 'browser' | 'instance'>;
+export type AgentsMessage = { type: 'agents'; agents: AgentSession[] };
+
+export type ExtensionToServer = HelloMessage | ResponseMessage | { type: 'ping' } | { type: 'reloading' };
+export type ServerToExtension = ExtensionRequest | { type: 'pong' } | AgentsMessage;
 
 export const reconnectingInstance = z.object({
   browser: z.string(),

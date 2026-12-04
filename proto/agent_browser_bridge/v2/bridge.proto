@@ -1,0 +1,94 @@
+syntax = "proto3";
+
+package agent_browser_bridge.v2;
+
+import "google/protobuf/struct.proto";
+
+message ExtensionMessage {
+  oneof message {
+    Hello hello = 1;
+    Response response = 2;
+    Ping ping = 3;
+    Reloading reloading = 4;
+  }
+}
+
+message ServerMessage {
+  oneof message {
+    Request request = 1;
+    Pong pong = 2;
+    Agents agents = 3;
+  }
+}
+
+message Hello {
+  int32 protocol_version = 1;
+  string extension_version = 2;
+  string user_agent = 3;
+  string browser = 4;
+  optional string instance_id = 5;
+  optional string label = 6;
+  optional string name = 7;
+}
+
+message Request {
+  string id = 1;
+  string method = 2;
+  google.protobuf.Value params = 3;
+  AgentInfo agent = 4;
+}
+
+message Response {
+  string id = 1;
+  oneof outcome {
+    google.protobuf.Value result = 2;
+    string error = 3;
+  }
+}
+
+message Ping {}
+
+message Pong {}
+
+message Reloading {}
+
+message Agents {
+  repeated AgentSession agents = 1;
+}
+
+message AgentInfo {
+  string server_version = 1;
+  AgentClient client = 2;
+  optional string session_id = 3;
+  optional double started_at = 4;
+  AgentProject project = 5;
+}
+
+message AgentClient {
+  string name = 1;
+  string version = 2;
+}
+
+message AgentProject {
+  string name = 1;
+  string path = 2;
+}
+
+message AgentSession {
+  AgentInfo agent = 1;
+  AgentActivity activity = 2;
+}
+
+message AgentActivity {
+  double last_used_at = 1;
+  string last_tool = 2;
+  int32 calls = 3;
+  repeated AgentInstanceUse instances = 4;
+}
+
+message AgentInstanceUse {
+  string browser = 1;
+  optional string instance_id = 2;
+  optional string label = 3;
+  optional string name = 4;
+}

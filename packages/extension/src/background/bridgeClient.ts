@@ -1,7 +1,8 @@
 import {
+  decodeServerMessage,
+  encodeExtensionMessage,
   PROTOCOL_VERSION,
   REPLACED_CLOSE_CODE,
-  serverToExtension,
   type AgentInfo,
   type AgentSession,
   type ExtensionToServer,
@@ -68,6 +69,7 @@ export class BridgeClient {
     clearTimeout(this.retry);
     this.setState('connecting');
     const ws = new WebSocket(this.url);
+    ws.binaryType = 'arraybuffer';
     this.ws = ws;
 
     ws.onopen = () => {
@@ -115,12 +117,9 @@ export class BridgeClient {
   }
 
   private async handle(raw: unknown) {
-    let msg;
-    try {
-      msg = serverToExtension.parse(JSON.parse(String(raw)));
-    } catch {
-      return;
-    }
+    if (!(raw instanceof ArrayBuffer)) return;
+    const msg = decodeServerMessage(new Uint8Array(raw));
+    if (!msg) return;
     if (msg.type === 'agents') {
       this._status = { ...this._status, agents: msg.agents };
       this.onStatus(this.status);
@@ -140,7 +139,7 @@ export class BridgeClient {
   }
 
   private send(msg: ExtensionToServer) {
-    if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(msg));
+    if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(encodeExtensionMessage(msg));
   }
 
   private setState(state: ConnectionState) {

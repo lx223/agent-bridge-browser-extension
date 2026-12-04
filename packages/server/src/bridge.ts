@@ -8,7 +8,9 @@ import {
   CHAT_RECEIVE_METHOD,
   chatToolNames,
   CHROME_WEB_STORE_URL,
-  extensionToServer,
+  decodeExtensionMessage,
+  encodeServerMessage,
+  helloMessage,
   isChatMethod,
   hostToRelay,
   NAME_INSTANCE_TOOL,
@@ -22,11 +24,13 @@ import {
   type AgentInstanceUse,
   type AgentSession,
   type Browser,
+  type ExtensionToServer,
   type HelloMessage,
   type HostToRelay,
   type Method,
   type ReconnectingInstance,
   type RelayToHost,
+  type RequestMessage,
   type ResponseMessage,
   type ServerToExtension,
 } from '@agent-browser-bridge/protocol';
@@ -335,7 +339,7 @@ export class ExtensionBridge {
   }
 
   private toExtension(socket: WebSocket, message: ServerToExtension) {
-    if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
+    if (socket.readyState === WebSocket.OPEN) socket.send(encodeServerMessage(message));
   }
 
   private announceAgent(upstream: WebSocket) {
@@ -368,7 +372,7 @@ export class ExtensionBridge {
     target?: { browser: string; instance?: string },
   ): Promise<unknown> {
     const id = randomUUID();
-    const message: ServerToExtension = {
+    const message: RequestMessage = {
       type: 'request',
       id,
       method,
@@ -386,7 +390,7 @@ export class ExtensionBridge {
         reject(new Error(`Browser did not answer ${method} within ${limitMs / 1000}s`));
       }, limitMs);
       this.pending.set(id, { resolve, reject, timer, socket });
-      socket.send(JSON.stringify(message));
+      socket.send(socket === this.upstream ? JSON.stringify(message) : encodeServerMessage(message));
     });
   }
 
@@ -638,8 +642,9 @@ export class ExtensionBridge {
     this.extensions.set(socket, undefined);
     socket.on('error', (err) => this.log(`Extension connection error: ${errorMessage(err)}`));
 
-    socket.on('message', (raw) => {
-      const msg = this.parse(raw, extensionToServer);
+    socket.on('message', (raw, isBinary) => {
+      if (!isBinary) return this.rejectLegacyExtension(socket, raw);
+      const msg = this.decodeExtension(raw);
       if (!msg) return;
       switch (msg.type) {
         case 'hello':
@@ -680,6 +685,18 @@ export class ExtensionBridge {
       this.notifyChange();
       this.log(`Extension ${reason} from ${hello.browser}`);
     });
+  }
+
+  private decodeExtension(raw: WebSocket.RawData): ExtensionToServer | undefined {
+    const bytes = Array.isArray(raw) ? Buffer.concat(raw) : raw instanceof ArrayBuffer ? new Uint8Array(raw) : raw;
+    return decodeExtensionMessage(bytes);
+  }
+
+  private rejectLegacyExtension(socket: WebSocket, raw: WebSocket.RawData) {
+    const hello = this.parse(raw, helloMessage);
+    if (!hello) return;
+    this.log(`Extension speaks protocol v${hello.protocolVersion}, server expects v${PROTOCOL_VERSION}; update whichever is older.`);
+    socket.close(PROTOCOL_MISMATCH_CLOSE_CODE, 'Protocol version mismatch');
   }
 
   private graceAfterClose(reloading: boolean) {

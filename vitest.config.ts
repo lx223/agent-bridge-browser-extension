@@ -16,6 +16,7 @@ export default defineConfig({
       exclude: [
         '**/*.test.ts',
         '**/*.d.ts',
+        'packages/protocol/src/gen/**',
         'packages/extension/src/test/**',
         'packages/extension/src/background/index.ts',
         'packages/extension/src/background/handlers.ts',
