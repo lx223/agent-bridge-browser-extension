@@ -1,14 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import WebSocketClient, { WebSocketServer, type WebSocket as ServerSocket } from 'ws';
-import { PROTOCOL_VERSION, REPLACED_CLOSE_CODE } from '@agent-browser-bridge/protocol';
+import {
+  decodeExtensionMessage,
+  encodeServerMessage,
+  PROTOCOL_VERSION,
+  REPLACED_CLOSE_CODE,
+  type AgentInfo,
+  type ExtensionToServer,
+  type HelloMessage,
+} from '@agent-browser-bridge/protocol';
 import { BridgeClient, type ConnectionState } from './bridgeClient.ts';
 
 type Dispatch = ConstructorParameters<typeof BridgeClient>[1];
-type Message = Record<string, unknown>;
 
 interface Peer {
   socket: ServerSocket;
-  received: Message[];
+  received: (ExtensionToServer | undefined)[];
 }
 
 class BrowserLikeSocket extends WebSocketClient {
@@ -34,7 +41,7 @@ function listen(port = 0): Promise<number> {
     wss.on('connection', (socket) => {
       const peer: Peer = { socket, received: [] };
       peers.push(peer);
-      socket.on('message', (raw) => peer.received.push(JSON.parse(raw.toString())));
+      socket.on('message', (raw) => peer.received.push(decodeExtensionMessage(raw as Buffer)));
     });
     server = wss;
   });
@@ -63,8 +70,10 @@ async function connected(dispatch?: Dispatch) {
   return { ...created, port, peer: peers[0]! };
 }
 
-const request = (peer: Peer, id: string, method: string, params: unknown = {}, agent?: unknown) =>
-  peer.socket.send(JSON.stringify({ type: 'request', id, method, params, ...(agent ? { agent } : {}) }));
+const introducedInstanceId = (peer: Peer) => (peer.received[0] as HelloMessage).instanceId;
+
+const request = (peer: Peer, id: string, method: string, params: unknown = {}, agent?: AgentInfo) =>
+  peer.socket.send(encodeServerMessage({ type: 'request', id, method, params, ...(agent ? { agent } : {}) }));
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
@@ -200,9 +209,10 @@ describe('BridgeClient', () => {
   it('ignores malformed and non-request messages', async () => {
     const dispatch = vi.fn(async () => 'ok');
     const { peer } = await connected(dispatch);
-    peer.socket.send('not json');
-    peer.socket.send(JSON.stringify({ type: 'request', method: 'tabs.list' }));
-    peer.socket.send(JSON.stringify({ type: 'pong' }));
+    peer.socket.send('not protobuf');
+    peer.socket.send(JSON.stringify({ type: 'request', id: 'json', method: 'tabs.list' }));
+    peer.socket.send(new Uint8Array([0xff, 0xff, 0xff]));
+    peer.socket.send(encodeServerMessage({ type: 'pong' }));
     request(peer, 'e', 'tabs.list');
     await until(() => peer.received.length === 2);
     expect(dispatch).toHaveBeenCalledTimes(1);
@@ -216,7 +226,7 @@ describe('BridgeClient', () => {
       { serverVersion: '1.0.0', client: null },
     ];
     expect(client.status.agents).toEqual([]);
-    peer.socket.send(JSON.stringify({ type: 'agents', agents }));
+    peer.socket.send(encodeServerMessage({ type: 'agents', agents }));
     await until(() => client.status.agents.length === 2);
     expect(client.status).toMatchObject({ state: 'connected', agents });
     expect(states).toEqual(['connecting', 'connected', 'connected']);
@@ -329,7 +339,7 @@ describe('BridgeClient', () => {
     await until(() => states.at(-1) === 'disconnected');
     await vi.advanceTimersByTimeAsync(1000);
     await until(() => peers.length === 2 && peers[1]!.received.length === 1);
-    const renewed = peers[1]!.received[0]!.instanceId;
+    const renewed = introducedInstanceId(peers[1]!);
     expect(renewed).toMatch(/^[0-9a-f]{8}$/);
     expect(renewed).not.toBe('abc12345');
     expect(stored.bridgeInstanceId).toBe(renewed);
@@ -350,7 +360,7 @@ describe('BridgeClient', () => {
       storage: { local: { get: async () => Promise.reject(new Error('storage unavailable')), set: async () => {} } },
     });
     const { peer } = await connected();
-    expect(peer.received[0]!.instanceId).toMatch(/^[0-9a-f]{8}$/);
+    expect(introducedInstanceId(peer)).toMatch(/^[0-9a-f]{8}$/);
     expect(peer.received[0]).not.toHaveProperty('name');
   });
 });
