@@ -44,3 +44,6 @@ packages/server/mcpb-dist/
 
 # Rendered raea promo video
 promo/out/
+
+# Manual Chrome testing profile and extension copy
+.manual/

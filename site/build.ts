@@ -46,7 +46,7 @@ function structuredData(built: BuiltPage, version: string): object {
       applicationCategory: 'BrowserApplication',
       operatingSystem: 'Windows, macOS, Linux',
       softwareVersion: version,
-      license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      license: 'https://www.gnu.org/licenses/agpl-3.0.html',
       installUrl: CHROME_WEB_STORE_URL,
       downloadUrl: RELEASES_URL,
       isAccessibleForFree: true,

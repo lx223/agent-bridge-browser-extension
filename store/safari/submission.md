@@ -49,7 +49,7 @@ Your tabs stay between Safari and the agent you choose. The extension talks only
 
 Anonymous usage statistics, which never include titles, URLs or page content, can be turned off on the setup page.
 
-Open source under the Apache 2.0 licence.
+Open source under the GNU Affero General Public License v3.0.
 
 ## What's New
 
