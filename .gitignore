@@ -41,3 +41,6 @@ store/assets/out/
 # Claude Desktop extension bundle
 packages/server/mcpb-dist/
 *.mcpb
+
+# Manual Chrome testing profile and extension copy
+.manual/
