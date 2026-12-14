@@ -29,4 +29,4 @@ Claude receives tab titles, URLs and page contents and can act in pages where yo
 
 ## Source and licence
 
-Source code, issues and documentation are at https://github.com/lx223/agent-bridge-browser-extension. Licensed under Apache-2.0.
+Source code, issues and documentation are at https://github.com/lx223/agent-bridge-browser-extension. Licensed under AGPL-3.0-only.

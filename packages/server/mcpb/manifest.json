@@ -10,7 +10,7 @@
   "homepage": "https://github.com/lx223/agent-bridge-browser-extension",
   "support": "https://github.com/lx223/agent-bridge-browser-extension/issues",
   "icon": "icon.png",
-  "license": "Apache-2.0",
+  "license": "AGPL-3.0-only",
   "privacy_policies": ["https://github.com/lx223/agent-bridge-browser-extension/blob/main/PRIVACY.md"],
   "keywords": ["browser", "chrome", "safari", "tabs"],
   "server": {
