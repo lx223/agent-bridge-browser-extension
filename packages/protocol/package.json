@@ -2,7 +2,7 @@
   "name": "@agent-browser-bridge/protocol",
   "version": "0.0.0",
   "private": true,
-  "license": "Apache-2.0",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "description": "Shared message and tool schemas for the Agent Browser Bridge extension and MCP server. Source-only; bundled into both.",
   "exports": {

@@ -2,7 +2,7 @@
   "name": "agent-browser-bridge-extension",
   "version": "0.7.0",
   "private": true,
-  "license": "Apache-2.0",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "description": "Browser extension for Chrome and Safari that exposes browser APIs to AI agents over MCP.",
   "scripts": {
