@@ -15,6 +15,7 @@ Tests live next to the code as `*.test.ts` and run with Vitest in a Node environ
 
 - `packages/server/src/mcp.test.ts` connects a real MCP client to `createMcpServer` over an in-memory transport with a fake bridge. It checks the tool list against the protocol, the published schemas and annotations, the text, JSON and image result formats, and error results.
 - `packages/server/src/bridge.test.ts` runs hosts and relays on real local WebSockets. Besides routing, it covers handing the bridge over to a newer server version, including requests in flight and other relays.
+- `packages/protocol/src/capabilities.test.ts` and `packages/server/src/outdated.test.ts` cover which calls a declared set of capabilities allows and the error an agent gets for the rest. `docs/capabilities.md` describes the design.
 - `packages/server/src/launcher.test.ts` drives the self-updating launcher with in-memory fake workers. It covers passing messages through, replaying the handshake to a new version, draining the old worker, routing cancellations, failed upgrades and update check timing. `docs/updates.md` describes the design.
 - `packages/extension/src/background/bridgeClient.test.ts` runs `BridgeClient` against a real local WebSocket server with fake timers. It covers the hello handshake, the list of connected agent sessions, request dispatch, error responses, malformed messages, keepalive pings, reconnecting, backoff and waiting for requests in flight. The test uses the `ws` client as the `WebSocket` global because it reports refused connections the way Chrome does on every supported Node version.
 - `packages/extension/src/background/update.test.ts` checks that a pending extension update reloads the service worker once requests have finished, or after a minute at most, and that nothing happens in a browser without update events, such as Safari.
@@ -39,7 +40,7 @@ The tests are grouped by what a user does with the bridge, one folder each. `e2e
 | Folder | File | What it covers |
 | --- | --- | --- |
 | `connection/` | `extension.test.ts` | The built manifest and its files, the welcome page, and reconnecting to a new server session. |
-| | `status.test.ts` | The status tool, the full tool list, addressing the browser by instance id, identifying and naming a profile, and Safari reported as not connected. |
+| | `status.test.ts` | The status tool, the extension declaring every Chrome tool, the full tool list, addressing the browser by instance id, identifying and naming a profile, and Safari reported as not connected. |
 | | `profiles.test.ts` | Two Chrome profiles connected at once: separate instance ids, asking which one to use, routing calls and staying on the chosen one, addressing a profile by name, and dropping a profile whose browser closes. |
 | | `sessions.test.ts` | Several agent sessions sharing one browser: a second session relaying through the first, and the others carrying on when the session hosting the bridge ends. |
 | `tabs/` | `tabs.test.ts` | Listing and filtering tabs, grouping, moving, updating, duplicating, closing, waiting for a tab, creating, updating and closing windows, tab plans with undo, and error reporting. |

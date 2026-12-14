@@ -11,6 +11,8 @@ Every profile has an **instance**:
 
 Chrome and Safari have separate tools (`chrome_*` and `safari_*`), so the browser is never ambiguous. Chromium browsers such as Chrome, Edge and Brave all use `chrome_*`, as do all of their profiles. These are told apart by the `instance` argument, which accepts either the id or the name. Name matching ignores case.
 
+Instances can run different extension versions, and browsers differ in what they support. Each instance tells the server which tools it has; see [capabilities.md](capabilities.md).
+
 ## Naming instances
 
 The agent can do this for the user, so nobody needs to open the extension page.

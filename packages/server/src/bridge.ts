@@ -31,7 +31,7 @@ import {
   type ServerToExtension,
 } from '@agent-browser-bridge/protocol';
 import { describeInstance, identifyHint } from './instances.ts';
-import { missingToolMessage } from './outdated.ts';
+import { capabilityProblem, missingToolMessage } from './outdated.ts';
 import { isNewerVersion } from './version.ts';
 
 export interface BridgeOptions {
@@ -203,6 +203,8 @@ export class ExtensionBridge {
     if (this.role !== 'host') throw new NotConnectedError(this.error ?? notConnected(browser));
     const socket = this.pick(browser, instance);
     const hello = this.extensions.get(socket);
+    const problem = hello && capabilityProblem(hello, toolLabel(browser, method), method, params, this.opts.version);
+    if (problem) throw new Error(problem);
     if (record) this.recordActivity(agent, browser, method, hello);
     try {
       return await this.send(socket, method, params, agent);

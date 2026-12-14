@@ -27,7 +27,7 @@ import type { BridgeStatus, ExtensionBridge } from './bridge.ts';
 import { BrowserChat, registerChatTools } from './chat.ts';
 import { describeInstance, InstanceSelector } from './instances.ts';
 import { registerNamingTools } from './naming.ts';
-import { updateNotice } from './outdated.ts';
+import { describeBrowser, updateNotice } from './outdated.ts';
 
 const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] });
 const text = (value: unknown) => ({ content: [{ type: 'text' as const, text: String(value) }] });
@@ -51,13 +51,8 @@ const answeredBy = (hello: HelloMessage) => {
   return { type: 'text' as const, text: `Browser instance: ${describeInstance(hello)}${notice ? `\n${notice}` : ''}` };
 };
 
-const withNotice = (hello: HelloMessage) => {
-  const notice = updateNotice(hello);
-  return notice ? { ...hello, notice } : hello;
-};
-
 const withUpdateNotices = (status: BridgeStatus): BridgeStatus =>
-  status.state === 'error' ? status : { ...status, browsers: status.browsers.map(withNotice) };
+  status.state === 'error' ? status : { ...status, browsers: status.browsers.map(describeBrowser) };
 
 const PROGRESS_INTERVAL_MS = 15_000;
 
@@ -101,7 +96,7 @@ export function createMcpServer(bridge: ExtensionBridge, version: string, { prog
     STATUS_TOOL,
     {
       description:
-        `Report which browsers have the extension connected to this MCP server. Each entry has the browser, its label, the instanceId to pass as instance and, if it has one, its name. To tell unnamed instances apart, use ${IDENTIFY_INSTANCES_TOOL}.`,
+        `Report which browsers have the extension connected to this MCP server. Each entry has the browser, its label, the instanceId to pass as instance and, if it has one, its name. An entry with missingTools cannot run those tools, because its extension is older or its browser lacks them. To tell unnamed instances apart, use ${IDENTIFY_INSTANCES_TOOL}.`,
       inputSchema: {},
       annotations: { readOnlyHint: true },
     },

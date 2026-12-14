@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { capabilities } from './capabilities.ts';
 
 /** Extension → server, sent once after the socket opens. */
 export const helloMessage = z.object({
@@ -10,6 +11,7 @@ export const helloMessage = z.object({
   instanceId: z.string().optional(),
   label: z.string().optional(),
   name: z.string().optional(),
+  capabilities: capabilities.optional().catch(undefined),
 });
 
 export const agentProject = z.object({ name: z.string(), path: z.string() });

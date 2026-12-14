@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import WebSocketClient, { WebSocketServer, type WebSocket as ServerSocket } from 'ws';
 import { PROTOCOL_VERSION, REPLACED_CLOSE_CODE } from '@agent-browser-bridge/protocol';
 import { BridgeClient, type ConnectionState } from './bridgeClient.ts';
+import { declaredCapabilities } from './capabilities.ts';
 
 type Dispatch = ConstructorParameters<typeof BridgeClient>[1];
 type Message = Record<string, unknown>;
@@ -109,8 +110,11 @@ describe('BridgeClient', () => {
         browser: 'chrome',
         instanceId: 'abc12345',
         label: 'Chrome',
+        capabilities: declaredCapabilities('chrome', {}),
       },
     ]);
+    expect(peer.received[0]!.capabilities).toMatchObject({ 'tabs.list': 1, 'page.click': 1 });
+    expect(peer.received[0]!.capabilities).not.toHaveProperty(['bookmarks.search']);
     expect(states).toEqual(['connecting', 'connected']);
     expect(client.status.state).toBe('connected');
   });

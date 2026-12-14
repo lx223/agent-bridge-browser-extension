@@ -34,12 +34,14 @@ interface ExtensionOptions {
   instanceId?: string;
   label?: string;
   name?: string;
+  extensionVersion?: string;
+  capabilities?: unknown;
 }
 
 async function connectExtension(
   port: number,
   handler: (method: string, params: unknown) => unknown,
-  { origin = EXT_ORIGIN, browser, instanceId, label, name }: ExtensionOptions = {},
+  { origin = EXT_ORIGIN, browser, instanceId, label, name, extensionVersion = '0.1.0', capabilities }: ExtensionOptions = {},
 ) {
   const ws = await connect(port, origin);
   ws.on('message', (raw) => {
@@ -51,7 +53,7 @@ async function connectExtension(
       ws.send(JSON.stringify({ type: 'response', id: msg.id, ok: false, error: (e as Error).message }));
     }
   });
-  ws.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test', browser, instanceId, label, name }));
+  ws.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion, userAgent: 'test', browser, instanceId, label, name, capabilities }));
   const expected = browser ?? 'chrome';
   await expect
     .poll(() => connectedTo(bridge!).some((hello) => hello.browser === expected && hello.instanceId === instanceId))
@@ -278,6 +280,41 @@ describe('ExtensionBridge', () => {
     await expect.poll(() => bridge!.status().state).toBe('connected');
     await expect(bridge!.request('chrome', 'tabs.waitFor', { tabId: 1, url: '*', timeoutMs: 100 })).resolves.toBe('matched');
     await expect(bridge!.request('chrome', 'tabs.list', {})).rejects.toThrow('Browser did not answer tabs.list within 0.05s');
+  });
+
+  it('refuses a tool the extension did not declare without sending it, through relays too', async () => {
+    const port = await startBridge({ version: '0.9.0' });
+    const sent: string[] = [];
+    await connectExtension(
+      port,
+      (method) => {
+        sent.push(method);
+        return 'ok';
+      },
+      { label: 'Edge', extensionVersion: '0.9.0', capabilities: { 'tabs.list': 1 } },
+    );
+    const refused = 'The Edge extension (version 0.9.0) does not offer chrome_reading_list_query in this browser.';
+    await expect(bridge!.request('chrome', 'readingList.query', {})).rejects.toThrow(refused);
+    await expect(bridge!.request('chrome', 'tabs.list', {})).resolves.toBe('ok');
+    await expect(bridge!.request('chrome', 'chat.peek', {})).resolves.toBe('ok');
+    const second = new ExtensionBridge({ port });
+    try {
+      await second.start();
+      await expect.poll(() => second.status()).toMatchObject({ state: 'connected', role: 'relay' });
+      expect(connectedTo(second)[0]!.capabilities).toEqual({ 'tabs.list': 1 });
+      await expect(second.request('chrome', 'readingList.query', {})).rejects.toThrow(refused);
+    } finally {
+      await second.stop();
+    }
+    expect(sent).toEqual(['tabs.list', 'chat.peek']);
+    expect(bridge!.agents()).toEqual([]);
+  });
+
+  it('still connects an extension whose capabilities it cannot read', async () => {
+    const port = await startBridge();
+    await connectExtension(port, () => 'ok', { capabilities: 'everything' });
+    expect(connectedTo(bridge!)[0]!.capabilities).toBeUndefined();
+    await expect(bridge!.request('chrome', 'tabs.list', {})).resolves.toBe('ok');
   });
 
   it('explains a tool the extension is too old to have, through relays too', async () => {

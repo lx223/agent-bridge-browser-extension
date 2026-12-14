@@ -7,6 +7,7 @@ import {
   type ParamsOf,
 } from '@agent-browser-bridge/protocol';
 import { instanceId, saveInstanceName } from './browser.ts';
+import type { OptionalApi } from './capabilities.ts';
 import { toChromeColor } from './color.ts';
 import { navigateTab, normalizeUrl, openTab } from './navigation.ts';
 import {
@@ -39,8 +40,6 @@ const groupUpdate = (p: { title?: string; color?: GroupColor; collapsed?: boolea
 const messageOf = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
 const NOTIFICATION_ICON = 'icons/icon-128.png';
-
-type OptionalApi = 'readingList' | 'bookmarks' | 'downloads' | 'topSites' | 'search' | 'notifications';
 
 function api<K extends OptionalApi>(name: K): (typeof chrome)[K] {
   const namespace = (chrome as Partial<typeof chrome>)[name];
@@ -220,7 +219,7 @@ export async function dispatch(method: string, params: unknown): Promise<unknown
   if (method === SET_INSTANCE_NAME_METHOD) return setInstanceName(params);
   if (!(method in toolDefinitions)) throw new Error(`Unknown method: ${method}`);
   const m = method as Method;
-  const parsed = toolDefinitions[m].params.safeParse(params ?? {});
+  const parsed = toolDefinitions[m].params.strict().safeParse(params ?? {});
   if (!parsed.success) throw new Error(`Invalid params for ${method}: ${parsed.error.message}`);
   return (handlers[m] as (p: unknown) => Promise<unknown>)(parsed.data);
 }
