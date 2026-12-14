@@ -42,5 +42,8 @@ store/assets/out/
 packages/server/mcpb-dist/
 *.mcpb
 
+# Rendered raea promo video
+promo/out/
+
 # Manual Chrome testing profile and extension copy
 .manual/
