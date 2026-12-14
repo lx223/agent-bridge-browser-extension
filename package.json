@@ -9,6 +9,8 @@
     "packages/extension"
   ],
   "scripts": {
+    "postinstall": "npm run generate",
+    "generate": "npm run generate -w @agent-browser-bridge/protocol",
     "build": "npm run build -w agent-browser-bridge-mcp -w agent-browser-bridge-extension",
     "build:site": "node site/main.ts",
     "dev:extension": "npm run dev -w agent-browser-bridge-extension",

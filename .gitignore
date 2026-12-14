@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Generated protobuf code
+packages/protocol/src/gen/
+
 # Build output
 dist/
 packages/extension/safari/
