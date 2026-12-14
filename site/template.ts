@@ -123,7 +123,7 @@ ${view.bodyHtml}
           <li><a href="${root}llms.txt">llms.txt</a></li>
         </ul>
       </section>
-      <p class="license">${PRODUCT_NAME} is open source under the Apache License 2.0.</p>
+      <p class="license">${PRODUCT_NAME} is open source under the GNU Affero General Public License v3.0.</p>
     </div>
   </footer>
 </body>
