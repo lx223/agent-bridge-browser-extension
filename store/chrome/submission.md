@@ -10,19 +10,47 @@ Other languages: [descriptions](descriptions/), one file per locale.
 
 Control your own browser with any AI agent you like.
 
-Connect your AI coding agent to your everyday Chrome browser through Model Context Protocol (MCP).
+Agent Browser Bridge connects the AI agent you already use to the Chrome you already have open, with your tabs, your signed-in sites and your history. It works with Claude Code, Claude Desktop, Cursor, VS Code, Codex and any other agent that supports Model Context Protocol (MCP). It is free and open source.
 
-Agent Browser Bridge lets a connected agent list, open, focus and close windows and tabs, organise tabs into named and coloured groups, move, pin, mute, duplicate and unload tabs, and close tabs on request. Preview a grouping plan before applying it, and undo the last plan to restore the previous layout.
+Who it is for
 
-Agents can also help you pick up earlier work: search your browsing history, list recently closed tabs and the tabs open on your other signed-in devices, and reopen them. They can search and organise your bookmarks and Reading List, find and start downloads, see your most visited sites, search with your default search engine, and notify you when a task finishes.
+You already use an AI agent, and the work you want help with is in your browser: pages behind a login, dozens of open tabs, something you read last week and can't find again. Automation tools start a separate browser that is signed out and empty. This extension lets your agent work in yours.
 
-Connected agents can also inspect and operate web pages, navigate, click, type, and use page-provided WebMCP tools. The debugger permission enables this page control through the Chrome DevTools Protocol. Only connect agents you trust: they can receive tab titles, URLs and page contents and interact with pages on your behalf.
+The extension has no AI of its own. If you do not use an MCP agent, it is not for you.
 
-A side panel lets you chat with your agent from Chrome, so you don't need to switch back to the agent's window between steps.
+Things to ask your agent
 
-The setup page shows connection status and provides configuration options for Cursor, VS Code, Claude Code and other MCP-compatible agents. A separate local Agent Browser Bridge MCP server is required. The extension connects to that server on your computer.
+• "Organise my open tabs into groups by topic. Show me the plan first."
+• "Read the failing check on the pull request I have open and fix it."
+• "Find the article about Postgres indexes I read last week and open it."
+• "Reopen the tabs I closed by mistake an hour ago."
+• "Fill in this form, and ask me before you submit it."
+• "Save these tabs in a bookmark folder, then close them."
 
-Anonymous product usage analytics can be turned off in the extension settings. See the privacy policy for details.
+What your agent can do
+
+Tabs and windows: list, open, focus and close windows and tabs, organise tabs into named and coloured groups, and move, pin, mute, duplicate and unload tabs. Preview a grouping plan before applying it, and undo the last plan to restore the previous layout.
+
+Earlier work: search your browsing history, list recently closed tabs and the tabs open on your other signed-in devices, and reopen them.
+
+Things Chrome keeps for you: search and organise your bookmarks and Reading List, find and start downloads, see your most visited sites, search with your default search engine, and get a notification when a task finishes.
+
+Web pages: inspect and operate pages, navigate, click, type, and use page-provided WebMCP tools. The debugger permission enables this page control through the Chrome DevTools Protocol.
+
+You stay in charge
+
+A side panel lets you chat with your agent from Chrome, so you don't need to switch back to the agent's window between steps. Before the agent submits, sends, buys or deletes something, it can ask you to confirm in a small popover in the page. The setup page lists every connected agent session.
+
+Set up in two steps
+
+1. Add the extension. Its setup page opens and shows the connection status.
+2. Connect your agent. The setup page has install buttons for Cursor and VS Code, a command for Claude Code, a download for Claude Desktop and a configuration snippet for other MCP-compatible agents.
+
+A separate local Agent Browser Bridge MCP server is required. Your agent starts it, and the extension connects to that server on your computer.
+
+Privacy
+
+Only connect agents you trust: they can receive tab titles, URLs and page contents and interact with pages on your behalf. Anonymous product usage analytics can be turned off in the extension settings. See the privacy policy for details.
 
 
 ## Graphic Assets

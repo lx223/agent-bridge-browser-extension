@@ -14,9 +14,38 @@ The site is generated from the Markdown already in the repository, so it stays i
 
 The list lives in `site/config.ts`. Maintainer docs such as release and testing notes are not published; links to them, and to any other repository file, point at the file on GitHub.
 
+## The home page
+
+The README is also the landing page, so it is written to be read by someone who has not decided to install yet: who it is for, what to ask, how it differs, then the install steps and the full feature list.
+
+The build lays out the README's opening as the top of the home page:
+
+| In `README.md` | On the home page |
+| --- | --- |
+| The first paragraph, when it is one bold sentence | The headline |
+| Other paragraphs before the first `##` heading | The introduction under the headline |
+| | The **Add to Chrome** and **View on GitHub** buttons |
+| The first image before the first `##` heading | The screenshot under the buttons |
+| Everything from the first `##` heading | The sections below |
+
+The header of every page has an **Add to Chrome** button, and the home page ends with the two buttons again. In the README's sections a block quote is shown as a chat message, which is how the example prompts under **What you can ask** are written.
+
+## Images
+
+Images that a published page shows are copied into the site at the same path they have in the repository, so `docs/images/pages.png` in the README is served from `/docs/images/pages.png`. The Markdown copies link to that address too. The build reads each PNG's size and writes it on the `<img>`, so the page does not jump as images load, and loads every image after the first one lazily.
+
+The screenshots in `docs/images/` are the English Chrome store screenshots. To refresh them after the extension's pages change:
+
+```bash
+npm run store:assets -- --store chrome --locale en --kind screenshots
+cp store/assets/out/chrome/en/2-pages.png docs/images/pages.png
+cp store/assets/out/chrome/en/1-tabs.png docs/images/tabs.png
+cp store/assets/out/chrome/en/4-setup.png docs/images/setup.png
+```
+
 ## Discoverability
 
-Each page carries a canonical URL, a meta description, Open Graph tags and schema.org JSON-LD (`SoftwareApplication` on the home page, `TechArticle` on the others). Headings get the same anchors GitHub gives them, so links such as `PRIVACY.md#safari` keep working.
+Each page carries a canonical URL, a meta description, Open Graph tags with a large preview image (`SOCIAL_IMAGE` in `site/config.ts`, shown when a link to the site is shared) and schema.org JSON-LD (`SoftwareApplication` on the home page, `TechArticle` on the others). Headings get the same anchors GitHub gives them, so links such as `PRIVACY.md#safari` keep working.
 
 For agents and AI search, every page also has a Markdown copy at `index.md` next to its `index.html`, advertised with `<link rel="alternate" type="text/markdown">`, with links made absolute. `llms.txt` at the site root lists every page with its description, and `sitemap.xml` lists the HTML pages.
 
@@ -32,7 +61,7 @@ The site counts visits and install intent with PostHog in cookieless mode, in th
 | --- | --- | --- |
 | `$pageview`, `$pageleave` | A page opens or closes | PostHog's standard page, referrer and UTM properties |
 | `site_install_viewed` | The home page's Install heading scrolls into view, once per page view | |
-| `site_link_clicked` | A tracked link is followed | `target`: `chrome_web_store`, `github_releases`, `claude_desktop_extension`, `github_file`, `github` or `npm`; `placement`: `header`, `hero`, `content` or `footer` |
+| `site_link_clicked` | A tracked link is followed | `target`: `chrome_web_store`, `github_releases`, `claude_desktop_extension`, `github_file`, `github` or `npm`; `placement`: `header`, `hero`, `content`, `closing` (the buttons at the end of the home page) or `footer` |
 | `site_snippet_copied` | A code block is copied | `snippet`: `claude-code-cmd`, `json-config`, `safari-build` or `other`, named like the setup page's snippets; `method`: `button` or `selection` |
 
 The build decides which links and snippets are tracked: `site/tracking.ts` names them, and the build adds them to the HTML as `data-track` and `data-snippet` attributes. Links between the site's own pages are not tracked; page views cover them.

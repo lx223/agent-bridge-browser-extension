@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
@@ -9,10 +10,13 @@ import {
   RELEASES_URL,
   REPO_URL,
   SITE_URL,
+  SOCIAL_IMAGE,
+  SOCIAL_IMAGE_ALT,
   type AnalyticsConfig,
   type PageConfig,
 } from './config.ts';
-import { htmlLink, markdownHref } from './links.ts';
+import { pngSize } from './images.ts';
+import { assetUrl, classifyLink, htmlLink, markdownHref } from './links.ts';
 import { renderMarkdown, rewriteMarkdownLinks, type Decorations, type RenderedMarkdown } from './markdown.ts';
 import { renderPage } from './template.ts';
 import { linkTarget, snippetName, storeUrl } from './tracking.ts';
@@ -21,13 +25,27 @@ export interface BuildOptions {
   analytics?: AnalyticsConfig;
 }
 
-const decorations: Decorations = {
-  link: (href) => {
-    const target = linkTarget(href);
-    return target ? { 'data-track': target } : undefined;
-  },
-  code: (text) => ({ 'data-snippet': snippetName(text) }),
-};
+function sizeAttributes(repoRoot: string, repoPath: string): Record<string, string> {
+  const size = pngSize(readFileSync(path.join(repoRoot, repoPath)));
+  return size ? { width: String(size.width), height: String(size.height) } : {};
+}
+
+function pageDecorations(repoRoot: string, page: PageConfig): Decorations {
+  let images = 0;
+  return {
+    link: (href) => {
+      const target = linkTarget(href);
+      return target ? { 'data-track': target } : undefined;
+    },
+    code: (text) => ({ 'data-snippet': snippetName(text) }),
+    image: (href) => {
+      const target = classifyLink(href, page.source);
+      const size = target.kind === 'asset' ? sizeAttributes(repoRoot, target.repoPath) : {};
+      images += 1;
+      return images === 1 ? { ...size, fetchpriority: 'high' } : { ...size, loading: 'lazy', decoding: 'async' };
+    },
+  };
+}
 
 interface BuiltPage {
   page: PageConfig;
@@ -46,6 +64,8 @@ function structuredData(built: BuiltPage, version: string): object {
       applicationCategory: 'BrowserApplication',
       operatingSystem: 'Windows, macOS, Linux',
       softwareVersion: version,
+      image: assetUrl(SOCIAL_IMAGE),
+      screenshot: assetUrl(SOCIAL_IMAGE),
       license: 'https://www.gnu.org/licenses/agpl-3.0.html',
       installUrl: CHROME_WEB_STORE_URL,
       downloadUrl: RELEASES_URL,
@@ -106,10 +126,18 @@ export async function buildSite(repoRoot: string, outDir: string, options: Build
   const extensionPackage = JSON.parse(await readFile(path.join(repoRoot, 'packages/extension/package.json'), 'utf8'));
   const version: string = extensionPackage.version;
 
+  const assets = new Set([SOCIAL_IMAGE]);
+  const socialImage = { url: assetUrl(SOCIAL_IMAGE), alt: SOCIAL_IMAGE_ALT, ...sizeAttributes(repoRoot, SOCIAL_IMAGE) };
+
   const pages: BuiltPage[] = [];
   for (const page of PAGES) {
     const markdown = await readFile(path.join(repoRoot, page.source), 'utf8');
-    const parsed = renderMarkdown(markdown, (link) => htmlLink(link, page), decorations);
+    const rewriteLink = (link: { href: string; text: string }) => {
+      const target = classifyLink(link.href, page.source);
+      if (target.kind === 'asset') assets.add(target.repoPath);
+      return htmlLink(link, page);
+    };
+    const parsed = renderMarkdown(markdown, rewriteLink, pageDecorations(repoRoot, page));
     const rendered = { ...parsed, description: page.description ?? parsed.description };
     const built = { page, rendered };
     pages.push(built);
@@ -122,6 +150,16 @@ export async function buildSite(repoRoot: string, outDir: string, options: Build
         description: rendered.description,
         canonical: SITE_URL + page.slug,
         bodyHtml: rendered.html,
+        landing:
+          page.slug === ''
+            ? {
+                headline: rendered.tagline ?? rendered.title,
+                introHtml: rendered.introHtml,
+                mediaHtml: rendered.mediaHtml,
+                sectionsHtml: rendered.sectionsHtml,
+              }
+            : undefined,
+        socialImage,
         structuredData: structuredData(built, version),
         analytics: options.analytics,
       }),
@@ -132,6 +170,13 @@ export async function buildSite(repoRoot: string, outDir: string, options: Build
   await write('llms.txt', llmsTxt(pages));
   await write('sitemap.xml', sitemap(pages));
   await write('.nojekyll', '');
+
+  for (const repoPath of assets) {
+    const target = path.join(outDir, repoPath);
+    await mkdir(path.dirname(target), { recursive: true });
+    await copyFile(path.join(repoRoot, repoPath), target);
+    written.push(repoPath);
+  }
 
   await copyFile(path.join(repoRoot, 'site/style.css'), path.join(outDir, 'style.css'));
   written.push('style.css');

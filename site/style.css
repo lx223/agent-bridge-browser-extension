@@ -6,6 +6,7 @@
   --border: #e7e5e4;
   --accent: #4f46e5;
   --accent-fg: #ffffff;
+  --yes: #15803d;
   --link: #2563eb;
   --code-bg: #f5f5f4;
   --radius: 12px;
@@ -20,6 +21,7 @@
     --card: #1c1917;
     --border: #292524;
     --accent: #6366f1;
+    --yes: #4ade80;
     --link: #60a5fa;
     --code-bg: #1c1917;
   }
@@ -37,13 +39,17 @@ body {
 }
 
 a { color: var(--link); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+img { max-width: 100%; height: auto; }
+article img, .hero-media img { display: block; border-radius: 16px; }
 
 .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
 
 .site-header { border-bottom: 1px solid var(--border); background: var(--card); }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 650; text-decoration: none; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.95em; }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 0.95em; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--fg); }
 
@@ -57,6 +63,49 @@ h2, h3, h4 { scroll-margin-top: 16px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 28px; }
 .button { display: inline-block; padding: 10px 18px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--fg); font-weight: 600; text-decoration: none; }
 .button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.button.compact { padding: 6px 14px; }
+.site-header nav a.button.primary, .site-header nav a.button.primary:hover { color: var(--accent-fg); }
+
+@media (max-width: 759px) {
+  .site-header .button { display: none; }
+}
+
+@media (min-width: 760px) {
+  .site-header { position: sticky; top: 0; z-index: 10; }
+  h2, h3, h4 { scroll-margin-top: 84px; }
+}
+
+.home .wrap { max-width: 1040px; }
+
+.hero { padding-top: 72px; }
+.hero h1 { max-width: 17ch; margin: 0 0 24px; font-size: clamp(2.3rem, 6vw, 3.9rem); font-weight: 750; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.hero .intro { max-width: 39rem; color: var(--muted); font-size: 1.2rem; line-height: 1.55; }
+.hero .intro p { margin: 0; }
+.hero .actions { margin: 28px 0 14px; }
+.hero .button { padding: 12px 22px; }
+.assurance { margin: 0 0 48px; color: var(--muted); font-size: 0.92em; }
+.hero-media p { margin: 0; }
+
+.landing article { padding-bottom: 72px; }
+.landing article > * { max-width: 44rem; }
+.landing article > p:has(> img) { max-width: none; margin: 28px 0; }
+.landing h2 { margin: 3.2em 0 0.7em; font-size: 1.9rem; line-height: 1.15; letter-spacing: -0.02em; }
+.landing h3 { margin: 2em 0 0.6em; }
+
+.landing blockquote { width: fit-content; max-width: min(100%, 38rem); margin: 10px 0; padding: 10px 16px; border: 0; border-radius: 16px 16px 16px 4px; background: #4f46e5; color: #ffffff; }
+.landing blockquote p { margin: 0; }
+
+#is-it-for-you + p + ul, #is-it-for-you + p + ul + p + ul { padding: 0; list-style: none; }
+#is-it-for-you ~ ul > li { position: relative; padding-left: 1.9em; }
+#is-it-for-you + p + ul > li::before, #is-it-for-you + p + ul + p + ul > li::before { position: absolute; left: 0; font-weight: 700; }
+#is-it-for-you + p + ul > li::before { content: '\2713'; color: var(--yes); }
+#is-it-for-you + p + ul + p + ul > li::before { content: '\2715'; color: var(--muted); }
+#is-it-for-you ~ h2 ~ ul > li { padding-left: 0; }
+
+.closing { border-top: 1px solid var(--border); background: var(--card); padding: 64px 0; }
+.closing h2 { max-width: 20ch; margin: 0 0 10px; text-wrap: balance; }
+.closing p { margin: 0; color: var(--muted); }
+.closing .actions { margin: 24px 0 0; }
 
 code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.9em; background: var(--code-bg); border-radius: 5px; padding: 0.12em 0.35em; }
 pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; line-height: 1.5; }

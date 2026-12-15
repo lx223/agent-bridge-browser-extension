@@ -28,6 +28,10 @@ export interface RenderedMarkdown {
   title: string;
   description: string;
   html: string;
+  tagline?: string;
+  introHtml: string;
+  mediaHtml: string;
+  sectionsHtml: string;
 }
 
 const SHORT_DESCRIPTION = 80;
@@ -40,6 +44,13 @@ export interface LinkParts {
 export interface Decorations {
   link?: (href: string) => Record<string, string> | undefined;
   code?: (text: string) => Record<string, string> | undefined;
+  image?: (href: string) => Record<string, string> | undefined;
+}
+
+function soleChild(token: Token, type: string): Token | undefined {
+  if (token.type !== 'paragraph') return undefined;
+  const children = (token as Tokens.Paragraph).tokens;
+  return children.length === 1 && children[0].type === type ? children[0] : undefined;
 }
 
 function attributes(values: Record<string, string> | undefined): string {
@@ -55,6 +66,7 @@ export function renderMarkdown(
   decorations: Decorations = {},
 ): RenderedMarkdown {
   const usedIds = new Map<string, number>();
+  const imageAttributes = new Map<Token, string>();
   const marked = new Marked({
     gfm: true,
     renderer: {
@@ -62,6 +74,11 @@ export function renderMarkdown(
         const extra = attributes(decorations.link?.(token.href));
         if (!extra) return false;
         return Renderer.prototype.link.call(this, token).replace(/^<a /, `<a${extra} `);
+      },
+      image(token) {
+        const extra = imageAttributes.get(token);
+        if (!extra) return false;
+        return Renderer.prototype.image.call(this, token).replace(/^<img /, `<img${extra} `);
       },
       code(token) {
         const extra = attributes(decorations.code?.(token.text));
@@ -83,6 +100,7 @@ export function renderMarkdown(
   marked.walkTokens(tokens, (token) => {
     if (token.type === 'image') {
       const image = token as Tokens.Image;
+      imageAttributes.set(image, attributes(decorations.image?.(image.href)));
       image.href = rewriteLink({ href: image.href, text: image.text }).href;
     }
     if (token.type === 'link') {
@@ -107,11 +125,31 @@ export function renderMarkdown(
     description = `${description} ${htmlToText(marked.parser([paragraphs[1]]))}`;
   }
 
-  return { title, description, html: marked.parser(tokens) };
+  const firstSection = tokens.findIndex((token) => token.type === 'heading' && (token as Tokens.Heading).depth === 2);
+  const leadTokens = firstSection === -1 ? tokens : tokens.slice(0, firstSection);
+  const sectionsHtml = firstSection === -1 ? '' : marked.parser(tokens.slice(firstSection));
+  const taglineToken = leadTokens.find((token) => soleChild(token, 'strong'));
+  const mediaToken = leadTokens.find((token) => soleChild(token, 'image'));
+  const lead = leadTokens.map((token) => ({ token, html: marked.parser([token]) }));
+  const htmlOf = (keep: (token: Token) => boolean) =>
+    lead
+      .filter((part) => keep(part.token))
+      .map((part) => part.html)
+      .join('');
+
+  return {
+    title,
+    description,
+    html: htmlOf(() => true) + sectionsHtml,
+    tagline: taglineToken ? htmlToText(marked.parser([paragraphOf(soleChild(taglineToken, 'strong') as Tokens.Strong)])) : undefined,
+    introHtml: htmlOf((token) => token !== taglineToken && token !== mediaToken),
+    mediaHtml: htmlOf((token) => token === mediaToken),
+    sectionsHtml,
+  };
 }
 
-function paragraphOf(heading: Tokens.Heading): Token {
-  return { type: 'paragraph', raw: heading.raw, text: heading.text, tokens: heading.tokens };
+function paragraphOf(source: Tokens.Heading | Tokens.Strong): Token {
+  return { type: 'paragraph', raw: source.raw, text: source.text, tokens: source.tokens };
 }
 
 export function rewriteMarkdownLinks(markdown: string, rewriteHref: (href: string) => string): string {

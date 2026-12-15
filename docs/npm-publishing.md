@@ -2,6 +2,10 @@
 
 The Publish npm package workflow publishes `agent-browser-bridge-mcp` from `main` using GitHub Actions OIDC. It does not need `NPM_TOKEN` or `NODE_AUTH_TOKEN`. The workflow grants `id-token: write` and runs on a GitHub-hosted runner with Node 26, which includes a compatible npm CLI.
 
+## The package page
+
+npm shows `packages/server/README.md` on the package page, and searches the `description` and `keywords` in `packages/server/package.json`. The README repeats the install steps and example prompts from the main README, so update it when those change. Its screenshot is loaded from the website, because npm cannot show an image that is not in the package.
+
 ## Release order
 
 Release the extension to the stores first and publish the npm package last, once the new extension version is live in every store it is published in: the Chrome Web Store and, once the Safari app is released, the Mac App Store. Approved or pending review is not enough.
