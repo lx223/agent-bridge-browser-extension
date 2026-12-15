@@ -31,6 +31,10 @@ describe('dispatch', () => {
     await expect(dispatch('instance.setName', undefined)).rejects.toThrow(/Invalid params/);
   });
 
+  it('rejects a param the tool does not have instead of ignoring it', async () => {
+    await expect(dispatch('windows.list', { populate: true })).rejects.toThrow(/Invalid params for windows.list: .*populate/s);
+  });
+
   it('rejects unknown methods', async () => {
     await expect(dispatch('instance.explode', {})).rejects.toThrow('Unknown method: instance.explode');
   });

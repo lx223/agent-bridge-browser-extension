@@ -281,6 +281,14 @@ describe('createMcpServer', () => {
       expect(JSON.parse(contentOf(status)[0]!.text!).browsers[0]).not.toHaveProperty('notice');
     });
 
+    it('reports the tools an instance cannot run instead of everything it declared', async () => {
+      const { client } = await connectTo([hello('aaaa1111', { capabilities: Object.fromEntries(browserApis.chrome.filter((method) => method !== 'topSites.get').map((method) => [method, 1])) })]);
+      const status = await client.callTool({ name: STATUS_TOOL, arguments: {} });
+      const [described] = JSON.parse(contentOf(status)[0]!.text!).browsers;
+      expect(described).toMatchObject({ instanceId: 'aaaa1111', missingTools: ['chrome_top_sites_get'] });
+      expect(described).not.toHaveProperty('capabilities');
+    });
+
     it('explains how to proceed when nothing is connected', async () => {
       const { client } = await connectTo([]);
       const result = await client.callTool({ name: IDENTIFY_INSTANCES_TOOL, arguments: {} });

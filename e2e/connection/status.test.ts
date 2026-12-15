@@ -34,6 +34,12 @@ describe('connecting an agent to the browser', () => {
     expect(status.browsers[0]!.instanceId).toMatch(/^[0-9a-f]{8}$/);
   });
 
+  it('declares every Chrome tool, so the status names no missing tools', async () => {
+    const status = await harness.agent.waitUntilConnected();
+    expect(status.browsers[0]).not.toHaveProperty('missingTools');
+    expect(status.browsers[0]).not.toHaveProperty('capabilities');
+  });
+
   it('exposes the status tool and every browser tool', async () => {
     const { tools } = await harness.agent.client.listTools();
     const expected = [

@@ -503,6 +503,8 @@ export const toolDefinitions = {
     readOnly: boolean;
     destructive?: boolean;
     output?: 'text' | 'image';
+    revision?: number;
+    paramsSince?: Readonly<Record<string, number>>;
   }
 >;
 

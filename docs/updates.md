@@ -34,6 +34,8 @@ Versions before 0.4.0 have no `onUpdateAvailable` listener. While an agent is co
 
 Quitting and reopening the browser, or turning the extension off and on in `chrome://extensions`, installs the waiting update.
 
+Extensions newer than 0.7.0 tell the server which tools they have when they connect, so the server refuses a call they cannot run before sending it and never gets the `Unknown method` answer from them. [capabilities.md](capabilities.md) describes this and what happens when the server and the extension are at different versions.
+
 ## MCP server
 
 Agents start the server with `npx -y agent-browser-bridge-mcp@latest`. The `@latest` tag makes npx ask the registry for the newest version on every start instead of reusing whatever it cached first.

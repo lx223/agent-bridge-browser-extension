@@ -7,6 +7,7 @@ import {
   type ExtensionToServer,
 } from '@agent-browser-bridge/protocol';
 import { browserLabel, detectBrowser, instanceId, instanceName, newInstanceId, storeInstanceId } from './browser.ts';
+import { declaredCapabilities } from './capabilities.ts';
 
 export type ConnectionState = 'connecting' | 'connected' | 'disconnected';
 
@@ -96,16 +97,18 @@ export class BridgeClient {
 
   private async sendHello() {
     const extensionUrl = chrome.runtime.getURL('');
+    const browser = detectBrowser(extensionUrl);
     this.instance ??= await instanceId(chrome.storage.local).catch(() => newInstanceId());
     this.send({
       type: 'hello',
       protocolVersion: PROTOCOL_VERSION,
       extensionVersion: chrome.runtime.getManifest().version,
       userAgent: navigator.userAgent,
-      browser: detectBrowser(extensionUrl),
+      browser,
       instanceId: this.instance,
       label: browserLabel(extensionUrl, navigator.userAgent, 'brave' in navigator),
       name: await instanceName(chrome.storage.local).catch(() => undefined),
+      capabilities: declaredCapabilities(browser, chrome),
     });
   }
 
