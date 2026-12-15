@@ -27,10 +27,10 @@ jobs:
       - run: node packages/extension/scripts/build-firefox.mjs
       - run: npm run build:site
 
-  e2e:
-    name: End-to-end in Chromium and Firefox
+  e2e-chrome:
+    name: End-to-end in Chromium
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -40,9 +40,43 @@ jobs:
           cache: 'npm'
 
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox
-      - run: npm run test:e2e
-      - run: npm run test:e2e:mcpb
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --exclude 'e2e/firefox/**' --exclude 'e2e/safari/**'
+      - run: npm run test:e2e:mcpb -- --exclude 'e2e/firefox/**' --exclude 'e2e/safari/**'
+
+  e2e-firefox:
+    name: End-to-end in Firefox
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npx playwright install --with-deps firefox
+      - run: npm run test:e2e -- e2e/firefox
+      - run: npm run test:e2e:mcpb -- e2e/firefox
+
+  e2e-safari:
+    name: End-to-end in simulated Safari
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- e2e/safari
+      - run: npm run test:e2e:mcpb -- e2e/safari
 
   safari:
     name: Safari app build

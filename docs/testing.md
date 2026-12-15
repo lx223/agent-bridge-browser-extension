@@ -106,7 +106,8 @@ A hidden element gets the same hint as a removed one. It is absent from a new sn
 - A running agent session does not need to be closed. The files run one at a time and share the run's port and test copy of the extension.
 - The test browser cannot resolve any host other than `127.0.0.1`, so nothing leaves the machine, including analytics if your local build has a key.
 - Locally you need Playwright's Chromium and Firefox once: `npx playwright install chromium firefox`. Without Firefox, the files under `e2e/firefox/` fail with Playwright's message saying so.
-- To leave Firefox out of a run: `npx vitest run --config vitest.e2e.config.ts --exclude 'e2e/firefox/**'`.
+- To run one browser's tests, pass the folder: `npm run test:e2e -- e2e/firefox` or `npm run test:e2e -- e2e/safari`. For Chromium alone, leave the other two out: `npm run test:e2e -- --exclude 'e2e/firefox/**' --exclude 'e2e/safari/**'`. `npm run test:e2e:mcpb` takes the same arguments.
+- Presubmit runs these three sets as separate jobs side by side, each against both the npm build and the Claude Desktop bundle: **End-to-end in Chromium**, **End-to-end in Firefox** and **End-to-end in simulated Safari**. The Firefox job installs only Firefox; the Safari job needs Chromium for the setup page.
 - To run against an existing build without rebuilding: `npx vitest run --config vitest.e2e.config.ts`.
 - To watch the browser, change `headless` to `false` in `e2e/support/harness.ts`, or in `e2e/support/firefox/launch.ts` for Firefox.
 
