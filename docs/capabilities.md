@@ -26,7 +26,7 @@ The example is shortened; a real map has an entry for every method. The extensio
 - **Chat.** The chat methods are declared only where there is a side panel.
 - **Asking and naming.** The `ask.*` methods and `instance.setName` are always declared.
 
-Extensions up to 0.7.0 send no map. A map the server cannot read is ignored, and the extension still connects.
+The design assumes every connected extension sends this map. An extension that sends none, or one the server cannot read, still connects, and its calls are sent without this check.
 
 ## What the server does with it
 
@@ -39,8 +39,6 @@ The server that hosts the bridge checks every tool call in `ExtensionBridge.atte
 | Does not declare the method, and its extension is not older | Any | Refused: the tool is not offered in this browser |
 | Declares the method at an older revision | Passes an argument added in a later revision | Refused: the argument is named, and the agent is told to call again without it |
 | Declares the method at an older revision | Passes only older arguments | Sent |
-| Sends no map | Passes an argument added in a later revision | Refused, because every method of such an extension counts as revision 1 |
-| Sends no map | Anything else | Sent. If the extension answers `Unknown method`, the server rewrites the error as before; see [updates.md](updates.md#extensions-that-cannot-update-themselves) |
 
 Chat, asking and naming calls are not checked this way yet. They still detect an older extension from its `Unknown method` answer.
 
@@ -53,19 +51,16 @@ As a second line of defence, the extension rejects a parameter it does not know 
 
 ## Compatibility between server and extension versions
 
-"New" means a version that has the capability declaration. "Old" means anything up to 0.7.0.
+Both sides declare and check capabilities.
 
-| MCP server | Extension | What happens |
-| --- | --- | --- |
-| Old | Old | A missing tool is found only when the extension answers `Unknown method`. A parameter the extension does not know is silently ignored. |
-| Old | New | Works. The old server ignores `capabilities`. Tools only the new extension has are not offered until the server updates itself. |
-| New | Old, 0.4.0 to 0.7.0 | Every method counts as revision 1, so arguments added later are refused before sending. A missing tool is still found from `Unknown method`. |
-| New | Old, before 0.4.0 | The same, plus the notice asking the user to restart the browser, because these versions cannot update themselves. |
-| New | New, not newer than the server | Full check before sending. Nothing is silently ignored. |
-| New | New, newer than the server | Works with every tool the server knows. Methods and revisions the server does not know are ignored. |
-| Any | A different `PROTOCOL_VERSION` | The socket is closed. `PROTOCOL_VERSION` covers only the message envelope, so tool changes never bump it. |
+| Extension compared with the server | What happens |
+| --- | --- |
+| Same version | Every tool the browser supports works. A tool the browser itself lacks is refused before sending. |
+| Older | Tools and arguments the extension has work. Newer ones are refused before sending, with the extension version and how to update. Nothing is silently ignored. |
+| Newer | Every tool the server knows works. Methods and revisions the server does not know are ignored, and those tools are not offered until the server updates itself. |
+| A different `PROTOCOL_VERSION` | The socket is closed. `PROTOCOL_VERSION` covers only the message envelope, so tool changes never bump it. |
 
-When several agent sessions share the bridge, the hosting server does the check for all of them, and the newest server on the machine ends up hosting (see [updates.md](updates.md#handing-the-bridge-over-to-a-newer-server)). A session that relays through an old host gets that host's behaviour until the handover.
+When several agent sessions share the bridge, the hosting server does the check for all of them, and the newest server on the machine ends up hosting (see [updates.md](updates.md#handing-the-bridge-over-to-a-newer-server)).
 
 ## Changing a tool
 
@@ -121,16 +116,6 @@ Server 0.9.0 adds `openedAfter` to `tabs.list` at revision 2. The Work profile s
 4. The same call without `openedAfter` goes through, as does the full call to another profile that already runs 0.9.0.
 
 Before this check, the 0.8.0 extension would have dropped `openedAfter` and returned every tab, and the agent would have had no way to tell.
-
-### An extension that declares nothing
-
-A profile runs extension 0.7.0, which sends no map, and the server is 0.9.0. The agent calls a tool that 0.7.0 does not have.
-
-1. `capabilityProblem()` has no map, so it only checks arguments, and none of them is newer than revision 1.
-2. The call is sent. The extension answers `Unknown method: …`.
-3. The server replaces that error with one that names both versions and the tool, and asks the user to restart the browser.
-
-With `openedAfter` from the previous example, the same profile is refused before sending, because an extension without a map counts as revision 1.
 
 ### Two agent sessions
 

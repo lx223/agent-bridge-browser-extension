@@ -31,7 +31,7 @@ export function capabilityProblem(
   serverVersion?: string,
   definition?: Revisioned,
 ): string | undefined {
-  if (!isToolMethod(method) && !definition) return undefined;
+  if (!hello.capabilities || (!isToolMethod(method) && !definition)) return undefined;
   const gap = capabilityGap(hello.capabilities, method, params, definition);
   if (!gap) return undefined;
   const outdated = serverVersion !== undefined && isNewerVersion(serverVersion, hello.extensionVersion);

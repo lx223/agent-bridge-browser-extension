@@ -67,12 +67,6 @@ describe('capabilityGap', () => {
   it('accepts a revision newer than this side knows', () => {
     expect(capabilityGap({ 'tabs.list': 9 }, 'tabs.list', { since: 1, order: 'asc' }, filtered)).toBeUndefined();
   });
-
-  it('treats an extension that declares nothing as the first revision of every method', () => {
-    expect(capabilityGap(undefined, 'tabs.list', { pinned: true }, filtered)).toBeUndefined();
-    expect(capabilityGap(undefined, 'tabs.list', { since: 1 }, filtered)).toEqual({ kind: 'params', params: ['since'] });
-    expect(capabilityGap(undefined, 'readingList.query', {})).toBeUndefined();
-  });
 });
 
 describe('missingTools', () => {

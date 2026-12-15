@@ -24,12 +24,12 @@ export type CapabilityGap = { kind: 'method' } | { kind: 'params'; params: strin
 const givenParams = (params: unknown): Record<string, unknown> => (params !== null && typeof params === 'object' ? (params as Record<string, unknown>) : {});
 
 export function capabilityGap(
-  declared: Capabilities | undefined,
+  declared: Capabilities,
   method: string,
   params: unknown,
   definition: Revisioned = isToolMethod(method) ? revisioned(method) : {},
 ): CapabilityGap | undefined {
-  const revision = declared ? declared[method] : FIRST_REVISION;
+  const revision = declared[method];
   if (revision === undefined) return { kind: 'method' };
   const given = givenParams(params);
   const tooNew = Object.entries(definition.paramsSince ?? {})

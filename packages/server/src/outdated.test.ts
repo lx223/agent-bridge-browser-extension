@@ -81,14 +81,19 @@ describe('capabilityProblem', () => {
     );
   });
 
-  it('names several arguments and refuses them for an extension that declares nothing', () => {
-    const problem = capabilityProblem(hello('0.7.0', { browser: 'safari' }), 'safari_tabs_list', 'tabs.list', { since: 5, order: 'asc' }, undefined, {
+  it('names several arguments and points Safari users to the Mac App Store', () => {
+    const safari = hello('0.8.0', { browser: 'safari', capabilities: { 'tabs.list': 1 } });
+    const problem = capabilityProblem(safari, 'safari_tabs_list', 'tabs.list', { since: 5, order: 'asc' }, undefined, {
       revision: 2,
       paramsSince: { since: 2, order: 2 },
     });
     expect(problem).toBe(
-      'The Safari extension is version 0.7.0 and does not support the arguments since, order of safari_tabs_list. Nothing was sent to the browser. Ask the user to update Agent Browser Bridge from the Mac App Store. Until then, call safari_tabs_list without them.',
+      'The Safari extension is version 0.8.0 and does not support the arguments since, order of safari_tabs_list. Nothing was sent to the browser. Ask the user to update Agent Browser Bridge from the Mac App Store. Until then, call safari_tabs_list without them.',
     );
+  });
+
+  it('does not check an extension that declares nothing', () => {
+    expect(capabilityProblem(hello('0.7.0'), 'chrome_tabs_list', 'tabs.list', { since: 5 }, '0.9.0', filtered)).toBeUndefined();
   });
 
   it('allows the same argument once the extension declares the newer revision', () => {
