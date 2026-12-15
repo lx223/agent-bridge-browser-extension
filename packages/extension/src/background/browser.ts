@@ -1,4 +1,4 @@
-import { MAX_INSTANCE_NAME_LENGTH, type Browser } from '@agent-browser-bridge/protocol';
+import { browserLabels, browserOfExtensionUrl, MAX_INSTANCE_NAME_LENGTH, type Browser } from '@agent-browser-bridge/protocol';
 
 export const INSTANCE_KEY = 'bridgeInstanceId';
 export const INSTANCE_NAME_KEY = 'bridgeInstanceName';
@@ -8,11 +8,12 @@ type InstanceStorage = Pick<chrome.storage.StorageArea, 'get' | 'set'>;
 type NameStorage = Pick<chrome.storage.StorageArea, 'set' | 'remove'>;
 
 export function detectBrowser(extensionUrl: string): Browser {
-  return extensionUrl.startsWith('safari-web-extension:') ? 'safari' : 'chrome';
+  return browserOfExtensionUrl(extensionUrl) ?? 'chrome';
 }
 
 export function browserLabel(extensionUrl: string, userAgent: string, isBrave: boolean): string {
-  if (detectBrowser(extensionUrl) === 'safari') return 'Safari';
+  const browser = detectBrowser(extensionUrl);
+  if (browser !== 'chrome') return browserLabels[browser];
   if (isBrave) return 'Brave';
   if (/\bEdg\//.test(userAgent)) return 'Edge';
   return 'Chrome';

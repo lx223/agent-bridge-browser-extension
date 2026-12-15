@@ -4,10 +4,11 @@
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
-  "description": "Browser extension for Chrome and Safari that exposes browser APIs to AI agents over MCP.",
+  "description": "Browser extension for Chrome, Safari and Firefox that exposes browser APIs to AI agents over MCP.",
   "scripts": {
     "build": "vite build && vite build --config vite.background.config.ts",
     "build:safari": "npm run build && node scripts/build-safari.mjs",
+    "build:firefox": "npm run build && node scripts/build-firefox.mjs",
     "release:safari": "node scripts/release-safari.mjs",
     "test:safari-app": "node scripts/check-safari-app.mjs",
     "dev": "vite build --mode development && (vite build --watch --mode development & vite build --watch --mode development --config vite.background.config.ts)",

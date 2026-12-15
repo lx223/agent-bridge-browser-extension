@@ -5,6 +5,7 @@ import { ExtensionBridge } from './bridge.ts';
 
 const EXT_ORIGIN = 'chrome-extension://abcdefghijklmnopabcdefghijklmnop';
 const SAFARI_ORIGIN = 'safari-web-extension://0A1B2C3D-0000-1111-2222-333344445555';
+const FIREFOX_ORIGIN = 'moz-extension://1b2c3d4e-0000-4000-8000-123456789abc';
 let bridge: ExtensionBridge | undefined;
 const sockets: WebSocket[] = [];
 
@@ -73,9 +74,34 @@ describe('ExtensionBridge', () => {
     await expect(connect(port, 'https://evil.example')).rejects.toThrow(/401/);
   });
 
+  it('rejects a web page whose host only looks like an extension scheme', async () => {
+    const port = await startBridge();
+    await expect(connect(port, 'https://moz-extension.example')).rejects.toThrow(/401/);
+    await expect(connect(port, 'https://chrome-extension.example')).rejects.toThrow(/401/);
+  });
+
+  it.each([
+    ['Chrome', EXT_ORIGIN],
+    ['Safari', SAFARI_ORIGIN],
+    ['Firefox', FIREFOX_ORIGIN],
+  ])('accepts the %s extension origin', async (_label, origin) => {
+    const port = await startBridge();
+    const ws = await connect(port, origin);
+    expect(ws.readyState).toBe(WebSocket.OPEN);
+    ws.close();
+  });
+
   it('pins to a specific extension id when configured', async () => {
     const port = await startBridge({ extensionId: 'expected' });
     await expect(connect(port, EXT_ORIGIN)).rejects.toThrow(/401/);
+  });
+
+  it('accepts the pinned extension id from any browser and no other id', async () => {
+    const port = await startBridge({ extensionId: '1b2c3d4e-0000-4000-8000-123456789abc' });
+    await expect(connect(port, 'moz-extension://1b2c3d4e-0000-4000-8000-123456789abc-and-more')).rejects.toThrow(/401/);
+    const ws = await connect(port, FIREFOX_ORIGIN);
+    expect(ws.readyState).toBe(WebSocket.OPEN);
+    ws.close();
   });
 
   it('fails fast when the extension is not connected', async () => {
@@ -83,10 +109,11 @@ describe('ExtensionBridge', () => {
     await expect(bridge!.request('chrome', 'tabs.list', {})).rejects.toThrow(/not connected/);
   });
 
-  it('tells the agent where to install the Chrome extension, but not the Safari one', async () => {
+  it('tells the agent where to install the Chrome extension, but not the Safari or Firefox one', async () => {
     await startBridge();
     await expect(bridge!.request('chrome', 'tabs.list', {})).rejects.toThrow(CHROME_WEB_STORE_URL);
     await expect(bridge!.request('safari', 'tabs.list', {})).rejects.toThrow(/within ~30 seconds\.$/);
+    await expect(bridge!.request('firefox', 'tabs.list', {})).rejects.toThrow(/not connected in firefox.*within ~30 seconds\.$/);
   });
 
   it('round-trips requests and errors', async () => {
@@ -505,6 +532,30 @@ describe('ExtensionBridge', () => {
       const port = await startBridge();
       await connectExtension(port, () => null);
       await expect(bridge!.request('safari', 'tabs.list', {})).rejects.toThrow(/not connected in safari/);
+    });
+
+    it('keeps Chrome, Safari and Firefox apart', async () => {
+      const port = await startBridge();
+      await connectBoth(port);
+      await connectExtension(port, (method) => `firefox:${method}`, { origin: FIREFOX_ORIGIN, browser: 'firefox', label: 'Firefox' });
+      expect(browsersOf(bridge!).sort()).toEqual(['chrome', 'firefox', 'safari']);
+      await expect(bridge!.request('firefox', 'tabs.group', { tabIds: [1] })).resolves.toBe('firefox:tabs.group');
+      await expect(bridge!.request('chrome', 'tabs.group', { tabIds: [1] })).resolves.toBe('chrome:tabs.group');
+      await expect(bridge!.request('safari', 'tabs.list', {})).resolves.toBe('safari:tabs.list');
+    });
+
+    it('names the Firefox tool an outdated Firefox extension lacks', async () => {
+      const port = await startBridge();
+      await connectExtension(
+        port,
+        (method) => {
+          throw new Error(`Unknown method: ${method}`);
+        },
+        { origin: FIREFOX_ORIGIN, browser: 'firefox', label: 'Firefox' },
+      );
+      await expect(bridge!.request('firefox', 'tabs.waitFor', { tabId: 1 })).rejects.toThrow(
+        /^The Firefox extension is version 0\.1\.0.* does not have firefox_tabs_wait_for\. Ask the user to quit and reopen Firefox/,
+      );
     });
 
     it('keeps one browser working when the other disconnects', async () => {

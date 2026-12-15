@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Laske oma AI-agendil Safari vahelehti leida, avada, teisaldada ja sulgeda."
   },
+  "welcomeLedeFirefox": {
+    "message": "Laske oma AI-agendil Firefoxi vahelehti korraldada ning ajaloost ja järjehoidjatest vajalikku leida."
+  },
   "profileLabel": {
     "message": "See profiil"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "Safaris saab agent aknaid avada, paigutada ja sulgeda ning vahelehti avada, neis liikuda, nende vahel vahetada, kinnitada, vaigistada, duplikeerida, teisaldada ja sulgeda. Vahelehtede rühmad, ajalugu, järjehoidjad ja lehtede juhtimine on saadaval Chrome'is. Kui vahelehtede pealkirjad ja aadressid puuduvad, andke laiendusele Safaris veebisaitidele juurdepääs jaotises Settings > Extensions."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Firefoxis saab agent korraldada vahelehti, vahelehtede rühmi ja aknaid, avada uuesti hiljuti suletud vahelehti ning otsida teie ajaloost, järjehoidjatest ja allalaadimistest. Lehtede juhtimine ja vestluspaneel on saadaval Chrome'is."
+  },
   "welcomeAnalyticsHint": {
     "message": "Milliseid funktsioone kasutatakse ja laienduse versioon, et aidata laiendust täiustada."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Järjesta mu Safari vahelehed saitide kaupa."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Kui Firefox on avatud, kirjutage oma agendile:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Otsi üles artikkel, mida ma eile Firefoxis lugesin, ja ava see uuesti."
+  },
   "welcomePrivacyHeading": {
     "message": "Privaatsus"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Teie sirvimisandmed jäävad teie arvutisse: laiendus suhtleb ainult aadressiga $1. Teie agent saab lugeda vahelehtede pealkirju ja URL-e ning teie palvel aknaid ja vahelehti avada, paigutada või sulgeda. Safaris ei saa see veebilehti lugeda ega neil toiminguid teha. See laiendus ei saada vahelehtede pealkirju ega URL-e kunagi kuhugi mujale."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Teie sirvimisandmed jäävad teie arvutisse: laiendus suhtleb ainult aadressiga $1. Teie agent saab lugeda vahelehtede pealkirju ja URL-e, vahelehti ümber paigutada, rühmitada või sulgeda ning teie palvel otsida teie ajaloost, järjehoidjatest ja allalaadimistest. Firefoxis ei saa see veebilehti lugeda ega neil toiminguid teha. See laiendus ei saada vahelehtede pealkirju, URL-e, ajalugu ega järjehoidjaid kunagi kuhugi mujale."
   },
   "analyticsTitle": {
     "message": "Jaga anonüümset kasutusstatistikat"

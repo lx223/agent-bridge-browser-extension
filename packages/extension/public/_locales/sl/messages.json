@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Naj vaš agent UI išče, odpira, premika in zapira vaše zavihke v Safariju."
   },
+  "welcomeLedeFirefox": {
+    "message": "Naj vaš agent UI ureja vaše zavihke v Firefoxu ter išče po vaši zgodovini in zaznamkih."
+  },
   "profileLabel": {
     "message": "Ta profil"
   },
@@ -116,6 +119,9 @@
   "welcomeSafariFootnote": {
     "message": "V Safariju lahko agent odpira, razporeja in zapira okna ter odpira zavihke, v njih odpira druge strani, preklaplja med njimi, jih pripenja, utiša, podvaja, premika in zapira. Skupine zavihkov, zgodovina, zaznamki in upravljanje strani so na voljo v Chromu. Če manjkajo naslovi zavihkov in njihovi URL-ji, v Safariju v razdelku Settings > Extensions razširitvi omogočite dostop do spletnih mest."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "V Firefoxu lahko agent ureja zavihke, skupine zavihkov in okna, znova odpira nedavno zaprte zavihke ter išče po zgodovini, zaznamkih in prenosih. Upravljanje strani in plošča za klepet sta na voljo v Chromu."
+  },
   "welcomeAnalyticsHint": {
     "message": "Katere funkcije se uporabljajo in različica razširitve, da pomagate izboljšati razširitev."
   },
@@ -158,6 +164,12 @@
   "welcomeTrySortSafari": {
     "message": "Razvrsti moje zavihke v Safariju po spletnem mestu."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Ko je Firefox odprt, napišite agentu:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Poišči članek, ki sem ga včeraj bral v Firefoxu, in ga znova odpri."
+  },
   "welcomePrivacyHeading": {
     "message": "Zasebnost"
   },
@@ -166,6 +178,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Podatki o brskanju ostanejo v vašem računalniku: razširitev komunicira samo z naslovom $1. Vaš agent lahko bere naslove in URL-je zavihkov ter na vašo zahtevo odpira, razporeja ali zapira okna in zavihke. V Safariju ne more brati spletnih strani ali na njih izvajati dejanj. Ta razširitev naslovov zavihkov ali URL-jev nikoli ne pošilja nikamor drugam."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Podatki o brskanju ostanejo v vašem računalniku: razširitev komunicira samo z naslovom $1. Vaš agent lahko bere naslove in URL-je zavihkov, preureja, združuje v skupine ali zapira zavihke ter na vašo zahtevo išče po zgodovini, zaznamkih in prenosih. V Firefoxu ne more brati spletnih strani ali na njih izvajati dejanj. Ta razširitev naslovov zavihkov, URL-jev, zgodovine ali zaznamkov nikoli ne pošilja nikamor drugam."
   },
   "analyticsTitle": {
     "message": "Deli anonimne statistične podatke o uporabi"

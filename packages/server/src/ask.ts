@@ -9,6 +9,7 @@ import {
   askShown,
   askState,
   browserLabels,
+  listOf,
   CHAT_SEND_TOOL,
   MAX_ASK_LABEL_LENGTH,
   MAX_ASK_MESSAGE_LENGTH,
@@ -46,7 +47,7 @@ export const nextSteps: Record<Outcome, string> = {
 };
 
 const description =
-  `Ask the user to confirm something in a small popover inside a browser tab, and wait for their answer. The tab is brought to the front, and Chrome also shows a desktop notification. Use it for a yes or no decision about what you are about to do in the browser, such as submitting a form, sending a message, buying or deleting, when the user is likely looking at the browser rather than your window. ` +
+  `Ask the user to confirm something in a small popover inside a browser tab, and wait for their answer. The tab is brought to the front, and Chrome and Firefox also show a desktop notification. Use it for a yes or no decision about what you are about to do in the browser, such as submitting a form, sending a message, buying or deleting, when the user is likely looking at the browser rather than your window. ` +
   `Pass the browser whose tab ids you use; tabId defaults to the active tab. Returns answer: confirmed, cancelled, navigated (the page changed first), tabClosed, expired or timeout. Only go ahead on confirmed. ` +
   `If a browser chat is open, ask there with ${CHAT_SEND_TOOL} instead. The popover is part of the page, so the website can read its text: never put secrets in it.`;
 
@@ -103,7 +104,7 @@ export class BrowserAsk {
 }
 
 const askInput = {
-  browser: z.enum(askBrowsers).describe(`Which browser shows the question: the one whose tab you mean. ${Object.values(browserLabels).join(' and ')} are supported.`),
+  browser: z.enum(askBrowsers).describe(`Which browser shows the question: the one whose tab you mean. ${listOf(askBrowsers.map((browser) => browserLabels[browser]))} are supported.`),
   message: z.string().trim().min(1).max(MAX_ASK_MESSAGE_LENGTH).describe('What you are asking, in plain words. Say what will happen if they confirm.'),
   title: z.string().trim().min(1).max(MAX_ASK_TITLE_LENGTH).optional().describe('A short question shown in bold above the message, such as "Submit the order?".'),
   confirmLabel: z.string().trim().min(1).max(MAX_ASK_LABEL_LENGTH).optional().describe('Text of the confirm button, such as "Submit order". Defaults to Confirm in the user\'s language.'),

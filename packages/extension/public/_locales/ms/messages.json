@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Biarkan ejen AI anda mencari, membuka, mengalihkan dan menutup tab Safari anda."
   },
+  "welcomeLedeFirefox": {
+    "message": "Biarkan ejen AI anda menyusun tab Firefox anda dan mencari sesuatu dalam sejarah dan penanda halaman anda."
+  },
   "profileLabel": {
     "message": "Profil ini"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "Dalam Safari, ejen anda boleh membuka, mengatur dan menutup tetingkap, serta membuka, menavigasi, menukar, menyemat, meredam, menduakan, mengalihkan dan menutup tab. Kumpulan tab, sejarah, penanda halaman dan kawalan halaman tersedia dalam Chrome. Jika tajuk dan alamat tab tiada, berikan sambungan akses tapak web dalam Safari di bawah Seting > Sambungan."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Dalam Firefox, ejen anda boleh menyusun tab, kumpulan tab dan tetingkap, membuka semula tab yang baru ditutup, serta mencari dalam sejarah, penanda halaman dan muat turun anda. Kawalan halaman dan panel sembang tersedia dalam Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Ciri yang digunakan dan versi sambungan, untuk membantu menambah baik sambungan ini."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Susun tab Safari saya mengikut tapak."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Semasa Firefox dibuka, minta ejen anda:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Cari artikel yang saya baca dalam Firefox semalam dan buka semula."
+  },
   "welcomePrivacyHeading": {
     "message": "Privasi"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Data penyemakan imbas anda kekal pada komputer anda: sambungan ini hanya berhubung dengan $1. Ejen anda boleh membaca tajuk dan URL tab, serta membuka, mengatur atau menutup tetingkap dan tab apabila anda memintanya. Ejen tidak boleh membaca atau bertindak dalam halaman web dalam Safari. Tajuk tab dan URL tidak sekali-kali dihantar ke tempat lain oleh sambungan ini."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Data penyemakan imbas anda kekal pada komputer anda: sambungan ini hanya berhubung dengan $1. Ejen anda boleh membaca tajuk dan URL tab, menyusun semula, mengumpulkan atau menutup tab, serta mencari dalam sejarah, penanda halaman dan muat turun anda apabila anda memintanya. Ejen tidak boleh membaca atau bertindak dalam halaman web dalam Firefox. Tajuk tab, URL, sejarah dan penanda halaman tidak sekali-kali dihantar ke tempat lain oleh sambungan ini."
   },
   "analyticsTitle": {
     "message": "Kongsi statistik penggunaan tanpa nama"

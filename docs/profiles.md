@@ -1,6 +1,6 @@
 # Several browsers and profiles
 
-Each browser profile with the extension installed connects to the bridge on its own, so an agent can see several at once: two Chrome profiles, Chrome and Edge, or Chrome and Safari.
+Each browser profile with the extension installed connects to the bridge on its own, so an agent can see several at once: two Chrome profiles, Chrome and Edge, or Chrome, Safari and Firefox.
 
 ## How an instance is identified
 
@@ -9,7 +9,7 @@ Every profile has an **instance**:
 - **Instance id.** The extension makes up a random 8-character id the first time it runs and keeps it in the profile's extension storage. Other profiles have their own storage, so their ids differ.
 - **Name.** This is optional. The user or the agent can give an instance a name such as `Work` or `Personal`. The name is stored in the profile and sent to the bridge each time the extension connects, so every agent session sees it.
 
-Chrome and Safari have separate tools (`chrome_*` and `safari_*`), so the browser is never ambiguous. Chromium browsers such as Chrome, Edge and Brave all use `chrome_*`, as do all of their profiles. These are told apart by the `instance` argument, which accepts either the id or the name. Name matching ignores case.
+Chrome, Safari and Firefox have separate tools (`chrome_*`, `safari_*` and `firefox_*`), so the browser is never ambiguous. Chromium browsers such as Chrome, Edge and Brave all use `chrome_*`, as do all of their profiles. These are told apart by the `instance` argument, which accepts either the id or the name. Name matching ignores case.
 
 ## Naming instances
 

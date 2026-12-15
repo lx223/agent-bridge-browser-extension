@@ -4,7 +4,7 @@
   "display_name": "Agent Browser Bridge",
   "version": "0.0.0",
   "description": "Let Claude organise your browser tabs and operate web pages through the Agent Browser Bridge extension.",
-  "long_description": "Connects Claude to the browser you already use, with your existing tabs and signed-in sessions. Requires the Agent Browser Bridge extension in Chrome or Safari. The bridge only listens on 127.0.0.1.",
+  "long_description": "Connects Claude to the browser you already use, with your existing tabs and signed-in sessions. Requires the Agent Browser Bridge extension in Chrome, Safari or Firefox. The bridge only listens on 127.0.0.1.",
   "author": { "name": "Agent Browser Bridge", "url": "https://github.com/lx223/agent-bridge-browser-extension" },
   "repository": { "type": "git", "url": "https://github.com/lx223/agent-bridge-browser-extension.git" },
   "homepage": "https://github.com/lx223/agent-bridge-browser-extension",
@@ -12,7 +12,7 @@
   "icon": "icon.png",
   "license": "AGPL-3.0-only",
   "privacy_policies": ["https://github.com/lx223/agent-bridge-browser-extension/blob/main/PRIVACY.md"],
-  "keywords": ["browser", "chrome", "safari", "tabs"],
+  "keywords": ["browser", "chrome", "safari", "firefox", "tabs"],
   "server": {
     "type": "node",
     "entry_point": "server/index.js",

@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Yapay zeka ajanınız Safari sekmelerinizi bulsun, açsın, taşısın ve kapatsın."
   },
+  "welcomeLedeFirefox": {
+    "message": "Yapay zeka ajanınız Firefox sekmelerinizi düzenlesin, geçmişinizde ve yer işaretlerinizde aradıklarınızı bulsun."
+  },
   "profileLabel": {
     "message": "Bu profil"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "Safari'de ajanınız pencereleri açabilir, düzenleyebilir ve kapatabilir; sekmeleri açabilir, başka adreslere yönlendirebilir, sekmeler arasında geçiş yapabilir, sabitleyebilir, sesini kapatabilir, çoğaltabilir, taşıyabilir ve kapatabilir. Sekme grupları, geçmiş, yer işaretleri ve sayfa kontrolü Chrome'da kullanılabilir. Sekme başlıkları ve adresleri görünmüyorsa Safari'de Ayarlar > Uzantılar bölümünden uzantıya web sitesi erişimi verin."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Firefox'ta ajanınız sekmeleri, sekme gruplarını ve pencereleri düzenleyebilir, son kapatılan sekmeleri yeniden açabilir; geçmişinizde, yer işaretlerinizde ve indirmelerinizde arama yapabilir. Sayfa kontrolü ve sohbet paneli Chrome'da kullanılabilir."
+  },
   "welcomeAnalyticsHint": {
     "message": "Uzantının geliştirilmesine yardımcı olmak için hangi özelliklerin kullanıldığı ve uzantı sürümü."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Safari sekmelerimi siteye göre sırala."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Firefox açıkken ajanınızdan şunu isteyin:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Dün Firefox'ta okuduğum makaleyi bul ve yeniden aç."
+  },
   "welcomePrivacyHeading": {
     "message": "Gizlilik"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Tarama verileriniz bilgisayarınızda kalır: Uzantı yalnızca $1 ile iletişim kurar. Ajanınız, siz istediğinizde sekme başlıklarını ve URL'leri okuyabilir; pencereleri ve sekmeleri açabilir, düzenleyebilir veya kapatabilir. Safari'de web sayfalarını okuyamaz ve bu sayfalarda işlem yapamaz. Sekme başlıkları ve URL'ler bu uzantı tarafından hiçbir zaman başka bir yere gönderilmez."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Tarama verileriniz bilgisayarınızda kalır: Uzantı yalnızca $1 ile iletişim kurar. Ajanınız, siz istediğinizde sekme başlıklarını ve URL'leri okuyabilir, sekmeleri yeniden düzenleyebilir, gruplandırabilir veya kapatabilir; geçmişinizde, yer işaretlerinizde ve indirmelerinizde arama yapabilir. Firefox'ta web sayfalarını okuyamaz ve bu sayfalarda işlem yapamaz. Sekme başlıkları, URL'ler, geçmiş ve yer işaretleri bu uzantı tarafından hiçbir zaman başka bir yere gönderilmez."
   },
   "analyticsTitle": {
     "message": "Anonim kullanım istatistiklerini paylaşın"

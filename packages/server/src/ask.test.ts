@@ -7,8 +7,10 @@ import {
   ASK_USER_TOOL,
   ASK_WAIT_METHOD,
   MAX_ASK_WAIT_MS,
+  browserLabels,
   PROTOCOL_VERSION,
   type AskAnswer,
+  type Browser,
   type HelloMessage,
 } from '@agent-browser-bridge/protocol';
 import type { BridgeStatus, ExtensionBridge } from './bridge.ts';
@@ -27,7 +29,7 @@ const hello = (browser: string, instanceId: string, name?: string): HelloMessage
   userAgent: 'test',
   browser,
   instanceId,
-  label: browser === 'chrome' ? 'Chrome' : 'Safari',
+  label: browserLabels[browser as Browser],
   ...(name !== undefined && { name }),
 });
 
@@ -106,6 +108,19 @@ describe('browser_ask_user', () => {
     await client.callTool({ name: ASK_USER_TOOL, arguments: { browser: 'safari', instance: 'Work', message: 'Go?' } });
 
     expect(bridge.request.mock.calls.every(([browser, , , , instance]) => browser === 'safari' && instance === 'bbbb2222')).toBe(true);
+  });
+
+  it('asks in Firefox and lists it among the browsers that can show questions', async () => {
+    const { client, bridge } = await connect(fakeExtension(['confirmed']), [hello('chrome', 'aaaa1111'), hello('firefox', 'cccc3333')]);
+
+    const result = await client.callTool({ name: ASK_USER_TOOL, arguments: { browser: 'firefox', message: 'Go?' } });
+
+    expect(result.isError).not.toBe(true);
+    expect(bridge.request.mock.calls.every(([browser, , , , instance]) => browser === 'firefox' && instance === 'cccc3333')).toBe(true);
+    const tool = (await client.listTools()).tools.find((candidate) => candidate.name === ASK_USER_TOOL)!;
+    expect(tool.inputSchema.properties).toMatchObject({
+      browser: { enum: ['chrome', 'safari', 'firefox'], description: expect.stringContaining('Chrome, Safari and Firefox are supported.') },
+    });
   });
 
   it('requires the browser, since tab ids only mean something within one', async () => {

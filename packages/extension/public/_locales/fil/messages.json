@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Hayaang hanapin, buksan, ilipat at isara ng iyong AI agent ang mga tab mo sa Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Hayaang ayusin ng iyong AI agent ang mga tab mo sa Firefox at hanapin ang kailangan mo sa iyong history at mga bookmark."
+  },
   "profileLabel": {
     "message": "Ang profile na ito"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "Sa Safari, kayang buksan, ayusin at isara ng iyong agent ang mga window, at kayang magbukas, mag-navigate, lumipat, mag-pin, mag-mute, mag-duplicate, maglipat at magsara ng mga tab. Available sa Chrome ang mga grupo ng tab, history, bookmark at kontrol sa page. Kung walang lumalabas na pamagat at address ng tab, bigyan ang extension ng access sa website sa Safari sa ilalim ng Settings > Extensions."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Sa Firefox, kayang ayusin ng iyong agent ang mga tab, grupo ng tab at window, buksan ulit ang mga kamakailang isinarang tab, at maghanap sa iyong history, mga bookmark at mga download. Available sa Chrome ang kontrol sa page at ang chat panel."
+  },
   "welcomeAnalyticsHint": {
     "message": "Kung aling mga feature ang ginagamit at ang bersyon ng extension, para makatulong na mapahusay ang extension."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Ayusin ang mga tab ko sa Safari ayon sa site."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Habang nakabukas ang Firefox, sabihin sa iyong agent:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Hanapin ang artikulong binabasa ko kahapon sa Firefox at buksan ulit ito."
+  },
   "welcomePrivacyHeading": {
     "message": "Privacy"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Nananatili sa iyong computer ang data ng pag-browse mo: sa $1 lang nakikipag-ugnayan ang extension. Kayang basahin ng iyong agent ang mga pamagat at URL ng tab, at magbukas, mag-ayos o magsara ng mga window at tab kapag hiniling mo. Hindi ito makakapagbasa o makakakilos sa mga web page sa Safari. Hindi kailanman ipinapadala ng extension na ito saanman ang mga pamagat ng tab at URL."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Nananatili sa iyong computer ang data ng pag-browse mo: sa $1 lang nakikipag-ugnayan ang extension. Kayang basahin ng iyong agent ang mga pamagat at URL ng tab, ayusing muli, ipangkat o isara ang mga tab, at maghanap sa iyong history, mga bookmark at mga download kapag hiniling mo. Hindi ito makakapagbasa o makakakilos sa mga web page sa Firefox. Hindi kailanman ipinapadala ng extension na ito saanman ang mga pamagat ng tab, URL, history at mga bookmark."
   },
   "analyticsTitle": {
     "message": "Ibahagi ang anonymous na istatistika ng paggamit"

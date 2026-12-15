@@ -6,7 +6,7 @@ Tool results, errors returned to the agent, and the prompt the setup page gives 
 
 ## Where the text lives
 
-Each language has one file, `packages/extension/public/_locales/<code>/messages.json`, in Chrome's [message format](https://developer.chrome.com/docs/extensions/reference/api/i18n). The build copies the folder into the package as is. Safari reads the same files.
+Each language has one file, `packages/extension/public/_locales/<code>/messages.json`, in Chrome's [message format](https://developer.chrome.com/docs/extensions/reference/api/i18n). The build copies the folder into the package as is. Safari and Firefox read the same files.
 
 `en/messages.json` is the reference. Its `description` fields tell translators where each message appears; the other files hold only `message`.
 
@@ -66,3 +66,4 @@ Open questions from the translation:
 - Register: `de` uses Sie and `zh_CN` uses 您, while the store screenshot captions in `store/screenshots/locales/` use du and 你. The example prompts on the setup page use the informal form people type to an agent.
 - `bn` and `mr` number the setup steps with their own digits, while the other Indian languages use 1 and 2.
 - Words with no settled Chrome term, chosen from memory: "agent" (`zh_CN` 智能体, `tr` ajan) and "extension" or "tab" in `kn`, `ml` and `ta`. In the Indian languages the example profile name "Work" is rendered as "Office".
+- The Firefox wording on the setup page (`welcomeLedeFirefox`, `welcomeTryIntroFirefox`, `welcomeTryReopenFirefox`, `welcomeFirefoxFootnote`, `welcomePrivacyFirefox`) was translated in one pass. "Chat panel" and "downloads" had no earlier translation to follow in most languages, so each language picked its own term. The example prompt "Find the article I was reading" uses the masculine past tense in `ru`, `uk`, `sk`, `sl`, `sr`, `cs`, `pl` and `hr`. `sw`, `ta`, `te`, `am` and `gu` are the least certain.

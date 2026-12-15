@@ -271,27 +271,44 @@ const hostOf = (url: string) => {
   }
 };
 
-export function chromeAskNotifier(notifications: typeof chrome.notifications, reveal: (askId: string) => void): AskNotifier {
+export type NotificationOptionsAdapter = <T extends object>(options: T) => T;
+
+function quietly(action: () => Promise<unknown>) {
+  try {
+    void action().catch(() => undefined);
+  } catch {
+    return;
+  }
+}
+
+export function chromeAskNotifier(
+  notifications: typeof chrome.notifications,
+  reveal: (askId: string) => void,
+  supported: NotificationOptionsAdapter = (options) => options,
+): AskNotifier {
   notifications.onClicked.addListener((id) => {
     if (!id.startsWith(NOTIFICATION_PREFIX)) return;
     reveal(id.slice(NOTIFICATION_PREFIX.length));
-    void notifications.clear(id).catch(() => undefined);
+    quietly(() => notifications.clear(id));
   });
   return {
     show(askId, from, { title, message, url }) {
-      void notifications
-        .create(`${NOTIFICATION_PREFIX}${askId}`, {
-          type: 'basic',
-          iconUrl: chrome.runtime.getURL(NOTIFICATION_ICON),
-          title: t('askNotificationTitle', from),
-          message: title ?? message,
-          contextMessage: hostOf(url),
-          requireInteraction: true,
-        })
-        .catch(() => undefined);
+      quietly(() =>
+        notifications.create(
+          `${NOTIFICATION_PREFIX}${askId}`,
+          supported({
+            type: 'basic' as const,
+            iconUrl: chrome.runtime.getURL(NOTIFICATION_ICON),
+            title: t('askNotificationTitle', from),
+            message: title ?? message,
+            contextMessage: hostOf(url),
+            requireInteraction: true,
+          }),
+        ),
+      );
     },
     clear(askId) {
-      void notifications.clear(`${NOTIFICATION_PREFIX}${askId}`).catch(() => undefined);
+      quietly(() => notifications.clear(`${NOTIFICATION_PREFIX}${askId}`));
     },
   };
 }

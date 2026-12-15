@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Lăsați agentul AI să găsească, să deschidă, să mute și să închidă filele din Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Lăsați agentul AI să vă organizeze filele din Firefox și să găsească lucruri în istoric și în marcaje."
+  },
   "profileLabel": {
     "message": "Acest profil"
   },
@@ -113,6 +116,9 @@
   "welcomeSafariFootnote": {
     "message": "În Safari, agentul poate deschide, aranja și închide ferestre și poate deschide, naviga, comuta, fixa, duplica, muta și închide file sau le poate dezactiva sunetul. Grupurile de file, istoricul, marcajele și controlul paginilor sunt disponibile în Chrome. Dacă lipsesc titlurile și adresele filelor, acordați extensiei acces la site-uri în Safari, din Configurări > Extensii."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "În Firefox, agentul poate organiza file, grupuri de file și ferestre, poate redeschide filele închise recent și poate căuta în istoric, în marcaje și în descărcări. Controlul paginilor și panoul de chat sunt disponibile în Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Ce funcții se folosesc și versiunea extensiei, pentru a ajuta la îmbunătățirea extensiei."
   },
@@ -155,6 +161,12 @@
   "welcomeTrySortSafari": {
     "message": "Ordonează filele din Safari după site."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Cu Firefox deschis, cereți-i agentului:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Găsește articolul pe care îl citeam ieri în Firefox și deschide-l din nou."
+  },
   "welcomePrivacyHeading": {
     "message": "Confidențialitate"
   },
@@ -163,6 +175,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Datele de navigare rămân pe computerul dvs.: extensia comunică doar cu $1. Agentul poate citi titlurile și adresele URL ale filelor și poate deschide, aranja sau închide ferestre și file atunci când îi cereți. În Safari nu poate citi pagini web și nici nu poate acționa în ele. Această extensie nu trimite niciodată în altă parte titlurile filelor sau adresele URL."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Datele de navigare rămân pe computerul dvs.: extensia comunică doar cu $1. Agentul poate citi titlurile și adresele URL ale filelor, poate rearanja, grupa sau închide file și poate căuta în istoric, în marcaje și în descărcări atunci când îi cereți. În Firefox nu poate citi pagini web și nici nu poate acționa în ele. Această extensie nu trimite niciodată în altă parte titlurile filelor, adresele URL, istoricul sau marcajele."
   },
   "analyticsTitle": {
     "message": "Trimiteți statistici de utilizare anonime"

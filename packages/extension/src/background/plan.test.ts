@@ -56,6 +56,18 @@ describe('undoLastPlan', () => {
 
   it('errors when there is nothing to undo', async () => {
     installFakeChrome([{}]);
-    await expect(undoLastPlan()).rejects.toThrow(/Nothing to undo/);
+    await expect(undoLastPlan()).rejects.toThrow('Nothing to undo: no chrome_plan_apply has run since the browser started.');
+  });
+
+  it('names the tools of the browser it runs in', async () => {
+    installFakeChrome([{}]);
+    const safariName = (method: string) => `safari:${method}`;
+    await expect(undoLastPlan(safariName)).rejects.toThrow('Nothing to undo: no safari:plan.apply has run since the browser started.');
+    await expect(applyPlan(plan({ groups: [{ title: 'A', tabIds: [1] }] }), safariName)).resolves.toMatchObject({
+      undo: 'Call safari:plan.undo to restore the previous layout.',
+    });
+    await expect(applyPlan(plan({ groups: [{ title: 'A', tabIds: [1] }] }))).resolves.toMatchObject({
+      undo: 'Call chrome_plan_undo to restore the previous layout.',
+    });
   });
 });

@@ -35,7 +35,8 @@ describe.skipIf(process.platform === 'darwin')('the extension in another languag
     expect(await page.textContent('#cursor-link')).toBe(german.welcomeAddTo!.message.replace('$1', 'Cursor'));
     expect(await page.textContent('#panel-cursor p')).toBe(german.welcomeOpensToConfirm!.message.replace('$1', 'Cursor'));
     expect(await page.locator('[data-i18n="welcomeServerFootnote"] code [data-pkg]').count()).toBe(1);
-    expect(await page.locator('[data-i18n="welcomeUndoFootnote"] code').textContent()).toBe('chrome_plan_apply');
+    expect(await page.locator('[data-i18n="welcomeUndoFootnote"] code:visible').allTextContents()).toEqual(['chrome_plan_apply']);
+    expect(await page.locator('[data-browser="firefox"]:visible, [data-browser="safari"]:visible').count()).toBe(0);
     expect(errors).toEqual([]);
   });
 

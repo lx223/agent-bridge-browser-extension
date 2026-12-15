@@ -250,6 +250,27 @@ describe('BridgeClient', () => {
     expect(peer.received.slice(1)).toEqual([{ type: 'ping' }, { type: 'ping' }]);
   });
 
+  it('keeps the background awake on every ping while connected, and not after the socket drops', async () => {
+    const port = await listen();
+    const keepAwake = vi.fn();
+    const states: ConnectionState[] = [];
+    const client = new BridgeClient(`ws://127.0.0.1:${port}`, async () => null, (status) => states.push(status.state), { keepAwake });
+    clients.push(client);
+    client.connect();
+    await until(() => peers.length === 1 && peers[0]!.received.length === 1);
+    expect(keepAwake).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(keepAwake).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(keepAwake).toHaveBeenCalledTimes(2);
+
+    await stopServer();
+    await until(() => states.at(-1) === 'disconnected');
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(keepAwake).toHaveBeenCalledTimes(2);
+  });
+
   it('stops pinging and reconnects after the server drops the socket', async () => {
     const { states, peer } = await connected();
     peer.socket.terminate();

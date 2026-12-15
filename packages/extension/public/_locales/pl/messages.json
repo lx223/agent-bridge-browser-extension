@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Pozwól agentowi AI znajdować, otwierać, przenosić i zamykać Twoje karty w Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Pozwól agentowi AI porządkować Twoje karty w przeglądarce Firefox i znajdować potrzebne rzeczy w historii i zakładkach."
+  },
   "profileLabel": {
     "message": "Ten profil"
   },
@@ -116,6 +119,9 @@
   "welcomeSafariFootnote": {
     "message": "W Safari agent może otwierać, rozmieszczać i zamykać okna, a także otwierać, przełączać, przypinać, wyciszać, duplikować, przenosić i zamykać karty oraz otwierać w nich adresy. Grupy kart, historia, zakładki i sterowanie stronami są dostępne w Chrome. Jeśli nie widać tytułów i adresów kart, przyznaj rozszerzeniu dostęp do witryn w Safari w sekcji Ustawienia > Rozszerzenia."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "W przeglądarce Firefox agent może porządkować karty, grupy kart i okna, ponownie otwierać ostatnio zamknięte karty oraz przeszukiwać historię, zakładki i pobrane pliki. Sterowanie stronami i panel czatu są dostępne w Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Które funkcje są używane i wersja rozszerzenia – aby pomóc ulepszać rozszerzenie."
   },
@@ -158,6 +164,12 @@
   "welcomeTrySortSafari": {
     "message": "Uporządkuj moje karty w Safari według witryn."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Przy otwartej przeglądarce Firefox poproś agenta:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Znajdź artykuł, który czytałem wczoraj w przeglądarce Firefox, i otwórz go ponownie."
+  },
   "welcomePrivacyHeading": {
     "message": "Prywatność"
   },
@@ -166,6 +178,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Twoje dane przeglądania pozostają na Twoim komputerze: rozszerzenie komunikuje się tylko z $1. Agent może odczytywać tytuły i adresy URL kart oraz otwierać, rozmieszczać lub zamykać okna i karty, gdy go o to poprosisz. W Safari nie może odczytywać stron internetowych ani wykonywać na nich działań. To rozszerzenie nigdy nie wysyła nigdzie indziej tytułów kart ani adresów URL."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Twoje dane przeglądania pozostają na Twoim komputerze: rozszerzenie komunikuje się tylko z $1. Agent może odczytywać tytuły i adresy URL kart, zmieniać ich kolejność, grupować lub zamykać karty oraz przeszukiwać historię, zakładki i pobrane pliki, gdy go o to poprosisz. W przeglądarce Firefox nie może odczytywać stron internetowych ani wykonywać na nich działań. To rozszerzenie nigdy nie wysyła nigdzie indziej tytułów kart, adresów URL, historii ani zakładek."
   },
   "analyticsTitle": {
     "message": "Wysyłaj anonimowe statystyki użytkowania"

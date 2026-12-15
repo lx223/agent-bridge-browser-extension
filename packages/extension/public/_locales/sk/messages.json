@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Nechajte AI agenta vyhľadávať, otvárať, presúvať a zatvárať vaše karty v Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Nechajte AI agenta usporiadať vaše karty vo Firefoxe a vyhľadávať vo vašej histórii a záložkách."
+  },
   "profileLabel": {
     "message": "Tento profil"
   },
@@ -116,6 +119,9 @@
   "welcomeSafariFootnote": {
     "message": "V Safari môže agent otvárať, usporiadať a zatvárať okná a tiež otvárať, prepínať, pripínať, stlmovať, duplikovať, presúvať a zatvárať karty a otvárať v nich adresy. Skupiny kariet, história, záložky a ovládanie stránok sú k dispozícii v Chrome. Ak chýbajú názvy a adresy kariet, udeľte rozšíreniu prístup k webom v Safari v časti Nastavenia > Rozšírenia."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Vo Firefoxe môže agent usporiadať karty, skupiny kariet a okná, znova otvárať nedávno zatvorené karty a vyhľadávať v histórii, záložkách a stiahnutých súboroch. Ovládanie stránok a panel četu sú k dispozícii v Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Ktoré funkcie sa používajú a verzia rozšírenia – pomáha to zlepšovať rozšírenie."
   },
@@ -158,6 +164,12 @@
   "welcomeTrySortSafari": {
     "message": "Zoraď moje karty v Safari podľa webov."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Majte otvorený Firefox a požiadajte agenta:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Nájdi článok, ktorý som včera čítal vo Firefoxe, a znova ho otvor."
+  },
   "welcomePrivacyHeading": {
     "message": "Ochrana súkromia"
   },
@@ -166,6 +178,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Údaje o prehliadaní zostávajú vo vašom počítači: rozšírenie komunikuje iba s $1. Agent môže čítať názvy a webové adresy kariet a tiež otvárať, usporiadať alebo zatvárať okná a karty, keď ho o to požiadate. V Safari nemôže čítať webové stránky ani v nich vykonávať akcie. Toto rozšírenie nikdy nikam inam neodosiela názvy kariet ani webové adresy."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Údaje o prehliadaní zostávajú vo vašom počítači: rozšírenie komunikuje iba s $1. Agent môže čítať názvy a webové adresy kariet, meniť ich poradie, zoskupovať alebo zatvárať karty a tiež vyhľadávať v histórii, záložkách a stiahnutých súboroch, keď ho o to požiadate. Vo Firefoxe nemôže čítať webové stránky ani v nich vykonávať akcie. Toto rozšírenie nikdy nikam inam neodosiela názvy kariet, webové adresy, históriu ani záložky."
   },
   "analyticsTitle": {
     "message": "Zdieľať anonymné štatistiky používania"

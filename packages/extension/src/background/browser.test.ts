@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { browserLabel, detectBrowser, instanceId, instanceName, normalizeInstanceName, saveInstanceName, storeInstanceId } from './browser.ts';
 
 const CHROME_URL = 'chrome-extension://abcdefghijklmnop/';
+const FIREFOX_URL = 'moz-extension://1b2c3d4e-0000-4000-8000-123456789abc/';
+const FIREFOX_UA = 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0';
 const CHROME_UA = 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 function fakeStorage(initial: Record<string, unknown> = {}) {
@@ -19,8 +21,17 @@ describe('detectBrowser', () => {
     expect(detectBrowser('safari-web-extension://1234-ABCD/')).toBe('safari');
   });
 
+  it('recognises Firefox by its extension URL scheme', () => {
+    expect(detectBrowser(FIREFOX_URL)).toBe('firefox');
+  });
+
   it('treats Chromium browsers as Chrome', () => {
     expect(detectBrowser(CHROME_URL)).toBe('chrome');
+  });
+
+  it('falls back to Chrome for a URL it does not know', () => {
+    expect(detectBrowser('')).toBe('chrome');
+    expect(detectBrowser('https://moz-extension.example/')).toBe('chrome');
   });
 });
 
@@ -30,6 +41,11 @@ describe('browserLabel', () => {
     expect(browserLabel(CHROME_URL, CHROME_UA, false)).toBe('Chrome');
     expect(browserLabel(CHROME_URL, `${CHROME_UA} Edg/131.0.0.0`, false)).toBe('Edge');
     expect(browserLabel(CHROME_URL, CHROME_UA, true)).toBe('Brave');
+    expect(browserLabel(FIREFOX_URL, FIREFOX_UA, false)).toBe('Firefox');
+  });
+
+  it('does not take Firefox for Edge or Brave', () => {
+    expect(browserLabel(FIREFOX_URL, `${FIREFOX_UA} Edg/131.0.0.0`, true)).toBe('Firefox');
   });
 });
 

@@ -86,4 +86,10 @@ describe('connecting an agent to the browser', () => {
     expect(result.isError).toBe(true);
     expect(result.text).toMatch(/not connected in safari/i);
   });
+
+  it('reports Firefox as not connected', async () => {
+    const result = await harness.agent.raw('firefox_tabs_list');
+    expect(result.isError).toBe(true);
+    expect(result.text).toMatch(/not connected in firefox/i);
+  });
 });

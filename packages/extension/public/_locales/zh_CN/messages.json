@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "让 AI 智能体帮您查找、打开、移动和关闭 Safari 标签页。"
   },
+  "welcomeLedeFirefox": {
+    "message": "让 AI 智能体帮您整理 Firefox 标签页，在历史记录和书签中查找内容。"
+  },
   "profileLabel": {
     "message": "此配置文件"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "在 Safari 中，您的智能体可以打开、排列和关闭窗口，还可以打开、跳转、切换、固定、静音、复制、移动和关闭标签页。标签页分组、历史记录、书签和网页操作仅在 Chrome 中可用。如果看不到标签页标题和地址，请在 Safari 的“设置”>“扩展”中允许此扩展访问网站。"
   },
+  "welcomeFirefoxFootnote": {
+    "message": "在 Firefox 中，您的智能体可以整理标签页、标签页分组和窗口，重新打开最近关闭的标签页，还可以搜索历史记录、书签和下载内容。网页操作和聊天面板仅在 Chrome 中可用。"
+  },
   "welcomeAnalyticsHint": {
     "message": "使用了哪些功能以及扩展程序版本，用于帮助改进此扩展程序。"
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "把我的 Safari 标签页按网站排好序。"
   },
+  "welcomeTryIntroFirefox": {
+    "message": "打开 Firefox，然后对您的智能体说："
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "找到我昨天在 Firefox 里读的那篇文章，再把它打开。"
+  },
   "welcomePrivacyHeading": {
     "message": "隐私"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "您的浏览数据会保留在您的电脑上：此扩展程序只与 $1 通信。在您提出要求时，智能体可以读取标签页标题和网址，以及打开、排列或关闭窗口和标签页。在 Safari 中，它无法读取网页内容或在网页中执行操作。此扩展程序绝不会将标签页标题和网址发送到其他任何地方。"
+  },
+  "welcomePrivacyFirefox": {
+    "message": "您的浏览数据会保留在您的电脑上：此扩展程序只与 $1 通信。在您提出要求时，智能体可以读取标签页标题和网址，重新排列、分组或关闭标签页，以及搜索历史记录、书签和下载内容。在 Firefox 中，它无法读取网页内容或在网页中执行操作。此扩展程序绝不会将标签页标题、网址、历史记录和书签发送到其他任何地方。"
   },
   "analyticsTitle": {
     "message": "分享匿名使用统计信息"

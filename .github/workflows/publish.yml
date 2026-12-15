@@ -1,8 +1,8 @@
 name: Publish Release
 
-# Manually triggered. Releases the extension zip to GitHub using the version in
-# packages/extension/package.json, together with the Claude Desktop extension
-# bundle. The MCP server is published to npm by publish-npm.yml.
+# Manually triggered. Releases the extension zip and its Firefox package to
+# GitHub using the version in packages/extension/package.json, together with
+# the Claude Desktop extension bundle. The MCP server is published to npm by publish-npm.yml.
 on:
   workflow_dispatch:
 
@@ -48,11 +48,15 @@ jobs:
       - name: Zip extension
         run: cp LICENSE packages/extension/dist/ && cd packages/extension/dist && zip -r "$GITHUB_WORKSPACE/agent-browser-bridge-${{ steps.version.outputs.extension }}.zip" .
 
+      - name: Zip Firefox extension
+        run: node packages/extension/scripts/build-firefox.mjs && cd packages/extension/dist-firefox && zip -r "$GITHUB_WORKSPACE/agent-browser-bridge-firefox-${{ steps.version.outputs.extension }}.zip" .
+
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.extension }}
           name: Release v${{ steps.version.outputs.extension }}
           files: |
             agent-browser-bridge-${{ steps.version.outputs.extension }}.zip
+            agent-browser-bridge-firefox-${{ steps.version.outputs.extension }}.zip
             agent-browser-bridge.mcpb
           generate_release_notes: true
