@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import WebSocketClient from 'ws';
 import { safariManifest } from '../../../packages/extension/src/safariManifest.ts';
 import { describeSafariSupport } from './apiSupport.ts';
-import { defaultLocaleMessages, getMessage } from './i18n.ts';
+import { defaultLocaleMessages, getMessage } from '../extensionMessages.ts';
 
 export const SAFARI_VERSION = '27.0';
 

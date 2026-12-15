@@ -9,7 +9,7 @@
   "homepage": "https://github.com/lx223/agent-bridge-browser-extension",
   "repository": "https://github.com/lx223/agent-bridge-browser-extension",
   "license": "AGPL-3.0-only",
-  "keywords": ["browser", "chrome", "safari", "tabs", "mcp"],
+  "keywords": ["browser", "chrome", "safari", "firefox", "tabs", "mcp"],
   "network": {
     "hosts": ["registry.npmjs.org"]
   }

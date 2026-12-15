@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Laat je AI-agent je Safari-tabbladen vinden, openen, verplaatsen en sluiten."
   },
+  "welcomeLedeFirefox": {
+    "message": "Laat je AI-agent je Firefox-tabbladen organiseren en dingen terugvinden in je geschiedenis en bookmarks."
+  },
   "profileLabel": {
     "message": "Dit profiel"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "In Safari kan je agent vensters openen, ordenen en sluiten, en tabbladen openen, er pagina's in laden, ertussen wisselen en ze vastzetten, dempen, dupliceren, verplaatsen en sluiten. Tabbladgroepen, geschiedenis, bookmarks en paginabediening zijn beschikbaar in Chrome. Ontbreken de titels en adressen van tabbladen? Geef de extensie dan in Safari toegang tot websites via Instellingen > Extensies."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "In Firefox kan je agent tabbladen, tabbladgroepen en vensters organiseren, onlangs gesloten tabbladen opnieuw openen en je geschiedenis, bookmarks en downloads doorzoeken. Paginabediening en het chatpaneel zijn beschikbaar in Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Welke functies worden gebruikt en de versie van de extensie, om de extensie te helpen verbeteren."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Sorteer mijn Safari-tabbladen op website."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Open Firefox en vraag je agent:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Zoek het artikel dat ik gisteren in Firefox aan het lezen was en open het opnieuw."
+  },
   "welcomePrivacyHeading": {
     "message": "Privacy"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Je browsegegevens blijven op je computer: de extensie communiceert alleen met $1. Je agent kan titels en URL's van tabbladen lezen, en vensters en tabbladen openen, ordenen of sluiten als je daarom vraagt. In Safari kan hij webpagina's niet lezen en er niet mee werken. Deze extensie stuurt titels van tabbladen en URL's nooit ergens anders naartoe."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Je browsegegevens blijven op je computer: de extensie communiceert alleen met $1. Je agent kan titels en URL's van tabbladen lezen, tabbladen herschikken, groeperen of sluiten, en je geschiedenis, bookmarks en downloads doorzoeken als je daarom vraagt. In Firefox kan hij webpagina's niet lezen en er niet mee werken. Deze extensie stuurt titels van tabbladen, URL's, geschiedenis en bookmarks nooit ergens anders naartoe."
   },
   "analyticsTitle": {
     "message": "Anonieme gebruiksstatistieken delen"

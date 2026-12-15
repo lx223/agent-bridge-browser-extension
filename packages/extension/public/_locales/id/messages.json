@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Biarkan agen AI Anda menemukan, membuka, memindahkan, dan menutup tab Safari Anda."
   },
+  "welcomeLedeFirefox": {
+    "message": "Biarkan agen AI Anda mengatur tab Firefox dan menemukan berbagai hal di histori dan bookmark Anda."
+  },
   "profileLabel": {
     "message": "Profil ini"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "Di Safari, agen Anda dapat membuka, mengatur, dan menutup jendela, serta membuka, menavigasi, beralih, menyematkan, membisukan, menduplikasi, memindahkan, dan menutup tab. Grup tab, histori, bookmark, dan kontrol halaman tersedia di Chrome. Jika judul dan alamat tab tidak muncul, beri ekstensi akses situs web di Safari melalui Pengaturan > Ekstensi."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Di Firefox, agen Anda dapat mengatur tab, grup tab, dan jendela, membuka kembali tab yang baru ditutup, serta menelusuri histori, bookmark, dan download Anda. Kontrol halaman dan panel chat tersedia di Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Fitur yang digunakan dan versi ekstensi, untuk membantu meningkatkan ekstensi."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Urutkan tab Safari saya berdasarkan situs."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Saat Firefox terbuka, minta agen Anda:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Cari artikel yang saya baca di Firefox kemarin dan buka lagi."
+  },
   "welcomePrivacyHeading": {
     "message": "Privasi"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Data penjelajahan Anda tetap di komputer Anda: ekstensi hanya berkomunikasi dengan $1. Agen Anda dapat membaca judul dan URL tab, serta membuka, mengatur, atau menutup jendela dan tab jika Anda memintanya. Agen tidak dapat membaca atau bertindak di halaman web di Safari. Judul tab dan URL tidak pernah dikirim ke tempat lain oleh ekstensi ini."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Data penjelajahan Anda tetap di komputer Anda: ekstensi hanya berkomunikasi dengan $1. Agen Anda dapat membaca judul dan URL tab, menata ulang, mengelompokkan, atau menutup tab, serta menelusuri histori, bookmark, dan download Anda jika Anda memintanya. Agen tidak dapat membaca atau bertindak di halaman web di Firefox. Judul tab, URL, histori, dan bookmark tidak pernah dikirim ke tempat lain oleh ekstensi ini."
   },
   "analyticsTitle": {
     "message": "Bagikan statistik penggunaan anonim"

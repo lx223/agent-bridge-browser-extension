@@ -24,12 +24,13 @@ jobs:
       - run: npm run typecheck
       - run: npm run test:coverage
       - run: npm run build
+      - run: node packages/extension/scripts/build-firefox.mjs
       - run: npm run build:site
 
   e2e:
-    name: End-to-end in Chromium
+    name: End-to-end in Chromium and Firefox
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -39,7 +40,7 @@ jobs:
           cache: 'npm'
 
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox
       - run: npm run test:e2e
       - run: npm run test:e2e:mcpb
 

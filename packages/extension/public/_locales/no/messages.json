@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "La AI-agenten din finne, åpne, flytte og lukke Safari-fanene dine."
   },
+  "welcomeLedeFirefox": {
+    "message": "La AI-agenten din organisere Firefox-fanene dine og finne ting i loggen og bokmerkene dine."
+  },
   "profileLabel": {
     "message": "Denne profilen"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "I Safari kan agenten din åpne, ordne og lukke vinduer, og åpne faner, laste inn sider i dem, bytte mellom dem og feste, dempe, duplisere, flytte og lukke dem. Fanegrupper, logg, bokmerker og sidestyring er tilgjengelig i Chrome. Hvis fanetitler og adresser mangler, gir du utvidelsen tilgang til nettsteder i Safari under Innstillinger > Utvidelser."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "I Firefox kan agenten din organisere faner, fanegrupper og vinduer, åpne nylig lukkede faner på nytt og søke i loggen, bokmerkene og nedlastingene dine. Sidestyring og chatpanelet er tilgjengelig i Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Hvilke funksjoner som brukes, og utvidelsesversjon, for å bidra til å forbedre utvidelsen."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Sorter Safari-fanene mine etter nettsted."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Åpne Firefox og spør agenten din:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Finn artikkelen jeg leste i Firefox i går, og åpne den igjen."
+  },
   "welcomePrivacyHeading": {
     "message": "Personvern"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Nettleserdataene dine blir på datamaskinen din: Utvidelsen kommuniserer bare med $1. Agenten din kan lese fanetitler og nettadresser og åpne, ordne eller lukke vinduer og faner når du ber om det. I Safari kan den ikke lese eller handle på nettsider. Denne utvidelsen sender aldri fanetitler eller nettadresser noe annet sted."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Nettleserdataene dine blir på datamaskinen din: Utvidelsen kommuniserer bare med $1. Agenten din kan lese fanetitler og nettadresser, omorganisere, gruppere eller lukke faner og søke i loggen, bokmerkene og nedlastingene dine når du ber om det. I Firefox kan den ikke lese eller handle på nettsider. Denne utvidelsen sender aldri fanetitler, nettadresser, logg eller bokmerker noe annet sted."
   },
   "analyticsTitle": {
     "message": "Del anonym bruksstatistikk"

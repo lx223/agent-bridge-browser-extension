@@ -1,8 +1,8 @@
 # Agent Browser Bridge privacy policy
 
-Last updated: 23 November 2026
+Last updated: 15 December 2026
 
-Agent Browser Bridge connects your browser's tabs, tab groups and web pages to an MCP-compatible agent through a bridge server running on your computer. It runs in Chrome, in other Chromium browsers such as Edge and Brave, and in Safari. Safari offers fewer tools, so less information is used there; see [Safari](#safari).
+Agent Browser Bridge connects your browser's tabs, tab groups and web pages to an MCP-compatible agent through a bridge server running on your computer. It runs in Chrome, in other Chromium browsers such as Edge and Brave, in Safari and in Firefox. Safari and Firefox offer fewer tools, so less information is used there; see [Safari](#safari) and [Firefox](#firefox).
 
 ## Information used
 
@@ -16,7 +16,7 @@ When a connected agent uses page tools, the extension uses Chrome's `debugger` p
 
 The extension uses Chrome session storage to keep the previous tab and group layout for the undo feature. That snapshot contains tab identifiers, positions, group membership, group names and a timestamp. It is replaced by a later applied plan, removed after undo, and cleared when the browser session ends.
 
-When an agent asks you to confirm something with `browser_ask_user`, the extension brings the tab to the front and shows the question in a popover inside that page. In Chrome it uses the `debugger` permission to add the popover, and also shows a desktop notification; in Safari it uses the `scripting` permission. The extension sends back only your answer, the tab's identifier, title and URL. It does not read the page for this. The question is part of the page while it shows, so the website can read its text.
+When an agent asks you to confirm something with `browser_ask_user`, the extension brings the tab to the front and shows the question in a popover inside that page. In Chrome it uses the `debugger` permission to add the popover, and also shows a desktop notification; in Safari and Firefox it uses the `scripting` permission, and Firefox also shows the notification. The extension sends back only your answer, the tab's identifier, title and URL. It does not read the page for this. The question is part of the page while it shows, so the website can read its text.
 
 When an agent uses the chat panel, the extension keeps that conversation in Chrome session storage: the messages the agent and you write, when they were sent, the name of the agent session, and the id and name the agent chose for the conversation. Each message you send also includes the title and URL of the tab you were looking at. Your messages go only to the agent session the conversation belongs to, through the local bridge. Chrome clears the conversations when the browser session ends or the extension updates or reloads, the extension removes a conversation a day after it ended or its agent disconnected, and you can remove a conversation from the panel. Chat messages are not included in usage analytics.
 
@@ -27,6 +27,14 @@ The local bridge also tells the extension which agent sessions are connected, so
 In Safari the extension has window and tab tools only. A connected agent can list, open, focus, resize and close windows, and list, open, navigate, switch to, pin, mute, duplicate, move and close tabs, and ask you to confirm something in a popover in a page. For this the extension can send tab titles and URLs, tab and window identifiers, and tab order and state to the local bridge, together with the extension version and browser user-agent string in the connection handshake. Safari gives the extension a tab's title and URL only for websites you have allowed the extension on.
 
 The history, sessions, bookmarks, Reading List, downloads, most-visited-sites, search, notification, tab-group and page tools do not exist in Safari. The extension does not read page content, browsing history, bookmarks or downloads there, and it keeps no undo snapshot. The list of connected agent sessions, where information goes, and usage analytics work as described in the rest of this policy.
+
+### Firefox
+
+In Firefox the extension has the window, tab, tab-group, tab-plan, history, sessions, bookmarks, downloads, most-visited-sites, search and notification tools, and can ask you to confirm something in a popover in a page. For these it uses the same information as described above for Chrome, and keeps the same undo snapshot in session storage.
+
+The page tools, the Reading List tools, the list of tabs on your other signed-in devices and the chat panel do not exist in Firefox. The extension does not read page content there.
+
+The Firefox extension sends no usage analytics and sets no uninstall survey, so the [Usage analytics](#usage-analytics) section does not apply to it and its setup page has no analytics setting. The list of connected agent sessions and where information goes work as described in the rest of this policy.
 
 ## Where information goes
 
@@ -47,7 +55,7 @@ Events also include the extension version, the MCP server version, and the name 
 
 When analytics is on, uninstalling the extension may open a short optional PostHog survey asking why you left, linked to the same random identifier.
 
-Usage analytics are on by default. You can turn them off at any time with the "Share anonymous usage statistics" checkbox on the setup page (right-click the toolbar icon and choose Options, or click the gear button in the side panel). Builds made from source without a PostHog key send no analytics.
+Usage analytics are on by default. You can turn them off at any time with the "Share anonymous usage statistics" checkbox on the setup page (right-click the toolbar icon and choose Options, or click the gear button in the side panel). Builds made from source without a PostHog key send no analytics, and neither does the Firefox extension.
 
 ## Website
 
@@ -68,7 +76,7 @@ Browser information is used to provide the extension's single purpose: letting y
 
 ## Your choices
 
-You control which agent you connect and its permissions. A connected agent can request browser information, including your browsing history and the tabs on your other signed-in devices; open, change, move, group, unload or close tabs and windows; reopen closed tabs; change your bookmarks and Reading List; start downloads; search with your default search engine; show you notifications; and read pages and act in them as you, including submitting forms. Chrome shows a banner while the extension is attached to a page; cancelling it detaches the extension from that tab. In Safari a connected agent can only list, open, focus, resize and close windows, list, open, navigate, switch to, pin, mute, duplicate, move and close tabs, and ask you to confirm something in a page. Disconnect the agent or stop the local MCP server to stop bridge communication; disable or uninstall the extension to stop its operation. Removing the extension removes its extension storage, including the analytics identifier. Consult your agent provider about deleting information it has received.
+You control which agent you connect and its permissions. A connected agent can request browser information, including your browsing history and the tabs on your other signed-in devices; open, change, move, group, unload or close tabs and windows; reopen closed tabs; change your bookmarks and Reading List; start downloads; search with your default search engine; show you notifications; and read pages and act in them as you, including submitting forms. Chrome shows a banner while the extension is attached to a page; cancelling it detaches the extension from that tab. In Safari a connected agent can only list, open, focus, resize and close windows, list, open, navigate, switch to, pin, mute, duplicate, move and close tabs, and ask you to confirm something in a page. In Firefox a connected agent can do what it can in Chrome except read pages or act in them, use the Reading List, or see tabs on your other devices. Disconnect the agent or stop the local MCP server to stop bridge communication; disable or uninstall the extension to stop its operation. Removing the extension removes its extension storage, including the analytics identifier. Consult your agent provider about deleting information it has received.
 
 ## Changes and contact
 

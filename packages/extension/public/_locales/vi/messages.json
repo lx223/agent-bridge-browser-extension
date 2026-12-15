@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Để tác nhân AI của bạn tìm, mở, di chuyển và đóng thẻ Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Để tác nhân AI của bạn sắp xếp thẻ Firefox và tìm nội dung trong lịch sử và dấu trang."
+  },
   "profileLabel": {
     "message": "Hồ sơ này"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "Trong Safari, tác nhân của bạn có thể mở, sắp xếp và đóng cửa sổ, cũng như mở, điều hướng, chuyển đổi, ghim, tắt tiếng, nhân bản, di chuyển và đóng thẻ. Nhóm thẻ, lịch sử, dấu trang và điều khiển trang có trong Chrome. Nếu thiếu tiêu đề và địa chỉ của thẻ, hãy cấp cho tiện ích quyền truy cập trang web trong Safari tại Cài đặt > Tiện ích mở rộng."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Trong Firefox, tác nhân của bạn có thể sắp xếp thẻ, nhóm thẻ và cửa sổ, mở lại các thẻ vừa đóng gần đây, cũng như tìm kiếm trong lịch sử, dấu trang và tệp tải xuống. Điều khiển trang và bảng trò chuyện có trong Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Tính năng nào được dùng và phiên bản tiện ích, để giúp cải thiện tiện ích."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Sắp xếp các thẻ Safari của tôi theo trang web."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Khi Firefox đang mở, hãy yêu cầu tác nhân:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Tìm bài viết tôi đọc trong Firefox hôm qua và mở lại."
+  },
   "welcomePrivacyHeading": {
     "message": "Quyền riêng tư"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Dữ liệu duyệt web của bạn vẫn ở trên máy tính của bạn: tiện ích chỉ giao tiếp với $1. Tác nhân có thể đọc tiêu đề và URL của thẻ, cũng như mở, sắp xếp hoặc đóng cửa sổ và thẻ khi bạn yêu cầu. Tác nhân không thể đọc hoặc thao tác trên trang web trong Safari. Tiện ích này không bao giờ gửi tiêu đề thẻ hay URL đến bất kỳ nơi nào khác."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Dữ liệu duyệt web của bạn vẫn ở trên máy tính của bạn: tiện ích chỉ giao tiếp với $1. Tác nhân có thể đọc tiêu đề và URL của thẻ, sắp xếp lại, nhóm hoặc đóng thẻ, cũng như tìm kiếm trong lịch sử, dấu trang và tệp tải xuống khi bạn yêu cầu. Tác nhân không thể đọc hoặc thao tác trên trang web trong Firefox. Tiện ích này không bao giờ gửi tiêu đề thẻ, URL, lịch sử hay dấu trang đến bất kỳ nơi nào khác."
   },
   "analyticsTitle": {
     "message": "Chia sẻ số liệu thống kê sử dụng ẩn danh"

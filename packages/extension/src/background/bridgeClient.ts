@@ -18,6 +18,10 @@ export interface ConnectionStatus {
   instanceId?: string;
 }
 
+export interface BridgeClientOptions {
+  keepAwake?: () => void;
+}
+
 const KEEPALIVE_MS = 20_000; // < 30s idle limit for MV3 service workers
 const MAX_BACKOFF_MS = 10_000;
 const RELOAD_ANNOUNCE_WAIT_MS = 500;
@@ -40,6 +44,7 @@ export class BridgeClient {
     private readonly url: string,
     private readonly dispatch: (method: string, params: unknown, agent: AgentInfo | null) => Promise<unknown>,
     private readonly onStatus: (status: ConnectionStatus) => void = () => {},
+    private readonly options: BridgeClientOptions = {},
   ) {
     this._status = { state: 'disconnected', url, since: Date.now(), agents: [] };
   }
@@ -73,7 +78,10 @@ export class BridgeClient {
     ws.onopen = () => {
       this.backoff = 1000;
       void this.sendHello();
-      this.keepalive = setInterval(() => this.send({ type: 'ping' }), KEEPALIVE_MS);
+      this.keepalive = setInterval(() => {
+        this.send({ type: 'ping' });
+        this.options.keepAwake?.();
+      }, KEEPALIVE_MS);
       this.setState('connected');
     };
 

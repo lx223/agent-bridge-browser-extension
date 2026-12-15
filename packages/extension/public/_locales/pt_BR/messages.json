@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Deixe seu agente de IA encontrar, abrir, mover e fechar suas guias do Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Deixe seu agente de IA organizar suas guias do Firefox e encontrar coisas no seu histórico e nos seus favoritos."
+  },
   "profileLabel": {
     "message": "Este perfil"
   },
@@ -113,6 +116,9 @@
   "welcomeSafariFootnote": {
     "message": "No Safari, seu agente pode abrir, organizar e fechar janelas, além de abrir guias, navegar nelas, alternar entre elas, fixá-las, silenciá-las, duplicá-las, movê-las e fechá-las. Grupos de guias, histórico, favoritos e controle de páginas estão disponíveis no Chrome. Se os títulos e endereços das guias não aparecerem, dê à extensão acesso aos sites no Safari, em Ajustes > Extensões."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "No Firefox, seu agente pode organizar guias, grupos de guias e janelas, reabrir guias fechadas recentemente e pesquisar no seu histórico, nos favoritos e nos downloads. O controle de páginas e o painel de chat estão disponíveis no Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Quais recursos são usados e a versão da extensão, para ajudar a melhorar a extensão."
   },
@@ -155,6 +161,12 @@
   "welcomeTrySortSafari": {
     "message": "Ordene minhas guias do Safari por site."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Com o Firefox aberto, peça ao seu agente:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Encontre o artigo que eu estava lendo ontem no Firefox e abra de novo."
+  },
   "welcomePrivacyHeading": {
     "message": "Privacidade"
   },
@@ -163,6 +175,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Seus dados de navegação ficam no seu computador: a extensão só se comunica com $1. Seu agente pode ler os títulos e URLs das guias, além de abrir, organizar ou fechar janelas e guias quando você pedir. No Safari, ele não pode ler nem agir em páginas da web. Esta extensão nunca envia títulos de guias ou URLs para nenhum outro lugar."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Seus dados de navegação ficam no seu computador: a extensão só se comunica com $1. Seu agente pode ler os títulos e URLs das guias, reorganizar, agrupar ou fechar guias, além de pesquisar no seu histórico, nos favoritos e nos downloads quando você pedir. No Firefox, ele não pode ler nem agir em páginas da web. Esta extensão nunca envia títulos de guias, URLs, histórico ou favoritos para nenhum outro lugar."
   },
   "analyticsTitle": {
     "message": "Compartilhar estatísticas de uso anônimas"

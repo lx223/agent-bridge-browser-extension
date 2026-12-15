@@ -6,7 +6,7 @@ There are four layers. Presubmit runs all of them on every pull request.
 | --- | --- | --- |
 | Unit and contract | `npm test` | Logic in each package, in Node, with fakes for `chrome.*` |
 | Coverage gate | `npm run test:coverage` | The same tests, failing if coverage drops below the thresholds |
-| End-to-end | `npm run test:e2e` | The built extension and the built MCP server working together in real Chromium, and in a [simulated Safari](#safari) |
+| End-to-end | `npm run test:e2e` | The built extension and the built MCP server working together in real Chromium, in real [Firefox](#firefox), and in a [simulated Safari](#safari) |
 | Safari app build | `npm run test:safari-app -w agent-browser-bridge-extension` | Apple's converter accepts the built extension and Xcode builds the Safari app. macOS only |
 
 ## Unit and contract tests
@@ -34,12 +34,12 @@ Files that only wire things to the browser are excluded from the unit coverage n
 2. launches headless Chromium with the test copy loaded as an unpacked extension,
 3. waits for the extension to connect, then drives it only through MCP tool calls against pages served from `e2e/support/fixtures/`.
 
-The tests are grouped by what a user does with the bridge, one folder each. `e2e/support/` holds the shared harness, fixtures and Safari simulation and has no tests.
+The tests are grouped by what a user does with the bridge, one folder each, with one folder each for the other browsers. `e2e/support/` holds the shared harness, fixtures, the Firefox harness and the Safari simulation and has no tests.
 
 | Folder | File | What it covers |
 | --- | --- | --- |
 | `connection/` | `extension.test.ts` | The built manifest and its files, the welcome page, and reconnecting to a new server session. |
-| | `status.test.ts` | The status tool, the full tool list, addressing the browser by instance id, identifying and naming a profile, and Safari reported as not connected. |
+| | `status.test.ts` | The status tool, the full tool list for every browser, addressing the browser by instance id, identifying and naming a profile, and Safari and Firefox reported as not connected. |
 | | `profiles.test.ts` | Two Chrome profiles connected at once: separate instance ids, asking which one to use, routing calls and staying on the chosen one, addressing a profile by name, and dropping a profile whose browser closes. |
 | | `sessions.test.ts` | Several agent sessions sharing one browser: a second session relaying through the first, and the others carrying on when the session hosting the bridge ends. |
 | `tabs/` | `tabs.test.ts` | Listing and filtering tabs, grouping, moving, updating, duplicating, closing, waiting for a tab, creating, updating and closing windows, tab plans with undo, and error reporting. |
@@ -54,6 +54,7 @@ The tests are grouped by what a user does with the bridge, one folder each. `e2e
 | `localisation/` | `localisation.test.ts` | The setup page in German and in Arabic: translated text, code and links kept inside translated sentences, and the right-to-left layout. |
 | `resilience/` | `serverRestart.test.ts` | Killing the MCP server process mid-session: the launcher starts a new one, the agent's next call still reaches the browser, and a tool call the crash cut off is reported as possibly not finished. It needs the launcher, so it does not run against the Claude Desktop bundle. |
 | `safari/` | `safari.test.ts` | The built extension in a simulated Safari instead of Chromium. See [Safari](#safari). |
+| `firefox/` | four files | The Firefox package in real Firefox. See [Firefox](#firefox). |
 
 Some behaviour is covered only by unit tests, because the end-to-end harness cannot produce it:
 
@@ -69,7 +70,7 @@ Release builds connect to port 17373, the server's default. The extension reads 
 
 `createTestBridge()` in `e2e/support/harness.ts` picks a free port other than 17373. It copies `packages/extension/dist` to a temporary folder and rebuilds only `background.js` into it with `VITE_BRIDGE_PORT` set to that port, using `packages/extension/vite.background.config.ts`, then checks that the rebuilt script contains the new port and not 17373.
 
-`e2e/support/globalSetup.ts` does this once per Vitest run, passes the port and folder to the test files in `E2E_BRIDGE_PORT` and `E2E_EXTENSION_DIR`, and deletes the folder when the run ends. Outside Vitest, as in `npm run store:assets`, `testBridge()` makes its own copy and deletes it when the process exits. `startAgent` starts every server with `AGENT_BROWSER_BRIDGE_PORT` set to that port, and Chromium, the simulated Safari and the Safari setup page all load the test copy.
+`e2e/support/globalSetup.ts` does this once per Vitest run, passes the port and folder to the test files in `E2E_BRIDGE_PORT` and `E2E_EXTENSION_DIR`, and deletes the folder when the run ends. Outside Vitest, as in `npm run store:assets`, `testBridge()` makes its own copy and deletes it when the process exits. `startAgent` starts every server with `AGENT_BROWSER_BRIDGE_PORT` set to that port, and Chromium, Firefox, the simulated Safari and the setup pages opened for Safari and Firefox all load the test copy.
 
 This keeps the tests away from a real agent session on the same machine in both directions. A real browser extension connects only to 17373, so it never reaches a test server, and the test extension connects only to its own port, so it never reaches the real server. The suite therefore runs while an agent session holds 17373, and so do `npm run test:e2e:mcpb` and `npm run store:assets`.
 
@@ -102,9 +103,56 @@ A hidden element gets the same hint as a removed one. It is absent from a new sn
 
 - A running agent session does not need to be closed. The files run one at a time and share the run's port and test copy of the extension.
 - The test browser cannot resolve any host other than `127.0.0.1`, so nothing leaves the machine, including analytics if your local build has a key.
-- Locally you need Playwright's Chromium once: `npx playwright install chromium`.
+- Locally you need Playwright's Chromium and Firefox once: `npx playwright install chromium firefox`. Without Firefox, the files under `e2e/firefox/` fail with Playwright's message saying so.
+- To leave Firefox out of a run: `npx vitest run --config vitest.e2e.config.ts --exclude 'e2e/firefox/**'`.
 - To run against an existing build without rebuilding: `npx vitest run --config vitest.e2e.config.ts`.
-- To watch the browser, change `headless` to `false` in `e2e/support/harness.ts`.
+- To watch the browser, change `headless` to `false` in `e2e/support/harness.ts`, or in `e2e/support/firefox/launch.ts` for Firefox.
+
+## Firefox
+
+`e2e/firefox/` runs as part of `npm run test:e2e` against a real, headless Firefox from Playwright. [firefox.md](firefox.md) describes what the extension does differently there.
+
+### How the extension gets into Firefox
+
+Playwright cannot load an extension into Firefox, and Firefox has no command-line flag for it. `e2e/support/firefox/` does it the way Mozilla's `web-ext run` does:
+
+1. `harness.ts` turns the run's test copy of the extension into a Firefox package with `packageForFirefox` (`packages/extension/src/firefoxPackage.ts`), the same function `npm run build:firefox` uses. So the tests load what a release would ship, apart from the bridge port.
+2. `launch.ts` starts Firefox with its remote debugging server on a free port, and with preferences that allow an unsigned add-on and give the extension a known `moz-extension://` address.
+3. `remoteDebugging.ts` connects to that port, speaks Firefox's remote debugging protocol and sends `installTemporaryAddon` with the package folder. This is what **Load Temporary Add-on** in `about:debugging` does.
+4. The harness waits for the extension to connect to the MCP server, then the tests call the `firefox_*` tools through MCP.
+
+Firefox reaches only `127.0.0.1`: every other address goes to a proxy port where nothing listens. Downloads go to a folder inside the temporary profile.
+
+### What the tests cover
+
+| File | What it covers |
+| --- | --- |
+| `connection.test.ts` | Connecting as Firefox, the setup page opening on install, the Firefox tool list with no tool Firefox lacks, tool descriptions and parameters in Firefox terms, addressing and naming the instance, Chrome and Safari reported as not connected, the setup page with the Firefox wording, staying connected through 42 idle seconds, reconnecting to a new agent session, and the remote debugging client's packet framing. |
+| `tabs.test.ts` | Listing and filtering tabs, including by URLs that name a port, grouping, the refusal to group a pinned tab, moving, updating, duplicating, closing, tab plans with undo, navigating, back and forward and the error at either end of the history, waiting for a tab, discarding with the reason for each tab left loaded, windows, and Firefox's own error messages. |
+| `browserData.test.ts` | History search and visits, recently closed tabs timed in milliseconds, restoring by session id and without one, the message when there is nothing to restore, bookmarks under Firefox's folder ids, downloads landing in the download folder, the refused `prompt` conflict action, most visited sites, search and notifications. |
+| `ask.test.ts` | Asking the user in a page: the popover appearing inside the viewport, confirming and cancelling, asking in the active tab, bringing the tab to the front, `navigated`, a page script that can neither see the answer nor click for the user, the timeout, one question per tab, and the failure on an extension page. |
+
+### What they cannot do
+
+- **Open extension pages.** Playwright does not see `moz-extension://` pages. The setup page test serves the built page over HTTP to a second Firefox and gives it a stand-in for the extension API, as the Safari test does with Chromium (`e2e/support/servedSetupPage.ts`). It proves Firefox renders the page and picks the Firefox wording, not that the real page talks to the real background script. The tests do check that the real page opened, by its tab's title and address.
+- **Click the toolbar button**, for the same reason.
+- **Read or click inside the question popover.** It is a closed shadow root, and Firefox has no equivalent of the DevTools protocol calls the Chromium test uses to reach inside. The tests answer with the keyboard instead: Tab until focus enters the popover, then Enter, which Firefox reports as a trusted click (`e2e/support/firefox/askPopover.ts`). The popover's text is checked in Chromium only.
+- **See a desktop notification.** Headless Firefox drops it at once, so the test only checks that creating one succeeds without the options Firefox rejects.
+- **Tell the keep-awake call from the reconnect alarm.** The idle test passes with either one alone, because the alarm fires every 30 seconds and usually resets Firefox's 30 second idle timer in time. It checks the outcome, that the connection never drops while idle. `bridgeClient.test.ts` and `traits.test.ts` check the keep-awake call itself.
+
+The [manual check](firefox.md#checking-by-hand) covers these before a release.
+
+### Unit tests
+
+| File | What it covers |
+| --- | --- |
+| `packages/protocol/src/browsers.test.ts` | Which tools each browser has, Firefox's parameters and descriptions, and a contract for every tool of every browser: its description names only that browser's tools. |
+| `packages/extension/src/firefoxManifest.test.ts` | The Firefox manifest, with every permission and key checked against MDN's compatibility data for the minimum Firefox version. |
+| `packages/extension/src/firefoxPackage.test.ts` | Packaging a build: files copied, only the manifest rewritten, a stale package replaced, and the Chrome build never overwritten. |
+| `packages/extension/src/background/firefox/*.test.ts` | Each Firefox override against a fake `chrome`, the port handling for match patterns, and back and forward at the ends of history. |
+| `packages/extension/src/background/traits.test.ts` | The per-browser switches: keep-awake, analytics and notification options. |
+| `packages/extension/src/background/handlers.test.ts` | A tool the browser lacks is refused before any handler runs, and Firefox overrides exist only for tools Firefox has. |
+| `packages/server/src/bridge.test.ts`, `mcp.test.ts`, `ask.test.ts`, `chat.test.ts`, `outdated.test.ts` | The server accepting the `moz-extension://` origin and no look-alike, listing and routing `firefox_*` tools, and its messages when Firefox is or is not connected. |
 
 ## Safari
 
@@ -123,7 +171,7 @@ Safari only loads an extension from a signed app, or from an unsigned one after 
 
 The tests then call the `safari_*` tools through MCP and compare the results with the simulated browser's own state. They cover connecting as Safari, the setup page opening on install and from the toolbar button, the toolbar icon and title, every Safari tool, naming the Safari instance, and reconnecting to a new agent session.
 
-One test opens the built setup page the way Safari would (`e2e/support/safari/setupPage.ts`). Chromium renders it, but the page gets a `safari-web-extension://` extension URL and its messages go to the simulated Safari's background script. The test checks that the page shows the Safari wording and the connection, and none of the Chrome wording. The setup page marks wording for one browser with `data-browser="chrome"` or `data-browser="safari"`, and `packages/extension/src/settings/browserContent.ts` hides the other.
+One test opens the built setup page the way Safari would (`e2e/support/safari/setupPage.ts`). Chromium renders it, but the page gets a `safari-web-extension://` extension URL and its messages go to the simulated Safari's background script. The test checks that the page shows the Safari wording and the connection, and none of the Chrome wording. The setup page marks wording for one browser with `data-browser="chrome"`, `data-browser="safari"` or `data-browser="firefox"`, and `packages/extension/src/settings/browserContent.ts` hides the others. `browserContent.test.ts` checks that every browser has wording in each of those places.
 
 This catches code that Safari cannot run. If the background script reaches for an API the simulation does not have, the test fails and says which one and what MDN knows about it:
 

@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Lassen Sie Ihren KI-Agenten Ihre Safari-Tabs finden, öffnen, verschieben und schließen."
   },
+  "welcomeLedeFirefox": {
+    "message": "Lassen Sie Ihren KI-Agenten Ihre Firefox-Tabs organisieren und in Ihrem Verlauf und Ihren Lesezeichen finden, was Sie suchen."
+  },
   "profileLabel": {
     "message": "Dieses Profil"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "In Safari kann Ihr Agent Fenster öffnen, anordnen und schließen sowie Tabs öffnen, darin Seiten aufrufen, zwischen ihnen wechseln, sie anpinnen, stummschalten, duplizieren, verschieben und schließen. Tabgruppen, Verlauf, Lesezeichen und die Steuerung von Webseiten sind in Chrome verfügbar. Wenn Tab-Titel und Adressen fehlen, erlauben Sie der Erweiterung in Safari unter „Einstellungen > Erweiterungen“ den Zugriff auf Websites."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "In Firefox kann Ihr Agent Tabs, Tabgruppen und Fenster organisieren, kürzlich geschlossene Tabs wieder öffnen sowie Ihren Verlauf, Ihre Lesezeichen und Ihre Downloads durchsuchen. Die Steuerung von Webseiten und das Chat-Panel sind in Chrome verfügbar."
+  },
   "welcomeAnalyticsHint": {
     "message": "Welche Funktionen genutzt werden und die Version der Erweiterung, um die Erweiterung zu verbessern."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Sortiere meine Safari-Tabs nach Website."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Öffnen Sie Firefox und fragen Sie Ihren Agenten:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Finde den Artikel, den ich gestern in Firefox gelesen habe, und öffne ihn wieder."
+  },
   "welcomePrivacyHeading": {
     "message": "Datenschutz"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Ihre Browserdaten bleiben auf Ihrem Computer: Die Erweiterung kommuniziert nur mit $1. Ihr Agent kann Tab-Titel und URLs lesen sowie Fenster und Tabs öffnen, anordnen oder schließen, wenn Sie ihn darum bitten. In Safari kann er keine Webseiten lesen oder darin handeln. Tab-Titel und URLs werden von dieser Erweiterung nie an andere Stellen gesendet."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Ihre Browserdaten bleiben auf Ihrem Computer: Die Erweiterung kommuniziert nur mit $1. Ihr Agent kann Tab-Titel und URLs lesen, Tabs neu anordnen, gruppieren oder schließen sowie Ihren Verlauf, Ihre Lesezeichen und Ihre Downloads durchsuchen, wenn Sie ihn darum bitten. In Firefox kann er keine Webseiten lesen oder darin handeln. Tab-Titel, URLs, Verlauf und Lesezeichen werden von dieser Erweiterung nie an andere Stellen gesendet."
   },
   "analyticsTitle": {
     "message": "Anonyme Nutzungsstatistiken senden"

@@ -71,9 +71,9 @@ export interface Agent {
   close(): Promise<void>;
 }
 
-const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
+export const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
-function freePort(): Promise<number> {
+export function freePort(): Promise<number> {
   return new Promise((done, fail) => {
     const server = createNetServer();
     server.once('error', fail);
@@ -198,7 +198,7 @@ export async function startAgent(name = 'e2e', version = '0.0.0'): Promise<Agent
   return { client, raw, call, text, waitUntilConnected, serverPid: () => transport.pid, close: () => client.close() };
 }
 
-function serveFixtures(): Promise<Server> {
+export function serveFixtures(): Promise<Server> {
   const server = createServer((request, response) => {
     const name = new URL(request.url ?? '/', 'http://localhost').pathname.replace(/^\/+/, '');
     const path = join(FIXTURES, name);
@@ -235,7 +235,7 @@ export interface HarnessOptions {
   agentVersion?: string;
 }
 
-const removeProfile = (profile: string) => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+export const removeProfile = (profile: string) => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 
 async function launchProfile(extensionDir: string, options: HarnessOptions): Promise<BrowserProfile> {
   const profile = mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-'));

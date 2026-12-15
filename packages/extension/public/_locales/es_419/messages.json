@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Deja que tu agente de IA busque, abra, mueva y cierre tus pestañas de Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Deja que tu agente de IA organice tus pestañas de Firefox y encuentre cosas en tu historial y tus favoritos."
+  },
   "profileLabel": {
     "message": "Este perfil"
   },
@@ -113,6 +116,9 @@
   "welcomeSafariFootnote": {
     "message": "En Safari, tu agente puede abrir, organizar y cerrar ventanas, y abrir pestañas, navegar en ellas, cambiar entre ellas, fijarlas, silenciarlas, duplicarlas, moverlas y cerrarlas. Los grupos de pestañas, el historial, los favoritos y el control de páginas están disponibles en Chrome. Si faltan los títulos y las direcciones de las pestañas, dale a la extensión acceso a sitios web en Safari, en Configuración > Extensiones."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "En Firefox, tu agente puede organizar pestañas, grupos de pestañas y ventanas, volver a abrir pestañas cerradas recientemente y buscar en tu historial, tus favoritos y tus descargas. El control de páginas y el panel de chat están disponibles en Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Qué funciones se usan y la versión de la extensión, para ayudar a mejorar la extensión."
   },
@@ -155,6 +161,12 @@
   "welcomeTrySortSafari": {
     "message": "Ordena mis pestañas de Safari por sitio web."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Con Firefox abierto, pídele a tu agente:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Busca el artículo que estaba leyendo ayer en Firefox y vuelve a abrirlo."
+  },
   "welcomePrivacyHeading": {
     "message": "Privacidad"
   },
@@ -163,6 +175,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Tus datos de navegación se quedan en tu computadora: la extensión solo se comunica con $1. Tu agente puede leer los títulos y las URL de las pestañas, y abrir, organizar o cerrar ventanas y pestañas cuando se lo pidas. En Safari no puede leer páginas web ni actuar en ellas. Esta extensión nunca envía a ningún otro lugar los títulos ni las URL de las pestañas."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Tus datos de navegación se quedan en tu computadora: la extensión solo se comunica con $1. Tu agente puede leer los títulos y las URL de las pestañas, reorganizar, agrupar o cerrar pestañas, y buscar en tu historial, tus favoritos y tus descargas cuando se lo pidas. En Firefox no puede leer páginas web ni actuar en ellas. Esta extensión nunca envía a ningún otro lugar los títulos de las pestañas, las URL, el historial ni los favoritos."
   },
   "analyticsTitle": {
     "message": "Compartir estadísticas de uso anónimas"

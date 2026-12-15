@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Bízza MI-ügynökére Safari-lapjai megkeresését, megnyitását, áthelyezését és bezárását."
   },
+  "welcomeLedeFirefox": {
+    "message": "Bízza MI-ügynökére Firefox-lapjai rendszerezését, valamint a keresést az előzményei és a könyvjelzői között."
+  },
   "profileLabel": {
     "message": "Ez a profil"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "A Safariban az ügynök ablakokat nyithat meg, rendezhet el és zárhat be, valamint lapokat nyithat meg, navigálhat bennük, válthat közöttük, rögzítheti, némíthatja, duplikálhatja, áthelyezheti és bezárhatja őket. A lapcsoportok, az előzmények, a könyvjelzők és az oldalvezérlés a Chrome-ban érhetők el. Ha hiányoznak a lapok címei és webcímei, adjon webhely-hozzáférést a bővítménynek a Safari Beállítások > Bővítmények részében."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "A Firefoxban az ügynök rendszerezheti a lapokat, a lapcsoportokat és az ablakokat, újra megnyithatja a nemrég bezárt lapokat, valamint kereshet az előzmények, a könyvjelzők és a letöltések között. Az oldalvezérlés és a csevegőpanel a Chrome-ban érhető el."
+  },
   "welcomeAnalyticsHint": {
     "message": "Mely funkciókat használják, és a bővítmény verziója, a bővítmény fejlesztéséhez."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Rendezd webhely szerint a Safari-lapjaimat."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Amikor a Firefox meg van nyitva, írja ezt az ügynökének:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Keresd meg azt a cikket, amelyet tegnap olvastam a Firefoxban, és nyisd meg újra."
+  },
   "welcomePrivacyHeading": {
     "message": "Adatvédelem"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Böngészési adatai a számítógépén maradnak: a bővítmény csak a következő címmel kommunikál: $1. Az ügynök olvashatja a lapok címét és URL-jét, valamint kérésére ablakokat és lapokat nyithat meg, rendezhet el vagy zárhat be. A Safariban nem tudja olvasni a weboldalakat, és nem végezhet rajtuk műveleteket. Ez a bővítmény soha nem küldi el máshová a lapcímeket vagy URL-eket."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Böngészési adatai a számítógépén maradnak: a bővítmény csak a következő címmel kommunikál: $1. Az ügynök olvashatja a lapok címét és URL-jét, átrendezheti, csoportosíthatja vagy bezárhatja a lapokat, valamint kérésére kereshet az előzmények, a könyvjelzők és a letöltések között. A Firefoxban nem tudja olvasni a weboldalakat, és nem végezhet rajtuk műveleteket. Ez a bővítmény soha nem küldi el máshová a lapcímeket, URL-eket, előzményeket vagy könyvjelzőket."
   },
   "analyticsTitle": {
     "message": "Névtelen használati statisztikák megosztása"

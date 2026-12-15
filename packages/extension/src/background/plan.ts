@@ -1,7 +1,9 @@
-import type { GroupColor, ParamsOf } from '@agent-browser-bridge/protocol';
+import { browserToolName, type GroupColor, type Method, type ParamsOf } from '@agent-browser-bridge/protocol';
 import { toChromeColor } from './color.ts';
 
 type PlanParams = ParamsOf<'plan.apply'>;
+export type ToolNamer = (method: Method) => string;
+const chromeToolName: ToolNamer = (method) => browserToolName('chrome', method);
 const NO_GROUP = -1;
 export const PLAN_SNAPSHOT_KEY = 'lastPlanSnapshot';
 
@@ -64,7 +66,7 @@ async function resolvePlan(plan: PlanParams) {
   return { actions, warnings };
 }
 
-export async function applyPlan(plan: PlanParams) {
+export async function applyPlan(plan: PlanParams, toolName: ToolNamer = chromeToolName) {
   const { actions, warnings } = await resolvePlan(plan);
   if (plan.dryRun) return { dryRun: true, actions, warnings };
 
@@ -89,12 +91,12 @@ export async function applyPlan(plan: PlanParams) {
     });
     groups.push({ title: spec.title, groupId, tabCount: tabIds.length });
   }
-  return { applied: true, groups, warnings, undo: 'Call chrome_plan_undo to restore the previous layout.' };
+  return { applied: true, groups, warnings, undo: `Call ${toolName('plan.undo')} to restore the previous layout.` };
 }
 
-export async function undoLastPlan() {
+export async function undoLastPlan(toolName: ToolNamer = chromeToolName) {
   const stored = (await chrome.storage.session.get(PLAN_SNAPSHOT_KEY))[PLAN_SNAPSHOT_KEY] as Snapshot | undefined;
-  if (!stored) throw new Error('Nothing to undo: no chrome_plan_apply has run since the browser started.');
+  if (!stored) throw new Error(`Nothing to undo: no ${toolName('plan.apply')} has run since the browser started.`);
 
   const current = await chrome.tabs.query({});
   const currentIds = new Set(current.map((t) => t.id));

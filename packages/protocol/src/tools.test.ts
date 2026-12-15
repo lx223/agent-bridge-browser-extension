@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { browserApis, browsers, browserTool, browserToolName, methods, STATUS_TOOL, toolDefinitions } from './index.ts';
+import { browserToolName, methods, toolDefinitions } from './index.ts';
 
 describe('toolDefinitions', () => {
   it('names each tool after its browser API method', () => {
@@ -69,38 +69,5 @@ describe('page tool params', () => {
   it('accepts only Domain.method names for raw CDP', () => {
     expect(() => toolDefinitions['cdp.send'].params.parse({ tabId: 1, method: 'eval' })).toThrow();
     expect(toolDefinitions['cdp.send'].params.parse({ tabId: 1, method: 'Network.getCookies' }).params).toEqual({});
-  });
-});
-
-describe('browser namespaces', () => {
-  it('prefixes every tool with its browser', () => {
-    expect(browserToolName('chrome', 'tabs.list')).toBe('chrome_tabs_list');
-    expect(browserToolName('safari', 'tabs.list')).toBe('safari_tabs_list');
-    expect(browserToolName('chrome', 'cdp.send')).toBe('chrome_cdp_send');
-  });
-
-  it('keeps tool names unique across browsers', () => {
-    const names = [STATUS_TOOL, ...browsers.flatMap((browser) => browserApis[browser].map((method) => browserToolName(browser, method)))];
-    expect(new Set(names).size).toBe(names.length);
-  });
-
-  it('gives Chrome every tool and Safari neither tab groups, history, sessions nor page control', () => {
-    expect(browserApis.chrome).toEqual(methods);
-    for (const method of browserApis.safari) {
-      expect(method).not.toMatch(/^(page|cdp|plan|tabGroups|history|sessions|readingList|bookmarks|downloads|topSites|search|notifications)\./);
-      expect(['tabs.group', 'tabs.ungroup']).not.toContain(method);
-    }
-  });
-
-  it('gives Chrome the shared definitions and leaves out params Safari does not support', () => {
-    expect(browserTool('chrome', 'tabs.update')).toEqual({
-      description: toolDefinitions['tabs.update'].description,
-      params: toolDefinitions['tabs.update'].params.shape,
-    });
-    expect(Object.keys(browserTool('safari', 'tabs.update').params)).toEqual(['tabId', 'active', 'pinned', 'muted']);
-    expect(Object.keys(browserTool('safari', 'windows.update').params)).toEqual(['windowId', 'focused', 'state', 'left', 'top', 'width', 'height']);
-    expect(Object.keys(browserTool('safari', 'tabs.list').params)).not.toContain('groupId');
-    expect(Object.keys(browserTool('safari', 'tabs.list').params)).not.toContain('discarded');
-    expect(browserTool('safari', 'tabs.duplicate')).toEqual(browserTool('chrome', 'tabs.duplicate'));
   });
 });

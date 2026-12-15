@@ -515,67 +515,6 @@ export type Method = keyof typeof toolDefinitions;
 export type ParamsOf<M extends Method> = z.output<(typeof toolDefinitions)[M]['params']>;
 export const methods = Object.keys(toolDefinitions) as Method[];
 
-export const browserApis = {
-  chrome: methods,
-  safari: [
-    'windows.list',
-    'windows.create',
-    'windows.update',
-    'windows.remove',
-    'tabs.list',
-    'tabs.move',
-    'tabs.close',
-    'tabs.update',
-    'tabs.duplicate',
-    'tabs.create',
-    'tabs.navigate',
-    'tabs.waitFor',
-  ],
-} as const satisfies Record<string, readonly Method[]>;
-
-export type Browser = keyof typeof browserApis;
-export const browsers = Object.keys(browserApis) as Browser[];
-export const browserLabels: Record<Browser, string> = { chrome: 'Chrome', safari: 'Safari' };
-
-interface BrowserVariant {
-  description: string;
-  unsupportedParams?: readonly string[];
-}
-
-const browserVariants: { [B in Browser]?: { [M in (typeof browserApis)[B][number]]?: BrowserVariant } } = {
-  safari: {
-    'windows.update': {
-      description: 'Focus a window, change its state (normal, minimized, maximized, fullscreen), or move and resize it.',
-      unsupportedParams: ['drawAttention'],
-    },
-    'windows.remove': {
-      description: 'Close a window and every tab in it. Safari tools cannot reopen it; confirm with the user first.',
-    },
-    'tabs.list': {
-      description:
-        'List open tabs (id, windowId, index, title, url, pinned, active, audible, muted). Every filter is optional and they combine. title and url accept * wildcards; url takes match patterns such as "*://*.example.com/*". Safari reports a title and url only for websites the extension has access to.',
-      unsupportedParams: ['groupId', 'discarded'],
-    },
-    'tabs.update': {
-      description:
-        'Switch to a tab (active), pin or unpin it, or mute or unmute it. Activating a tab does not focus its window; use safari_windows_update for that. Use safari_tabs_navigate to load a URL.',
-      unsupportedParams: ['autoDiscardable'],
-    },
-    'tabs.waitFor': {
-      description:
-        "Wait until a tab's url or title matches, for example until the user has signed in and the page moves on. Pass url, title or both; each matches the whole value, ignores case and accepts * wildcards, such as \"https://example.com/account*\". Returns the tab as soon as it matches, at once if it already does. Fails when the tab closes or timeoutMs passes (default 2 minutes, at most 10). Safari reports a title and url only for websites the extension has access to, so a tab on any other website never matches.",
-    },
-  },
-};
-
-export function browserTool(browser: Browser, method: Method) {
-  const def = toolDefinitions[method];
-  const variant = (browserVariants[browser] as Partial<Record<Method, BrowserVariant>> | undefined)?.[method];
-  const unsupported = new Set(variant?.unsupportedParams ?? []);
-  const params: Record<string, z.ZodType> = Object.fromEntries(Object.entries(def.params.shape).filter(([name]) => !unsupported.has(name)));
-  return { description: variant?.description ?? def.description, params };
-}
-
 export const STATUS_TOOL = 'browser_status';
 export const IDENTIFY_INSTANCES_TOOL = 'browser_identify_instances';
 export const NAME_INSTANCE_TOOL = 'browser_name_instance';
@@ -585,5 +524,3 @@ export const MAX_INSTANCE_NAME_LENGTH = 40;
 export const SET_INSTANCE_NAME_METHOD = 'instance.setName';
 export const setInstanceNameParams = z.object({ name: z.string().max(MAX_INSTANCE_NAME_LENGTH) });
 export type SetInstanceNameParams = z.infer<typeof setInstanceNameParams>;
-const snakeCase = (method: string) => method.replace('.', '_').replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
-export const browserToolName = (browser: Browser, method: Method) => `${browser}_${snakeCase(method)}`;

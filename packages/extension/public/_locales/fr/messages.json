@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Laissez votre agent IA trouver, ouvrir, déplacer et fermer vos onglets Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Laissez votre agent IA organiser vos onglets Firefox et retrouver des éléments dans votre historique et vos favoris."
+  },
   "profileLabel": {
     "message": "Ce profil"
   },
@@ -113,6 +116,9 @@
   "welcomeSafariFootnote": {
     "message": "Dans Safari, votre agent peut ouvrir, organiser et fermer des fenêtres. Il peut aussi ouvrir des onglets, y charger des pages, passer de l'un à l'autre, les épingler, couper leur son, les dupliquer, les déplacer et les fermer. Les groupes d'onglets, l'historique, les favoris et le contrôle des pages sont disponibles dans Chrome. Si les titres et adresses des onglets n'apparaissent pas, autorisez l'extension à accéder aux sites web dans Safari, sous Réglages > Extensions."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Dans Firefox, votre agent peut organiser les onglets, les groupes d'onglets et les fenêtres, rouvrir les onglets récemment fermés et rechercher dans votre historique, vos favoris et vos téléchargements. Le contrôle des pages et le panneau de chat sont disponibles dans Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Fonctionnalités utilisées et version de l'extension, pour aider à améliorer l'extension."
   },
@@ -155,6 +161,12 @@
   "welcomeTrySortSafari": {
     "message": "Trie mes onglets Safari par site."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Avec Firefox ouvert, demandez à votre agent :"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Retrouve l'article que je lisais hier dans Firefox et rouvre-le."
+  },
   "welcomePrivacyHeading": {
     "message": "Confidentialité"
   },
@@ -163,6 +175,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Vos données de navigation restent sur votre ordinateur : l'extension communique uniquement avec $1. Votre agent peut lire les titres et URL des onglets, et ouvrir, organiser ou fermer des fenêtres et des onglets lorsque vous le lui demandez. Dans Safari, il ne peut ni lire les pages web ni agir dessus. Cette extension n'envoie jamais ailleurs les titres des onglets ni les URL."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Vos données de navigation restent sur votre ordinateur : l'extension communique uniquement avec $1. Votre agent peut lire les titres et URL des onglets, réorganiser, regrouper ou fermer des onglets, et rechercher dans votre historique, vos favoris et vos téléchargements lorsque vous le lui demandez. Dans Firefox, il ne peut ni lire les pages web ni agir dessus. Cette extension n'envoie jamais ailleurs les titres des onglets, les URL, l'historique ni les favoris."
   },
   "analyticsTitle": {
     "message": "Partager des statistiques d'utilisation anonymes"

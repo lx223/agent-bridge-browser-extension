@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Lad din AI-agent finde, åbne, flytte og lukke dine Safari-faner."
   },
+  "welcomeLedeFirefox": {
+    "message": "Lad din AI-agent organisere dine Firefox-faner og finde ting i din historik og dine bogmærker."
+  },
   "profileLabel": {
     "message": "Denne profil"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "I Safari kan din agent åbne, arrangere og lukke vinduer samt åbne faner, indlæse sider i dem, skifte mellem dem og fastgøre, slå lyden fra, duplikere, flytte og lukke dem. Fanegrupper, historik, bogmærker og sidestyring er tilgængelige i Chrome. Hvis fanernes titler og adresser mangler, skal du give udvidelsen adgang til websteder i Safari under Indstillinger > Udvidelser."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "I Firefox kan din agent organisere faner, fanegrupper og vinduer, genåbne nyligt lukkede faner og søge i din historik, dine bogmærker og dine downloads. Sidestyring og chatpanelet er tilgængelige i Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Hvilke funktioner der bruges, og udvidelsens version, for at hjælpe med at forbedre udvidelsen."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Sortér mine Safari-faner efter websted."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Åbn Firefox, og spørg din agent:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Find den artikel, jeg læste i Firefox i går, og åbn den igen."
+  },
   "welcomePrivacyHeading": {
     "message": "Privatliv"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Dine browserdata forbliver på din computer: Udvidelsen kommunikerer kun med $1. Din agent kan læse fanetitler og webadresser samt åbne, arrangere eller lukke vinduer og faner, når du beder den om det. I Safari kan den ikke læse eller handle på websider. Denne udvidelse sender aldrig fanetitler eller webadresser andre steder hen."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Dine browserdata forbliver på din computer: Udvidelsen kommunikerer kun med $1. Din agent kan læse fanetitler og webadresser, omarrangere, gruppere eller lukke faner samt søge i din historik, dine bogmærker og dine downloads, når du beder den om det. I Firefox kan den ikke læse eller handle på websider. Denne udvidelse sender aldrig fanetitler, webadresser, historik eller bogmærker andre steder hen."
   },
   "analyticsTitle": {
     "message": "Del anonyme brugsstatistikker"

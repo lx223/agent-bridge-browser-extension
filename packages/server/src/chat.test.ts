@@ -8,8 +8,10 @@ import {
   CHAT_RECEIVE_TOOL,
   CHAT_SEND_METHOD,
   CHAT_SEND_TOOL,
+  browserLabels,
   PROTOCOL_VERSION,
   type ChatInbox,
+  type Browser,
   type HelloMessage,
 } from '@agent-browser-bridge/protocol';
 import type { BridgeStatus, ExtensionBridge } from './bridge.ts';
@@ -30,7 +32,7 @@ const hello = (browser: string, instanceId: string): HelloMessage => ({
   userAgent: 'test',
   browser,
   instanceId,
-  label: browser === 'chrome' ? 'Chrome' : 'Safari',
+  label: browserLabels[browser as Browser],
 });
 
 type Request = (browser: string, method: string, params: Record<string, unknown>, agent: unknown, instance?: string) => Promise<unknown>;
@@ -236,6 +238,17 @@ describe('browser chat tools', () => {
     const result = await client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Hello' } });
     expect(result.isError).toBe(true);
     expect(textOf(result)[0]).toMatch(/only available in Chrome for now, and only Safari is connected/);
+  });
+
+  it('names every connected browser that has no chat panel', async () => {
+    const firefoxOnly = await connect(async () => null, [hello('firefox', 'cccc3333')]);
+    const one = await firefoxOnly.client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Hello' } });
+    expect(textOf(one)[0]).toMatch(/only available in Chrome for now, and only Firefox is connected/);
+
+    const both = await connect(async () => null, [hello('safari', 'bbbb2222'), hello('firefox', 'cccc3333')]);
+    const two = await both.client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Hello' } });
+    expect(two.isError).toBe(true);
+    expect(textOf(two)[0]).toMatch(/only available in Chrome for now, and only Safari and Firefox are connected/);
   });
 
   it('asks the user to update an extension that has no chat panel', async () => {

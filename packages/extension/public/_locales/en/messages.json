@@ -43,6 +43,10 @@
     "message": "Let your AI agent find, open, move and close your Safari tabs.",
     "description": "Subtitle of the setup page in Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Let your AI agent organise your Firefox tabs and find things in your history and bookmarks.",
+    "description": "Subtitle of the setup page in Firefox."
+  },
   "profileLabel": {
     "message": "This profile",
     "description": "Setup page: label above the name of this browser profile."
@@ -141,11 +145,15 @@
   },
   "welcomeUndoFootnote": {
     "message": "Changed your mind? Changes made with $1 can be reverted by asking the agent to undo.",
-    "description": "Setup page: $1 is the tool name chrome_plan_apply."
+    "description": "Setup page: $1 is a tool name such as chrome_plan_apply."
   },
   "welcomeSafariFootnote": {
     "message": "In Safari your agent can open, arrange and close windows, and open, navigate, switch, pin, mute, duplicate, move and close tabs. Tab groups, history, bookmarks and page control are available in Chrome. If tab titles and addresses are missing, give the extension website access in Safari under Settings > Extensions.",
     "description": "Setup page in Safari: what the agent can do there. \"Settings > Extensions\" is the path in Safari's settings."
+  },
+  "welcomeFirefoxFootnote": {
+    "message": "In Firefox your agent can organise tabs, tab groups and windows, reopen recently closed tabs, and search your history, bookmarks and downloads. Page control and the chat panel are available in Chrome.",
+    "description": "Setup page in Firefox: what the agent can do there."
   },
   "welcomeAnalyticsHint": {
     "message": "Which features are used and the extension version, to help improve the extension.",
@@ -203,6 +211,14 @@
     "message": "Put my Safari tabs in order by site.",
     "description": "Example prompt the user can send to the agent."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "With Firefox open, ask your agent:",
+    "description": "Introduces example prompts in Firefox."
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Find the article I was reading in Firefox yesterday and open it again.",
+    "description": "Example prompt the user can send to the agent."
+  },
   "welcomePrivacyHeading": {
     "message": "Privacy",
     "description": "Section heading."
@@ -213,6 +229,10 @@
   },
   "welcomePrivacySafari": {
     "message": "Your browsing data stays on your computer: the extension only talks to $1. Your agent can read tab titles and URLs, and open, arrange or close windows and tabs when you ask it to. It cannot read or act in web pages in Safari. Tab titles and URLs are never sent anywhere else by this extension.",
+    "description": "$1 is the local address 127.0.0.1."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Your browsing data stays on your computer: the extension only talks to $1. Your agent can read tab titles and URLs, rearrange, group or close tabs, and search your history, bookmarks and downloads when you ask it to. It cannot read or act in web pages in Firefox. Tab titles, URLs, history and bookmarks are never sent anywhere else by this extension.",
     "description": "$1 is the local address 127.0.0.1."
   },
   "analyticsTitle": {

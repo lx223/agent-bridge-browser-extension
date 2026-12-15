@@ -2,13 +2,15 @@ import { randomUUID } from 'node:crypto';
 import type { IncomingMessage } from 'node:http';
 import WebSocket, { WebSocketServer } from 'ws';
 import {
-  browserApis,
+  browsers,
   browserToolName,
   CHAT_PEEK_METHOD,
   CHAT_RECEIVE_METHOD,
   chatToolNames,
   CHROME_WEB_STORE_URL,
+  extensionOrigin,
   extensionToServer,
+  isBrowser,
   isChatMethod,
   hostToRelay,
   NAME_INSTANCE_TOOL,
@@ -21,7 +23,6 @@ import {
   type AgentInfo,
   type AgentInstanceUse,
   type AgentSession,
-  type Browser,
   type HelloMessage,
   type HostToRelay,
   type Method,
@@ -90,13 +91,13 @@ const installHint = (browser: string) =>
   browser === 'chrome' ? ` If the user has not installed it, they can add it from the Chrome Web Store: ${CHROME_WEB_STORE_URL}` : '';
 const notConnected = (browser: string) =>
   `The Agent Browser Bridge extension is not connected in ${browser}. Make sure ${browser} is open with the extension installed and enabled; it reconnects automatically within ~30 seconds.${installHint(browser)}`;
-const EXTENSION_SCHEMES = ['chrome-extension://', 'safari-web-extension://'];
+const EXTENSION_ORIGINS = browsers.map((browser) => extensionOrigin(browser));
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const toolLabel = (browser: string, method: string) => {
   if (method === SET_INSTANCE_NAME_METHOD) return NAME_INSTANCE_TOOL;
   if (isChatMethod(method)) return chatToolNames[method];
-  if (method in toolDefinitions && browser in browserApis) return browserToolName(browser as Browser, method as Method);
+  if (method in toolDefinitions && isBrowser(browser)) return browserToolName(browser, method as Method);
   return method;
 };
 const sameInstance = (a: AgentInstanceUse, b: AgentInstanceUse) => a.browser === b.browser && a.instanceId === b.instanceId;
@@ -476,8 +477,8 @@ export class ExtensionBridge {
     if (req.url === RELAY_PATH) return origin === undefined;
     if (!origin) return false;
     const { extensionId } = this.opts;
-    if (extensionId) return EXTENSION_SCHEMES.some((scheme) => origin === `${scheme}${extensionId}`);
-    return EXTENSION_SCHEMES.some((scheme) => origin.startsWith(scheme));
+    if (extensionId) return EXTENSION_ORIGINS.some((prefix) => origin === `${prefix}${extensionId}`);
+    return EXTENSION_ORIGINS.some((prefix) => origin.startsWith(prefix));
   }
 
   private connectUpstream(): Promise<void> {

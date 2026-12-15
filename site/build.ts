@@ -71,7 +71,7 @@ function llmsTxt(pages: BuiltPage[]): string {
     '',
     `> ${home.rendered.description}`,
     '',
-    `${PRODUCT_NAME} is a Chrome and Safari extension plus a local MCP server (\`agent-browser-bridge-mcp\` on npm). It lets Claude Code, Claude Desktop, Cursor, VS Code and other MCP clients read and organise the user's real browser tabs, history, bookmarks and pages.`,
+    `${PRODUCT_NAME} is a Chrome, Safari and Firefox extension plus a local MCP server (\`agent-browser-bridge-mcp\` on npm). It lets Claude Code, Claude Desktop, Cursor, VS Code and other MCP clients read and organise the user's real browser tabs, history, bookmarks and pages.`,
     '',
     '## Docs',
     '',

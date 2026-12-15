@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Ruhusu wakala wako wa AI atafute, afungue, ahamishe na afunge vichupo vyako vya Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Ruhusu wakala wako wa AI apange vichupo vyako vya Firefox na atafute vitu kwenye historia na alamisho zako."
+  },
   "profileLabel": {
     "message": "Wasifu huu"
   },
@@ -110,6 +113,9 @@
   "welcomeSafariFootnote": {
     "message": "Kwenye Safari, wakala wako anaweza kufungua, kupanga na kufunga madirisha, na pia kufungua, kuelekeza, kubadilisha, kubandika, kuzima sauti, kunakili, kuhamisha na kufunga vichupo. Vikundi vya vichupo, historia, alamisho na udhibiti wa kurasa vinapatikana kwenye Chrome. Ikiwa majina na anwani za vichupo hazionekani, kipe kiendelezi ruhusa ya kufikia tovuti kwenye Safari katika Settings > Extensions."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Kwenye Firefox, wakala wako anaweza kupanga vichupo, vikundi vya vichupo na madirisha, kufungua tena vichupo vilivyofungwa hivi karibuni, na kutafuta kwenye historia, alamisho na vipakuliwa vyako. Udhibiti wa kurasa na paneli ya gumzo vinapatikana kwenye Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Vipengele vinavyotumiwa na toleo la kiendelezi, ili kusaidia kuboresha kiendelezi."
   },
@@ -152,6 +158,12 @@
   "welcomeTrySortSafari": {
     "message": "Panga vichupo vyangu vya Safari kulingana na tovuti."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Firefox ikiwa imefunguliwa, muulize wakala wako:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Tafuta makala niliyokuwa nikisoma kwenye Firefox jana na uifungue tena."
+  },
   "welcomePrivacyHeading": {
     "message": "Faragha"
   },
@@ -160,6 +172,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Data yako ya kuvinjari hubaki kwenye kompyuta yako: kiendelezi huwasiliana na $1 pekee. Wakala wako anaweza kusoma majina na URL za vichupo, na kufungua, kupanga au kufunga madirisha na vichupo unapomwomba. Hawezi kusoma wala kuchukua hatua kwenye kurasa za wavuti katika Safari. Kiendelezi hiki hakitumi kamwe majina ya vichupo wala URL popote pengine."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Data yako ya kuvinjari hubaki kwenye kompyuta yako: kiendelezi huwasiliana na $1 pekee. Wakala wako anaweza kusoma majina na URL za vichupo, kupanga upya, kuweka katika vikundi au kufunga vichupo, na kutafuta kwenye historia, alamisho na vipakuliwa vyako unapomwomba. Hawezi kusoma wala kuchukua hatua kwenye kurasa za wavuti katika Firefox. Kiendelezi hiki hakitumi kamwe majina ya vichupo, URL, historia wala alamisho popote pengine."
   },
   "analyticsTitle": {
     "message": "Shiriki takwimu za matumizi bila kutambulisha"

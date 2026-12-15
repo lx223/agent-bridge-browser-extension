@@ -72,7 +72,7 @@ For conversations without an `agentSessionId`, that match is a best guess: two s
 - **The agent must be listening.** If the agent ends its turn instead of calling a chat tool, your messages wait in the panel until something makes it check again: you, in its own window, or the next browser tool it uses. The panel then shows the agent as working rather than waiting.
 - **Permission prompts still appear in the agent's window.** If your agent asks before each tool call, you still switch back to approve them. Allowing this server's tools in your agent avoids that, and the agent then asks for confirmations in the chat.
 - **A long chat is one long agent turn.** The agent's context grows with every message. Some agents limit how many tool calls a turn can make, and then pause until you tell them to continue in their own window.
-- **Chrome only.** Safari has no side panel API, and an in-page chat for Safari is planned. The chat tools report this when only Safari is connected.
+- **Chrome only.** Safari and Firefox have no side panel API, and an in-page chat for Safari is planned. The chat tools report this when no Chrome is connected.
 - With several Chrome profiles connected, the chat uses the instance the session last used, or the one passed as `instance`.
 
 ## Where messages are kept

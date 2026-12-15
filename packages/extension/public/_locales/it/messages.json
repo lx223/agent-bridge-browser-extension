@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Lascia che il tuo agente IA trovi, apra, sposti e chiuda le tue schede di Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Lascia che il tuo agente IA organizzi le tue schede di Firefox e trovi ciò che cerchi nella cronologia e nei preferiti."
+  },
   "profileLabel": {
     "message": "Questo profilo"
   },
@@ -113,6 +116,9 @@
   "welcomeSafariFootnote": {
     "message": "In Safari il tuo agente può aprire, disporre e chiudere finestre, e aprire schede, caricarvi pagine, passare dall'una all'altra, fissarle, disattivarne l'audio, duplicarle, spostarle e chiuderle. Gruppi di schede, cronologia, preferiti e controllo delle pagine sono disponibili in Chrome. Se i titoli e gli indirizzi delle schede non compaiono, concedi all'estensione l'accesso ai siti web in Safari, in Impostazioni > Estensioni."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "In Firefox il tuo agente può organizzare schede, gruppi di schede e finestre, riaprire le schede chiuse di recente e cercare nella cronologia, nei preferiti e nei download. Il controllo delle pagine e il pannello della chat sono disponibili in Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Quali funzionalità vengono usate e la versione dell'estensione, per contribuire a migliorare l'estensione."
   },
@@ -155,6 +161,12 @@
   "welcomeTrySortSafari": {
     "message": "Ordina le mie schede di Safari per sito."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Con Firefox aperto, chiedi al tuo agente:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Trova l'articolo che stavo leggendo ieri in Firefox e riaprilo."
+  },
   "welcomePrivacyHeading": {
     "message": "Privacy"
   },
@@ -163,6 +175,9 @@
   },
   "welcomePrivacySafari": {
     "message": "I tuoi dati di navigazione restano sul tuo computer: l'estensione comunica solo con $1. Il tuo agente può leggere titoli e URL delle schede, e aprire, disporre o chiudere finestre e schede quando glielo chiedi. In Safari non può leggere le pagine web né agire al loro interno. Questa estensione non invia mai altrove titoli delle schede o URL."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "I tuoi dati di navigazione restano sul tuo computer: l'estensione comunica solo con $1. Il tuo agente può leggere titoli e URL delle schede, riordinare, raggruppare o chiudere schede, e cercare nella cronologia, nei preferiti e nei download quando glielo chiedi. In Firefox non può leggere le pagine web né agire al loro interno. Questa estensione non invia mai altrove titoli delle schede, URL, cronologia o preferiti."
   },
   "analyticsTitle": {
     "message": "Condividi statistiche di utilizzo anonime"

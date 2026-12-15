@@ -1,5 +1,5 @@
 import type { ParamsOf } from '@agent-browser-bridge/protocol';
-import { stepHistory } from './history.ts';
+import { stepHistory, type HistoryStep } from './history.ts';
 import { serializeTab } from './serialize.ts';
 
 function watchForLoad(timeoutMs: number) {
@@ -55,12 +55,12 @@ export async function openTab({ url, windowId, active }: ParamsOf<'tabs.create'>
   }
 }
 
-export async function navigateTab({ tabId, to, timeoutMs }: ParamsOf<'tabs.navigate'>) {
+export async function navigateTab({ tabId, to, timeoutMs }: ParamsOf<'tabs.navigate'>, step: HistoryStep = stepHistory) {
   const watcher = watchForLoad(timeoutMs);
   let release = async () => {};
   try {
     const action = to.trim().toLowerCase();
-    if (action === 'back' || action === 'forward') release = await stepHistory(tabId, action);
+    if (action === 'back' || action === 'forward') release = await step(tabId, action);
     else if (action === 'reload') await chrome.tabs.reload(tabId);
     else await chrome.tabs.update(tabId, { url: normalizeUrl(to) });
     return await loadedTab(tabId, await watcher.until(tabId));

@@ -93,6 +93,42 @@ describe('createMcpServer', () => {
     }
   });
 
+  it('offers Firefox its own tools, without page control, and leaves out the params Firefox rejects', async () => {
+    const { client } = await connect();
+    const { tools } = await client.listTools();
+    const tool = (name: string) => tools.find((t) => t.name === name)!;
+    const firefox = tools.map((t) => t.name).filter((name) => name.startsWith('firefox_'));
+    expect(firefox).toHaveLength(browserApis.firefox.length);
+    expect(firefox).toContain('firefox_tab_groups_list');
+    expect(firefox).toContain('firefox_plan_apply');
+    expect(firefox).toContain('firefox_bookmarks_search');
+    expect(firefox.filter((name) => /^firefox_(page|cdp|reading_list)_/.test(name))).toEqual([]);
+    expect(firefox).not.toContain('firefox_sessions_get_devices');
+    expect(tool('chrome_windows_create').inputSchema.properties).toHaveProperty('focused');
+    expect(tool('firefox_windows_create').inputSchema.properties).not.toHaveProperty('focused');
+    expect(Object.keys(tool('firefox_notifications_create').inputSchema.properties ?? {}).sort()).toEqual(['instance', 'message', 'title']);
+    expect(tool('firefox_downloads_download').inputSchema.properties).toMatchObject({ conflictAction: { enum: ['uniquify', 'overwrite'] } });
+    expect(tool('chrome_downloads_download').inputSchema.properties).toMatchObject({ conflictAction: { enum: ['uniquify', 'overwrite', 'prompt'] } });
+    for (const name of firefox) {
+      expect(tool(name).description).toMatch(/^Firefox: /);
+      expect(tool(name).description).not.toMatch(/chrome_|safari_/);
+    }
+  });
+
+  it('routes a Firefox tool call to Firefox', async () => {
+    const { client, bridge } = await connect();
+    await client.callTool({ name: 'firefox_tabs_group', arguments: { tabIds: [4, 5], title: 'Docs', instance: 'home' } });
+    expect(bridge.request).toHaveBeenCalledWith('firefox', 'tabs.group', { tabIds: [4, 5], title: 'Docs' }, undefined, 'home');
+  });
+
+  it('tells the agent what Firefox offers', async () => {
+    const { client } = await connect();
+    const instructions = client.getInstructions() ?? '';
+    expect(instructions).toContain('firefox_* for Firefox');
+    expect(instructions).toMatch(/Firefox offers what Chrome does except page control/);
+    expect(instructions).toContain('firefox_tabs_wait_for');
+  });
+
   it('marks read-only, destructive and open-world tools', async () => {
     const { client } = await connect();
     const { tools } = await client.listTools();

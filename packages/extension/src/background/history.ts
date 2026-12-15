@@ -1,6 +1,7 @@
 import { detach, isAttached, send } from './debugger.ts';
 
 export type HistoryDirection = 'back' | 'forward';
+export type HistoryStep = (tabId: number, direction: HistoryDirection) => Promise<() => Promise<void>>;
 
 interface NavigationHistory {
   currentIndex: number;

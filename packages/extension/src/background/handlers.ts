@@ -1,13 +1,19 @@
 import {
+  browserLabels,
+  browserSupports,
+  browserToolName,
   SET_INSTANCE_NAME_METHOD,
   setInstanceNameParams,
   toolDefinitions,
+  type Browser,
   type GroupColor,
   type Method,
   type ParamsOf,
 } from '@agent-browser-bridge/protocol';
 import { instanceId, saveInstanceName } from './browser.ts';
 import { toChromeColor } from './color.ts';
+import { definedOnly } from './definedOnly.ts';
+import { firefoxHandlers } from './firefox/handlers.ts';
 import { navigateTab, normalizeUrl, openTab } from './navigation.ts';
 import {
   cdpDetach,
@@ -27,7 +33,7 @@ import { applyPlan, undoLastPlan } from './plan.ts';
 import { serializeDevice, serializeGroup, serializeSession, serializeTab, serializeWindow, serializeWindowWithTabs } from './serialize.ts';
 import { waitForTab } from './tabWait.ts';
 
-type Handlers = { [M in Method]: (params: ParamsOf<M>) => Promise<unknown> };
+export type Handlers = { [M in Method]: (params: ParamsOf<M>) => Promise<unknown> };
 type NonEmpty = [number, ...number[]];
 
 const groupUpdate = (p: { title?: string; color?: GroupColor; collapsed?: boolean }): chrome.tabGroups.UpdateProperties => ({
@@ -47,9 +53,6 @@ function api<K extends OptionalApi>(name: K): (typeof chrome)[K] {
   if (!namespace) throw new Error(`This browser does not support chrome.${name}.`);
   return namespace as (typeof chrome)[K];
 }
-
-const definedOnly = <T extends object>(value: T) =>
-  Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)) as T;
 
 export const handlers: Handlers = {
   'windows.list': async () => (await chrome.windows.getAll({ populate: true })).map(serializeWindow),
@@ -187,11 +190,11 @@ export const handlers: Handlers = {
   }),
   'notifications.clear': async ({ notificationId }) => ({ cleared: await api('notifications').clear(notificationId) }),
 
-  'plan.apply': applyPlan,
-  'plan.undo': undoLastPlan,
+  'plan.apply': (plan) => applyPlan(plan),
+  'plan.undo': () => undoLastPlan(),
 
   'tabs.create': openTab,
-  'tabs.navigate': navigateTab,
+  'tabs.navigate': (params) => navigateTab(params),
   'tabs.waitFor': waitForTab,
   'page.snapshot': snapshot,
   'page.click': click,
@@ -216,11 +219,18 @@ async function setInstanceName(params: unknown) {
   return { instanceId: await instanceId(chrome.storage.local), name };
 }
 
-export async function dispatch(method: string, params: unknown): Promise<unknown> {
+const browserHandlers: Partial<Record<Browser, (shared: Handlers) => Partial<Handlers>>> = { firefox: firefoxHandlers };
+
+export const handlersFor = (browser: Browser): Handlers => ({ ...handlers, ...browserHandlers[browser]?.(handlers) });
+
+export async function dispatch(method: string, params: unknown, browser: Browser = 'chrome'): Promise<unknown> {
   if (method === SET_INSTANCE_NAME_METHOD) return setInstanceName(params);
   if (!(method in toolDefinitions)) throw new Error(`Unknown method: ${method}`);
   const m = method as Method;
+  if (!browserSupports(browser, m)) {
+    throw new Error(`${browserLabels[browser]} has no ${browserToolName(browser, m)}: the extension cannot do this in ${browserLabels[browser]}.`);
+  }
   const parsed = toolDefinitions[m].params.safeParse(params ?? {});
   if (!parsed.success) throw new Error(`Invalid params for ${method}: ${parsed.error.message}`);
-  return (handlers[m] as (p: unknown) => Promise<unknown>)(parsed.data);
+  return (handlersFor(browser)[m] as (p: unknown) => Promise<unknown>)(parsed.data);
 }

@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import {
   browserLabels,
+  listOf,
   CHAT_PEEK_METHOD,
   CHAT_PROMPT,
   CHAT_RECEIVE_METHOD,
@@ -208,8 +209,8 @@ export class BrowserChat {
     const chatCapable = this.connected().filter((hello) => hello.browser === CHAT_BROWSER);
     const others = this.connected().filter((hello) => hello.browser !== CHAT_BROWSER);
     if (!chatCapable.length && others.length) {
-      const names = [...new Set(others.map((hello) => browserLabels[hello.browser as keyof typeof browserLabels] ?? hello.browser))].join(' and ');
-      throw new Error(`The browser chat panel is only available in Chrome for now, and only ${names} is connected. Continue in your own window.`);
+      const labels = [...new Set(others.map((hello) => browserLabels[hello.browser as keyof typeof browserLabels] ?? hello.browser))];
+      throw new Error(`The browser chat panel is only available in Chrome for now, and only ${listOf(labels)} ${labels.length > 1 ? 'are' : 'is'} connected. Continue in your own window.`);
     }
     const selected = this.selector.select(CHAT_BROWSER, instance);
     if (selected.instance !== state.target?.instance) {

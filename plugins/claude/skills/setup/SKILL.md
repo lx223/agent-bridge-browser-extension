@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Connect Claude to the user's browser through Agent Browser Bridge. Use when the user asks to set up or troubleshoot Agent Browser Bridge, or when a chrome_*, safari_* or browser_* tool reports that no browser or extension is connected.
+description: Connect Claude to the user's browser through Agent Browser Bridge. Use when the user asks to set up or troubleshoot Agent Browser Bridge, or when a chrome_*, safari_*, firefox_* or browser_* tool reports that no browser or extension is connected.
 ---
 
 # Set up Agent Browser Bridge
@@ -28,6 +28,10 @@ The extension's setup page opens and turns green once it reaches the server. Thi
 ### Safari
 
 Safari needs a macOS app built from source with Xcode. Point the user to the Safari section of https://github.com/lx223/agent-bridge-browser-extension#safari and offer to run the build commands for them.
+
+### Firefox
+
+Firefox 140 or later loads the extension as a temporary add-on built from source. Point the user to the Firefox section of https://github.com/lx223/agent-bridge-browser-extension#firefox and offer to run the build commands for them. Firefox has no page control tools, so use `firefox_*` tools for tabs, tab groups, history, bookmarks and downloads only.
 
 ## 3. Check the server
 

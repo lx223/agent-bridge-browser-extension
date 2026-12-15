@@ -9,7 +9,7 @@ export const askMethods = [ASK_SHOW_METHOD, ASK_WAIT_METHOD, ASK_CANCEL_METHOD] 
 export type AskMethod = (typeof askMethods)[number];
 export const isAskMethod = (method: string): method is AskMethod => (askMethods as readonly string[]).includes(method);
 
-export const askBrowsers = ['chrome', 'safari'] as const;
+export const askBrowsers = ['chrome', 'safari', 'firefox'] as const;
 
 export const MAX_ASK_TITLE_LENGTH = 120;
 export const MAX_ASK_MESSAGE_LENGTH = 1_000;

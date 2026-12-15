@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Leiskite DI agentui rasti, atidaryti, perkelti ir uždaryti jūsų Safari skirtukus."
   },
+  "welcomeLedeFirefox": {
+    "message": "Leiskite DI agentui tvarkyti jūsų Firefox skirtukus ir rasti, ko reikia, jūsų istorijoje ir žymėse."
+  },
   "profileLabel": {
     "message": "Šis profilis"
   },
@@ -116,6 +119,9 @@
   "welcomeSafariFootnote": {
     "message": "Safari agentas gali atidaryti, išdėstyti ir uždaryti langus, taip pat atidaryti skirtukus, juose naršyti, juos perjungti, prisegti, nutildyti, dublikuoti, perkelti ir uždaryti. Skirtukų grupės, istorija, žymės ir puslapių valdymas pasiekiami Chrome. Jei trūksta skirtukų pavadinimų ir adresų, suteikite plėtiniui prieigą prie svetainių Safari skiltyje Settings > Extensions."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Naršyklėje Firefox agentas gali tvarkyti skirtukus, skirtukų grupes ir langus, iš naujo atidaryti neseniai uždarytus skirtukus ir ieškoti jūsų istorijoje, žymėse ir atsisiuntimuose. Puslapių valdymas ir pokalbių skydelis pasiekiami Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Kurios funkcijos naudojamos ir plėtinio versija, kad būtų galima tobulinti plėtinį."
   },
@@ -158,6 +164,12 @@
   "welcomeTrySortSafari": {
     "message": "Surikiuok mano Safari skirtukus pagal svetainę."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Kai Firefox atidaryta, parašykite savo agentui:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Surask straipsnį, kurį vakar skaičiau per Firefox, ir vėl jį atidaryk."
+  },
   "welcomePrivacyHeading": {
     "message": "Privatumas"
   },
@@ -166,6 +178,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Jūsų naršymo duomenys lieka jūsų kompiuteryje: plėtinys bendrauja tik su $1. Jūsų agentas gali skaityti skirtukų pavadinimus ir URL, taip pat atidaryti, išdėstyti ar uždaryti langus ir skirtukus, kai to paprašote. Safari jis negali skaityti tinklalapių ar juose veikti. Šis plėtinys niekur kitur nesiunčia skirtukų pavadinimų ar URL."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Jūsų naršymo duomenys lieka jūsų kompiuteryje: plėtinys bendrauja tik su $1. Jūsų agentas gali skaityti skirtukų pavadinimus ir URL, pertvarkyti, grupuoti ar uždaryti skirtukus, taip pat ieškoti jūsų istorijoje, žymėse ir atsisiuntimuose, kai to paprašote. Naršyklėje Firefox jis negali skaityti tinklalapių ar juose veikti. Šis plėtinys niekur kitur nesiunčia skirtukų pavadinimų, URL, istorijos ar žymių."
   },
   "analyticsTitle": {
     "message": "Bendrinti anoniminę naudojimo statistiką"

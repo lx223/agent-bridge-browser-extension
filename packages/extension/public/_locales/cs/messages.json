@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Nechte AI agenta vyhledávat, otevírat, přesouvat a zavírat vaše karty v Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Nechte AI agenta uspořádat vaše karty ve Firefoxu a hledat ve vaší historii a záložkách."
+  },
   "profileLabel": {
     "message": "Tento profil"
   },
@@ -116,6 +119,9 @@
   "welcomeSafariFootnote": {
     "message": "V Safari může agent otevírat, uspořádávat a zavírat okna a také otevírat, přepínat, připínat, ztlumovat, duplikovat, přesouvat a zavírat karty a otevírat v nich adresy. Skupiny karet, historie, záložky a ovládání stránek jsou k dispozici v Chromu. Pokud chybí názvy a adresy karet, udělte rozšíření přístup k webům v Safari v části Nastavení > Rozšíření."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Ve Firefoxu může agent uspořádávat karty, skupiny karet a okna, znovu otevírat nedávno zavřené karty a prohledávat historii, záložky a stažené soubory. Ovládání stránek a panel chatu jsou k dispozici v Chromu."
+  },
   "welcomeAnalyticsHint": {
     "message": "Které funkce se používají a verze rozšíření, aby bylo možné rozšíření zlepšovat."
   },
@@ -158,6 +164,12 @@
   "welcomeTrySortSafari": {
     "message": "Seřaď moje karty v Safari podle webů."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Mějte otevřený Firefox a požádejte agenta:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Najdi článek, který jsem včera četl ve Firefoxu, a znovu ho otevři."
+  },
   "welcomePrivacyHeading": {
     "message": "Ochrana soukromí"
   },
@@ -166,6 +178,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Údaje o prohlížení zůstávají ve vašem počítači: rozšíření komunikuje pouze s $1. Agent může číst názvy a adresy URL karet a také otevírat, uspořádávat nebo zavírat okna a karty, když ho o to požádáte. V Safari nemůže číst webové stránky ani v nich provádět akce. Toto rozšíření nikdy nikam jinam neodesílá názvy karet ani adresy URL."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Údaje o prohlížení zůstávají ve vašem počítači: rozšíření komunikuje pouze s $1. Agent může číst názvy a adresy URL karet, měnit jejich pořadí, seskupovat nebo zavírat karty a také prohledávat historii, záložky a stažené soubory, když ho o to požádáte. Ve Firefoxu nemůže číst webové stránky ani v nich provádět akce. Toto rozšíření nikdy nikam jinam neodesílá názvy karet, adresy URL, historii ani záložky."
   },
   "analyticsTitle": {
     "message": "Sdílet anonymní statistiky využití"

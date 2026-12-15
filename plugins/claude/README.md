@@ -2,7 +2,7 @@
 
 Let Claude organise your browser tabs and operate web pages in the browser you already use, with your existing tabs and signed-in sessions.
 
-Claude can find, group, pin and close tabs across windows, search your history, bookmarks and Reading List, reopen recently closed tabs, and inspect, click and type in pages. Chrome supports all of this; Safari supports tabs and windows.
+Claude can find, group, pin and close tabs across windows, search your history, bookmarks and Reading List, reopen recently closed tabs, and inspect, click and type in pages. Chrome supports all of this; Firefox supports everything except the Reading List, tabs on other devices and acting in pages; Safari supports tabs and windows.
 
 ## Install
 
@@ -10,7 +10,7 @@ In Claude, open **Customize > Plugins > Discover**, select Agent Browser Bridge 
 
 ## Requirements
 
-- The Agent Browser Bridge extension in Chrome or Safari. The plugin cannot install it for you. Add it to Chrome from the [Chrome Web Store](https://chromewebstore.google.com/detail/agent-browser-bridge/kmhcfgambmbglmgdjmdlkhcfkfpkddgb), follow the [install steps](https://github.com/lx223/agent-bridge-browser-extension#install) for Safari, or run `/agent-browser-bridge:setup` and Claude walks you through it.
+- The Agent Browser Bridge extension in Chrome, Safari or Firefox. The plugin cannot install it for you. Add it to Chrome from the [Chrome Web Store](https://chromewebstore.google.com/detail/agent-browser-bridge/kmhcfgambmbglmgdjmdlkhcfkfpkddgb), follow the [install steps](https://github.com/lx223/agent-bridge-browser-extension#install) for Safari or Firefox, or run `/agent-browser-bridge:setup` and Claude walks you through it.
 - Node.js 20 or later.
 
 ## What the plugin contains

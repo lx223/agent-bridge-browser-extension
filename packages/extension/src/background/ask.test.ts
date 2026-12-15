@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, type AgentInfo } from '@agent-browser-bridge/protocol';
 import { AskManager, chromeAskNotifier, debuggerPrompt, scriptingPrompt, type AskNotifier, type AskTabs, type PagePrompt } from './ask.ts';
 import type { PopoverAnswer, PopoverContent } from './popover.ts';
+import { notificationOptions } from './traits.ts';
 
 const agent = { client: { name: 'claude-code', version: '2.0.0' } } as AgentInfo;
 
@@ -281,6 +282,40 @@ describe('chromeAskNotifier', () => {
 
     notifier.clear('ask-1');
     expect(notifications.clear).toHaveBeenLastCalledWith('agent-browser-bridge-ask:ask-1');
+    vi.unstubAllGlobals();
+  });
+
+  it('sends only the options the browser accepts', () => {
+    vi.stubGlobal('chrome', { ...globalThis.chrome, runtime: { getURL: (path: string) => `moz-extension://id/${path}` } });
+    const notifications = { create: vi.fn(async () => 'id'), clear: vi.fn(async () => true), onClicked: { addListener: vi.fn() } };
+    const notifier = chromeAskNotifier(notifications as unknown as typeof chrome.notifications, vi.fn(), (options) => notificationOptions('firefox', options));
+
+    notifier.show('ask-1', 'claude-code', { message: 'This sends the form.', url: 'https://shop.example/checkout' });
+
+    expect(notifications.create).toHaveBeenCalledWith('agent-browser-bridge-ask:ask-1', {
+      type: 'basic',
+      iconUrl: 'moz-extension://id/icons/icon-128.png',
+      title: 'claude-code needs your answer',
+      message: 'This sends the form.',
+    });
+    vi.unstubAllGlobals();
+  });
+
+  it('never lets a notification the browser rejects break the question', () => {
+    vi.stubGlobal('chrome', { ...globalThis.chrome, runtime: { getURL: (path: string) => path } });
+    const refuse = () => {
+      throw new Error('Type error for parameter options (Unexpected property "requireInteraction") for notifications.create.');
+    };
+    let clicked: ((id: string) => void) | undefined;
+    const notifications = { create: vi.fn(refuse), clear: vi.fn(refuse), onClicked: { addListener: (listener: (id: string) => void) => (clicked = listener) } };
+    const reveal = vi.fn();
+    const notifier = chromeAskNotifier(notifications as unknown as typeof chrome.notifications, reveal);
+
+    expect(() => notifier.show('ask-1', 'claude-code', { message: 'Go?', url: 'not a url' })).not.toThrow();
+    expect(() => notifier.clear('ask-1')).not.toThrow();
+    expect(() => clicked?.('agent-browser-bridge-ask:ask-1')).not.toThrow();
+    expect(reveal).toHaveBeenCalledWith('ask-1');
+    expect(notifications.create).toHaveBeenCalledTimes(1);
     vi.unstubAllGlobals();
   });
 });

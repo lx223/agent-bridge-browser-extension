@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Deixa que el teu agent d'IA trobi, obri, mogui i tanqui les teves pestanyes de Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Deixa que el teu agent d'IA organitzi les teves pestanyes de Firefox i trobi coses a l'historial i a les adreces d'interès."
+  },
   "profileLabel": {
     "message": "Aquest perfil"
   },
@@ -113,6 +116,9 @@
   "welcomeSafariFootnote": {
     "message": "A Safari, el teu agent pot obrir, organitzar i tancar finestres, i també obrir pestanyes, navegar-hi, canviar entre elles, fixar-les, silenciar-les, duplicar-les, moure-les i tancar-les. Els grups de pestanyes, l'historial, les adreces d'interès i el control de pàgines estan disponibles a Chrome. Si falten els títols i les adreces de les pestanyes, dona a l'extensió accés als llocs web a Safari, a Configuració > Extensions."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "A Firefox, el teu agent pot organitzar pestanyes, grups de pestanyes i finestres, tornar a obrir pestanyes tancades recentment i cercar a l'historial, les adreces d'interès i les baixades. El control de pàgines i el tauler de xat estan disponibles a Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Quines funcions es fan servir i la versió de l'extensió, per ajudar a millorar l'extensió."
   },
@@ -155,6 +161,12 @@
   "welcomeTrySortSafari": {
     "message": "Ordena les meves pestanyes de Safari per lloc web."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Amb Firefox obert, demana al teu agent:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Troba l'article que llegia ahir a Firefox i torna'l a obrir."
+  },
   "welcomePrivacyHeading": {
     "message": "Privadesa"
   },
@@ -163,6 +175,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Les teves dades de navegació es queden a l'ordinador: l'extensió només es comunica amb $1. El teu agent pot llegir els títols i els URL de les pestanyes, i obrir, organitzar o tancar finestres i pestanyes quan li ho demanis. A Safari no pot llegir pàgines web ni actuar-hi. Aquesta extensió no envia mai enlloc més els títols ni els URL de les pestanyes."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Les teves dades de navegació es queden a l'ordinador: l'extensió només es comunica amb $1. El teu agent pot llegir els títols i els URL de les pestanyes; reorganitzar, agrupar o tancar pestanyes, i cercar a l'historial, les adreces d'interès i les baixades quan li ho demanis. A Firefox no pot llegir pàgines web ni actuar-hi. Aquesta extensió no envia mai enlloc més els títols de les pestanyes, els URL, l'historial ni les adreces d'interès."
   },
   "analyticsTitle": {
     "message": "Comparteix estadístiques d'ús anònimes"

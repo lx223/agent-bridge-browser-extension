@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Neka vaš AI agent pronalazi, otvara, premješta i zatvara vaše kartice u Safariju."
   },
+  "welcomeLedeFirefox": {
+    "message": "Neka vaš AI agent organizira vaše kartice u Firefoxu i pronalazi stvari u vašoj povijesti i oznakama."
+  },
   "profileLabel": {
     "message": "Ovaj profil"
   },
@@ -113,6 +116,9 @@
   "welcomeSafariFootnote": {
     "message": "U Safariju agent može otvarati, razmještati i zatvarati prozore te otvarati kartice, kretati se u njima, prebacivati se između njih, prikvačivati ih, isključivati im zvuk, duplicirati, premještati i zatvarati ih. Grupe kartica, povijest, oznake i upravljanje stranicama dostupni su u Chromeu. Ako nedostaju naslovi i adrese kartica, dajte proširenju pristup web-mjestima u Safariju u odjeljku Postavke > Proširenja."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "U Firefoxu agent može organizirati kartice, grupe kartica i prozore, ponovno otvarati nedavno zatvorene kartice te pretraživati vašu povijest, oznake i preuzimanja. Upravljanje stranicama i ploča za chat dostupni su u Chromeu."
+  },
   "welcomeAnalyticsHint": {
     "message": "Koje se značajke upotrebljavaju i verzija proširenja, radi poboljšanja proširenja."
   },
@@ -155,6 +161,12 @@
   "welcomeTrySortSafari": {
     "message": "Poredaj moje kartice u Safariju po web-mjestu."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Dok je Firefox otvoren, napišite agentu:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Pronađi članak koji sam jučer čitao u Firefoxu i ponovno ga otvori."
+  },
   "welcomePrivacyHeading": {
     "message": "Privatnost"
   },
@@ -163,6 +175,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Vaši podaci o pregledavanju ostaju na vašem računalu: proširenje komunicira samo s adresom $1. Vaš agent može čitati naslove i URL-ove kartica te otvarati, razmještati ili zatvarati prozore i kartice kada to zatražite. U Safariju ne može čitati web-stranice niti raditi na njima. Ovo proširenje nikamo drugamo ne šalje naslove kartica ni URL-ove."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Vaši podaci o pregledavanju ostaju na vašem računalu: proširenje komunicira samo s adresom $1. Vaš agent može čitati naslove i URL-ove kartica, preslagivati, grupirati ili zatvarati kartice te pretraživati vašu povijest, oznake i preuzimanja kada to zatražite. U Firefoxu ne može čitati web-stranice niti raditi na njima. Ovo proširenje nikamo drugamo ne šalje naslove kartica, URL-ove, povijest ni oznake."
   },
   "analyticsTitle": {
     "message": "Dijeli anonimne statistike upotrebe"
