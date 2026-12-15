@@ -4,9 +4,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildSite } from './build.ts';
-import { analyticsFromEnv, CHROME_WEB_STORE_URL, NPM_URL, PAGES, REPO_URL, SITE_URL } from './config.ts';
-import { classifyLink, htmlLink, markdownHref, relativeHref } from './links.ts';
-import { githubSlug, rewriteMarkdownLinks } from './markdown.ts';
+import { analyticsFromEnv, CHROME_WEB_STORE_URL, NPM_URL, PAGES, REPO_URL, SITE_URL, SOCIAL_IMAGE } from './config.ts';
+import { pngSize } from './images.ts';
+import { assetHref, assetUrl, classifyLink, htmlLink, markdownHref, relativeHref } from './links.ts';
+import { githubSlug, renderMarkdown, rewriteMarkdownLinks } from './markdown.ts';
 import { linkTarget, snippetName, storeUrl } from './tracking.ts';
 
 const repoRoot = path.resolve(import.meta.dirname, '..');
@@ -38,8 +39,59 @@ describe('site build', () => {
     expect(html).toContain(`<link rel="canonical" href="${SITE_URL}">`);
     expect(html).toContain('<meta name="description" content="Control your own browser with any AI agent you like.');
     expect(html).toContain('"@type": "SoftwareApplication"');
-    expect(html).toContain('<h1>Agent Browser Bridge</h1>');
+    expect(html).toContain('<h1>Control your own browser with any AI agent you like.</h1>');
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+    expect((await read('docs/chat/index.html')).match(/<h1[ >]/g)).toHaveLength(1);
+  });
+
+  it('opens the home page with the headline, the introduction, the install buttons and the first screenshot', async () => {
+    const html = await read('index.html');
+    const hero = html.slice(html.indexOf('<section class="hero'), html.indexOf('<article'));
+    expect(hero.indexOf('<h1>')).toBeLessThan(hero.indexOf('class="intro"'));
+    expect(hero.indexOf('class="intro"')).toBeLessThan(hero.indexOf('class="actions"'));
+    expect(hero.indexOf('class="actions"')).toBeLessThan(hero.indexOf('<img '));
+    expect(hero).not.toContain('<strong>Control your own browser');
+    expect(hero.match(/<img /g)).toHaveLength(1);
+    const sections = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
+    expect(sections).toContain('<h2 id="is-it-for-you">');
+    expect(sections).toContain('<h2 id="install">');
+    const closing = html.slice(html.indexOf('<section class="closing"'));
+    expect(closing).toContain('data-area="closing"');
+    expect(closing).toContain('data-track="chrome_web_store">Add to Chrome</a>');
+  });
+
+  it('serves the images the pages show from the site, with their sizes', async () => {
+    const html = await read('index.html');
+    const sources = [...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(([, src]) => src).filter((src) => !src.endsWith('icon.svg'));
+    expect(sources.length).toBeGreaterThan(1);
+    for (const src of sources) {
+      expect(src).toMatch(/^docs\/images\//);
+      expect(files).toContain(src);
+      expect(existsSync(path.join(outDir, src)), src).toBe(true);
+    }
+    expect(html).toContain('<img width="1280" height="800" fetchpriority="high" src="docs/images/pages.png"');
+    expect(html).toMatch(/<img width="1280" height="800" loading="lazy" decoding="async" src="docs\/images\/tabs\.png"/);
+    expect(await read('index.md')).toContain(`](${SITE_URL}docs/images/pages.png)`);
+  });
+
+  it('gives every page a large social preview image', async () => {
+    expect(files).toContain(SOCIAL_IMAGE);
+    for (const page of PAGES) {
+      const html = await read(`${page.slug}index.html`);
+      expect(html).toContain(`<meta property="og:image" content="${SITE_URL}${SOCIAL_IMAGE}">`);
+      expect(html).toContain('<meta property="og:image:width" content="1280">');
+      expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    }
+  });
+
+  it('offers the store from the header of every page', async () => {
+    const storeLink = storeUrl('html').replace(/&/g, '&amp;');
+    for (const page of PAGES) {
+      const html = await read(`${page.slug}index.html`);
+      const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+      expect(header).toContain(`<a class="button primary compact" href="${storeLink}" data-track="chrome_web_store">Add to Chrome</a>`);
+      expect(header).toMatch(/<a href="(?:\.\.\/)*(?:\.\/)?#install">Install<\/a>/);
+    }
   });
 
   it('links published Markdown sources to their pages and the rest to GitHub', async () => {
@@ -224,6 +276,53 @@ describe('links', () => {
     expect(relativeHref('docs/chat/', '')).toBe('../../');
     expect(relativeHref('privacy/', 'docs/chat/')).toBe('../docs/chat/');
     expect(relativeHref('docs/chat/', 'docs/chat/')).toBe('./');
+  });
+});
+
+describe('page lead', () => {
+  const sameLink = (link: { href: string; text: string }) => link;
+
+  it('separates the tagline, the introduction and the first image from the sections', () => {
+    const rendered = renderMarkdown('# Name\n\n**Tagline here.**\n\nIntro text.\n\n![Alt](a.png)\n\n## First\n\nBody.\n', sameLink);
+    expect(rendered.title).toBe('Name');
+    expect(rendered.tagline).toBe('Tagline here.');
+    expect(rendered.introHtml.trim()).toBe('<p>Intro text.</p>');
+    expect(rendered.mediaHtml.trim()).toBe('<p><img src="a.png" alt="Alt"></p>');
+    expect(rendered.sectionsHtml).toContain('<h2 id="first">First</h2>');
+    expect(rendered.html).toContain('<strong>Tagline here.</strong>');
+    expect(rendered.html).toContain('<h2 id="first">First</h2>');
+    expect(rendered.html.match(/id="first"/g)).toHaveLength(1);
+  });
+
+  it('has no tagline when the page opens with plain text', () => {
+    const rendered = renderMarkdown('# Name\n\nPlain opening.\n\n## First\n', sameLink);
+    expect(rendered.tagline).toBeUndefined();
+    expect(rendered.introHtml.trim()).toBe('<p>Plain opening.</p>');
+    expect(rendered.mediaHtml).toBe('');
+  });
+
+  it('adds the attributes the build asks for to images', () => {
+    const rendered = renderMarkdown('# Name\n\n![Alt](a.png)\n', sameLink, { image: () => ({ width: '10', height: '5' }) });
+    expect(rendered.html).toContain('<img width="10" height="5" src="a.png" alt="Alt">');
+  });
+});
+
+describe('images', () => {
+  it('reads the size of a PNG and ignores other files', async () => {
+    expect(pngSize(await readFile(path.join(repoRoot, SOCIAL_IMAGE)))).toEqual({ width: 1280, height: 800 });
+    expect(pngSize(Buffer.from('not an image'))).toBeUndefined();
+  });
+
+  it('serves repository images from the site instead of linking to GitHub', () => {
+    const readme = PAGES[0];
+    const chat = PAGES.find((page) => page.source === 'docs/chat.md')!;
+    expect(classifyLink('docs/images/pages.png', 'README.md')).toEqual({ kind: 'asset', repoPath: 'docs/images/pages.png' });
+    expect(classifyLink('images/pages.png', 'docs/chat.md')).toEqual({ kind: 'asset', repoPath: 'docs/images/pages.png' });
+    expect(htmlLink({ href: 'docs/images/pages.png', text: 'alt' }, readme).href).toBe('docs/images/pages.png');
+    expect(htmlLink({ href: 'images/pages.png', text: 'alt' }, chat).href).toBe('../images/pages.png');
+    expect(assetHref('privacy/', 'docs/images/pages.png')).toBe('../docs/images/pages.png');
+    expect(markdownHref('docs/images/pages.png', readme)).toBe(assetUrl('docs/images/pages.png'));
+    expect(assetUrl('docs/images/pages.png')).toBe(`${SITE_URL}docs/images/pages.png`);
   });
 });
 

@@ -9,8 +9,24 @@ export interface PageView {
   description: string;
   canonical: string;
   bodyHtml: string;
+  landing?: Landing;
+  socialImage: SocialImage;
   structuredData: object;
   analytics?: AnalyticsConfig;
+}
+
+export interface Landing {
+  headline: string;
+  introHtml: string;
+  mediaHtml: string;
+  sectionsHtml: string;
+}
+
+export interface SocialImage {
+  url: string;
+  alt: string;
+  width?: string;
+  height?: string;
 }
 
 export function escapeHtml(value: string): string {
@@ -42,10 +58,55 @@ function externalLink(href: string, label: string, className?: string): string {
 }
 
 function callToAction(): string {
-  return `<p class="actions" data-area="hero">
+  return `<p class="actions">
         ${externalLink(storeUrl('html'), 'Add to Chrome', 'button primary')}
         ${externalLink(REPO_URL, 'View on GitHub', 'button')}
       </p>`;
+}
+
+function socialImageTags(image: SocialImage): string {
+  const size =
+    image.width && image.height
+      ? `\n  <meta property="og:image:width" content="${image.width}">\n  <meta property="og:image:height" content="${image.height}">`
+      : '';
+  return `<meta property="og:image" content="${image.url}">${size}
+  <meta property="og:image:alt" content="${escapeHtml(image.alt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="${image.url}">
+  <meta name="twitter:image:alt" content="${escapeHtml(image.alt)}">`;
+}
+
+function landingMain(landing: Landing): string {
+  return `<main class="landing">
+    <section class="hero wrap" data-area="hero">
+      <h1>${escapeHtml(landing.headline)}</h1>
+      <div class="intro">
+${landing.introHtml}      </div>
+      ${callToAction()}
+      <p class="assurance">No account needed. Works in Chrome, Edge and Brave.</p>
+      <div class="hero-media">
+${landing.mediaHtml}      </div>
+    </section>
+    <article class="wrap" data-area="content">
+${landing.sectionsHtml}
+    </article>
+    <section class="closing" data-area="closing">
+      <div class="wrap">
+        <h2>Give your agent the browser you already use</h2>
+        <p>Two minutes to set up. Remove it whenever you like.</p>
+        ${callToAction()}
+      </div>
+    </section>
+  </main>`;
+}
+
+function documentMain(view: PageView): string {
+  return `<main class="wrap">
+    <article data-area="content">
+      <h1>${escapeHtml(view.title)}</h1>
+${view.bodyHtml}
+    </article>
+  </main>`;
 }
 
 function siteScript(root: string, analytics: AnalyticsConfig | undefined): string {
@@ -79,31 +140,27 @@ export function renderPage(view: PageView): string {
   <meta property="og:title" content="${escapeHtml(view.documentTitle)}">
   <meta property="og:description" content="${escapeHtml(view.description)}">
   <meta property="og:url" content="${view.canonical}">
-  <meta name="twitter:card" content="summary">
+  ${socialImageTags(view.socialImage)}
   ${siteScript(root, view.analytics)}
   <script type="application/ld+json">
 ${jsonForScript(view.structuredData)}
   </script>
 </head>
-<body>
+<body${view.landing ? ' class="home"' : ''}>
   <header class="site-header" data-area="header">
     <div class="wrap">
       <a class="brand" href="${root}"><img src="${root}icon.svg" alt="" width="28" height="28">${PRODUCT_NAME}</a>
       <nav aria-label="Site">
         ${navLink(view, home, 'Overview')}
+        <a href="${root}#install">Install</a>
         ${navLink(view, guides[0] ?? home, 'Guides')}
         ${navLink(view, privacy, 'Privacy')}
         ${externalLink(REPO_URL, 'GitHub')}
+        ${externalLink(storeUrl('html'), 'Add to Chrome', 'button primary compact')}
       </nav>
     </div>
   </header>
-  <main class="wrap">
-    <article data-area="content">
-      <h1>${escapeHtml(view.title)}</h1>
-      ${isHome ? callToAction() : ''}
-${view.bodyHtml}
-    </article>
-  </main>
+  ${view.landing ? landingMain(view.landing) : documentMain(view)}
   <footer class="site-footer" data-area="footer">
     <div class="wrap">
       <section>

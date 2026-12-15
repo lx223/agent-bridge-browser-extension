@@ -1,7 +1,23 @@
 {
   "name": "agent-browser-bridge-mcp",
   "version": "0.7.0",
-  "description": "MCP server that lets AI agents organise your browser tabs and operate web pages through the Agent Browser Bridge extension.",
+  "description": "MCP server that lets Claude Code, Cursor, VS Code and other AI agents work in your own Chrome, with your tabs, signed-in pages, history and bookmarks, through the Agent Browser Bridge extension.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "browser",
+    "chrome",
+    "chrome-extension",
+    "safari",
+    "tabs",
+    "browser-automation",
+    "ai-agent",
+    "claude",
+    "cursor"
+  ],
+  "homepage": "https://lanxiao.dev/agent-bridge-browser-extension/",
+  "bugs": "https://github.com/lx223/agent-bridge-browser-extension/issues",
   "type": "module",
   "license": "AGPL-3.0-only",
   "bin": {

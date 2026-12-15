@@ -7,6 +7,9 @@ export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const NPM_URL = 'https://www.npmjs.com/package/agent-browser-bridge-mcp';
 export const SITE_APP_TAG = 'agent-browser-bridge-site';
 export const HOME_TITLE = 'Agent Browser Bridge: control your own browser with any AI agent';
+export const SOCIAL_IMAGE = 'docs/images/pages.png';
+export const SOCIAL_IMAGE_ALT =
+  'An agent fills in and submits a booking form in a Chrome tab, and the chat beside it lists each step it took';
 
 export interface AnalyticsConfig {
   key: string;
@@ -27,7 +30,13 @@ export interface PageConfig {
 }
 
 export const PAGES: PageConfig[] = [
-  { source: 'README.md', slug: '', label: 'Overview' },
+  {
+    source: 'README.md',
+    slug: '',
+    label: 'Overview',
+    description:
+      'Control your own browser with any AI agent you like. Claude Code, Cursor or any MCP agent works in the Chrome you already use, signed in. Free and open source.',
+  },
   { source: 'docs/chat.md', slug: 'docs/chat/', label: 'Chat from the side panel' },
   { source: 'docs/sessions.md', slug: 'docs/sessions/', label: 'Agent sessions' },
   { source: 'docs/profiles.md', slug: 'docs/profiles/', label: 'Browsers and profiles' },
