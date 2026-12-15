@@ -14,7 +14,7 @@ Cose da chiedere al tuo agente
 • «Leggi il controllo non superato nella pull request che ho aperta e correggilo.»
 • «Trova l'articolo sugli indici di Postgres che ho letto la settimana scorsa e aprilo.»
 • «Riapri le schede che ho chiuso per sbaglio un'ora fa.»
-• «Compila questo modulo e chiedimelo prima di inviarlo.»
+• «Compila questo modulo e chiedimi conferma prima di inviarlo.»
 • «Salva queste schede in una cartella dei preferiti, poi chiudile.»
 
 Cosa può fare il tuo agente
@@ -29,7 +29,7 @@ Pagine web: esaminare le pagine e agire al loro interno, navigare, fare clic, di
 
 Il controllo resta a te
 
-Un pannello laterale ti permette di chattare con il tuo agente da Chrome, così non devi tornare alla finestra dell'agente tra un passaggio e l'altro. Prima di inviare un modulo o un messaggio, acquistare o eliminare qualcosa, l'agente può chiederti conferma in un piccolo riquadro a comparsa nella pagina. La pagina di configurazione elenca tutte le sessioni dell'agente connesse.
+Un pannello laterale ti permette di chattare con il tuo agente da Chrome, così non devi tornare alla finestra dell'agente tra un passaggio e l'altro. Prima di inviare, acquistare o eliminare qualcosa, l'agente può chiederti conferma in un piccolo riquadro a comparsa nella pagina. La pagina di configurazione elenca tutte le sessioni dell'agente connesse.
 
 Configurazione in due passaggi
 

@@ -29,7 +29,7 @@ Verkkosivut: agentti voi tutkia ja käyttää sivuja, siirtyä sivuille, klikata
 
 Ohjat pysyvät sinulla
 
-Sivupaneelin avulla voit keskustella agenttisi kanssa Chromessa, joten sinun ei tarvitse vaihtaa takaisin agentin ikkunaan vaiheiden välillä. Ennen kuin agentti lähettää lomakkeen tai viestin, ostaa jotain tai poistaa jotain, se voi pyytää sinua vahvistamaan asian pienessä ponnahdusikkunassa sivulla. Käyttöönottosivulla luetellaan kaikki yhdistetyt agentti-istunnot.
+Sivupaneelin avulla voit keskustella agenttisi kanssa Chromessa, joten sinun ei tarvitse vaihtaa takaisin agentin ikkunaan vaiheiden välillä. Ennen kuin agentti lähettää, ostaa tai poistaa jotain, se voi pyytää sinua vahvistamaan asian pienessä ponnahdusikkunassa sivulla. Käyttöönottosivulla luetellaan kaikki yhdistetyt agentti-istunnot.
 
 Käyttöönotto kahdessa vaiheessa
 
