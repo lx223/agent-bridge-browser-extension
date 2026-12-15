@@ -105,13 +105,19 @@ function requireOnlyTestPort({ port, extensionDir }: TestBridge) {
   }
 }
 
-export async function createTestBridge(): Promise<TestBridge> {
-  requireBuild();
+async function freeTestPort(): Promise<number> {
   let port = await freePort();
   while (port === DEFAULT_PORT) port = await freePort();
-  const extensionDir = mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-extension-'));
+  return port;
+}
+
+export async function createTestBridge(options: Partial<TestBridge> = {}): Promise<TestBridge> {
+  requireBuild();
+  const port = options.port ?? (await freeTestPort());
+  const extensionDir = options.extensionDir ?? mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-extension-'));
   const bridge = { port, extensionDir };
   try {
+    rmSync(extensionDir, { recursive: true, force: true });
     cpSync(EXTENSION_DIST, extensionDir, { recursive: true });
     await build({
       configFile: join(EXTENSION_ROOT, 'vite.background.config.ts'),
