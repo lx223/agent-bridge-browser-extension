@@ -44,3 +44,6 @@ packages/server/mcpb-dist/
 
 # Manual Chrome testing profile and extension copy
 .manual/
+
+# TLA+ tools downloaded by spec/check.sh
+spec/.tla/

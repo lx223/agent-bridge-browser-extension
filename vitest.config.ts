@@ -9,6 +9,7 @@ export default defineConfig({
       { test: { name: 'store', root: 'store', environment: 'node' } },
       { test: { name: 'plugins', root: 'plugins', environment: 'node' } },
       { test: { name: 'site', root: 'site', environment: 'node' } },
+      { test: { name: 'promises', root: 'promises', environment: 'node' } },
     ],
     coverage: {
       provider: 'v8',
