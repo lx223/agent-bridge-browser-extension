@@ -10,6 +10,8 @@ npm run check:spec
 
 The script needs Java 11 or later. It downloads the TLA+ tools (`tla2tools.jar`) into `spec/.tla/` on first use, runs every configuration, and fails if any result differs from the expected one listed in `spec/check.sh`. Some configurations are expected to fail: they record a known problem, and the counterexample TLC prints is the sequence of events that causes it.
 
+[promises.md](promises.md) lists which promises each spec property checks, and records findings 1, 3 and 4 below as its assumptions A1, A2 and A3.
+
 The specs do not run the TypeScript. A model can be right while the code differs from it, so each finding below should also get a test against the real code before it is fixed.
 
 ## What is modelled
@@ -93,7 +95,7 @@ Each server decides whether to retry with its own copy of `toolDefinitions`, whi
 
 TLC's counterexample for both has ten states. The extension runs the call, its connection drops before the answer reaches the host, it reconnects, the host sends the call again, and the extension runs it a second time. Hosts often run an older version than the extension, because agent sessions last for days while the extension updates itself within minutes. An extension before 0.4.0, or a Safari extension waiting on the Mac App Store, can be older than the host.
 
-No released version has changed a flag; every `readOnly` value in the history of `tools.ts` was set when its method was added. To keep it that way, treat `readOnly` as fixed once a method has shipped, and add a method under a new name when its behaviour changes. A test that compares the flags against a checked-in list would enforce this.
+No released version has changed a flag; every `readOnly` value in the history of `tools.ts` was set when its method was added. To keep it that way, treat `readOnly` as fixed once a method has shipped, and add a method under a new name when its behaviour changes. `packages/protocol/src/readOnly.test.ts` enforces this against a checked-in list of released flags.
 
 ### 2. The server that takes over does not wait for the browser
 

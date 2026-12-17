@@ -13,6 +13,10 @@ There are four layers. Presubmit runs all of them on every pull request.
 
 The TLA+ specs in `spec/` check the bridge's design rather than its code: retries, handover and version mixes, in every order of events. They need Java and are not part of presubmit. Run them with `npm run check:spec`; [formal-model.md](formal-model.md) explains what they cover and what they found.
 
+## Promise ledger
+
+[promises.md](promises.md) lists what the product promises and the evidence for each promise. `promises/promises.test.ts` runs with `npm test` and fails when a promise points at a test, spec property or line of code that no longer exists, or when a pinned constant changes. `packages/protocol/src/readOnly.test.ts` fails when a released method's `readOnly` flag changes.
+
 ## Unit and contract tests
 
 Tests live next to the code as `*.test.ts` and run with Vitest in a Node environment.
