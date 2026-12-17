@@ -41,3 +41,6 @@ store/assets/out/
 # Claude Desktop extension bundle
 packages/server/mcpb-dist/
 *.mcpb
+
+# TLA+ tools downloaded by spec/check.sh
+spec/.tla/

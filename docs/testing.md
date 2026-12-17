@@ -9,6 +9,10 @@ There are four layers. Presubmit runs all of them on every pull request.
 | End-to-end | `npm run test:e2e` | The built extension and the built MCP server working together in real Chromium, and in a [simulated Safari](#safari) |
 | Safari app build | `npm run test:safari-app -w agent-browser-bridge-extension` | Apple's converter accepts the built extension and Xcode builds the Safari app. macOS only |
 
+## Formal model
+
+The TLA+ specs in `spec/` check the bridge's design rather than its code: retries, handover and version mixes, in every order of events. They need Java and are not part of presubmit. Run them with `npm run check:spec`; [formal-model.md](formal-model.md) explains what they cover and what they found.
+
 ## Unit and contract tests
 
 Tests live next to the code as `*.test.ts` and run with Vitest in a Node environment.
