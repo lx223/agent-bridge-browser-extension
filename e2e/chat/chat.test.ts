@@ -79,7 +79,7 @@ describe('the browser chat panel', () => {
     await panel.waitForSelector('.message.from-agent >> text=Working on it');
     await panel.fill('#input', 'Also close the docs tab');
     await panel.click('#send');
-    expect(await panel.inputValue('#input')).toBe('');
+    await expect.poll(() => panel.inputValue('#input')).toBe('');
     await panel.waitForSelector('.message.from-user >> text=Also close the docs tab');
     const result = await harness.agent.raw('chrome_windows_list');
     expect(result.content.at(-1)?.text).toBe(`The user sent a new message in the browser chat. Call ${CHAT_RECEIVE_TOOL} to read it.`);
