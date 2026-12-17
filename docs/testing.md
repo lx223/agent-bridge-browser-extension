@@ -87,6 +87,8 @@ VITE_BRIDGE_PORT=17374 npm run build -w agent-browser-bridge-extension
 AGENT_BROWSER_BRIDGE_PORT=17374 node packages/server/dist/index.js
 ```
 
+`npm run e2e:manual:chrome` does this for you, so you can try a change in Chrome by hand before a release. See [Trying a change in Chromium by hand](#trying-a-change-in-chromium-by-hand).
+
 `e2e/support/harness.ts` holds the shared setup. Add fixtures as plain HTML files in `e2e/support/fixtures/`. Put a new test file in the folder for the use case it covers, or start a new folder for a new one. `startHarness` returns `openAnotherProfile()` to launch a second Chromium profile with the extension, and also takes a browser locale, device scale factor, colour scheme and the MCP client name and version the agent reports. The tests use the defaults; the [store asset generator](chrome-web-store.md#store-assets) sets them.
 
 ### Stale element refs
@@ -109,6 +111,22 @@ A hidden element gets the same hint as a removed one. It is absent from a new sn
 - Locally you need Playwright's Chromium once: `npx playwright install chromium`.
 - To run against an existing build without rebuilding: `npx vitest run --config vitest.e2e.config.ts`.
 - To watch the browser, change `headless` to `false` in `e2e/support/harness.ts`.
+
+### Trying a change in Chromium by hand
+
+`npm run e2e:manual:chrome` builds both packages and opens a visible Chromium window with this checkout's extension loaded on the setup page. It uses the same test copy as the suite (`createTestBridge` in `e2e/support/harness.ts`), fixed to port 17374, so it runs beside your normal browser and agent on 17373 without either one reaching the other. The script is `e2e/manual/chrome.ts`.
+
+The extension copy and the browser profile live in `.manual/chrome/`, which git ignores. The profile is kept between runs, so profile names, chats and sign-ins stay. The extension's id is fixed by its folder, so its storage stays too. Run `npm run e2e:manual:chrome -- --fresh` to start with an empty profile.
+
+The script prints the command to add an agent on the same port, for example:
+
+```bash
+claude mcp add agent-browser-bridge-dev -e AGENT_BROWSER_BRIDGE_PORT=17374 -e AGENT_BROWSER_BRIDGE_WORKER=1 -- node /path/to/checkout/packages/server/dist/index.js
+```
+
+`AGENT_BROWSER_BRIDGE_WORKER=1` runs the local server directly instead of through the [self-updating launcher](updates.md#launcher-and-worker), which would otherwise swap to a newer published version. Rerun the script after a change to rebuild, then restart the agent session so it loads the new server.
+
+It uses Playwright's Chromium, not Google Chrome, because Chrome's release builds no longer accept `--load-extension`. To try the build in your own Chrome, use **Load unpacked** on `.manual/chrome/extension` after one run instead.
 
 ## Safari
 
